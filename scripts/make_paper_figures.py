@@ -36,6 +36,8 @@ COLORS = {"LB": "#257de0", "Pesticide + LB": "#f47230",
 INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
 #: strains whose LB control did not grow, so a ratio to LB means nothing
 NO_LB_GROWTH = 0.3
+#: a fitted A under this share of the observed maximum OD counts as short of it
+A_SHORT_OF_MAX = 0.9
 SLOPE_POINTS = 9
 
 plt.rcParams.update({
@@ -173,15 +175,17 @@ def figure2(wells, traces, out):
 
 
 def figure3(wells, out):
-    """Speed and yield with pesticide, as a ratio to the same strain in LB."""
+    """Speed and yield against LB, and the fitted A against the OD actually reached."""
     m = wells[~wells.blank].groupby(["pest", "strain", "cond"])[["speed", "rise"]].mean().unstack("cond")
     skipped = m.index[m["rise", "LB"] < NO_LB_GROWTH].get_level_values("strain").tolist()
     m = m[m["rise", "LB"] >= NO_LB_GROWTH]
     ratios = pd.DataFrame({k: m[k, "Pesticide + LB"] / m[k, "LB"] for k in ("speed", "rise")})
-    fig, ax = plt.subplots(1, 2, figsize=(7.1, 3.0), sharey=True)
-    fig.subplots_adjust(left=0.19, right=0.975, top=0.83, bottom=0.17, wspace=0.09)
+    fig, ax = plt.subplots(1, 3, figsize=(7.1, 3.0),
+                           gridspec_kw={"width_ratios": [1, 1, 1.05]})
+    fig.subplots_adjust(left=0.158, right=0.985, top=0.83, bottom=0.17, wspace=0.14)
+    ax[1].sharey(ax[0])
     names = list(PESTICIDES.values())
-    for a, col, title in zip(ax, ("speed", "rise"), ("Speed", "Final yield")):
+    for a, col, title in zip(ax[:2], ("speed", "rise"), ("Speed", "Final yield")):
         a.axvline(1, color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=1)
         for y, p in enumerate(names):
             v = ratios.loc[p, col].sort_values().to_numpy()
@@ -195,9 +199,29 @@ def figure3(wells, out):
         a.set_axisbelow(True)
         a.spines["left"].set_visible(False)
         a.set_title(title, loc="left", pad=8)
-    ax[0].tick_params(axis="y", labelsize=8.5, labelcolor=INK)
-    fig.text(0.58, 0.025, "Each dot is one strain: with pesticide, relative to LB alone", ha="center", color=MUTED)
+    ax[1].tick_params(labelleft=False)
+    ax[0].tick_params(axis="y", labelsize=7.5, labelcolor=INK)
+    fig.text(0.40, 0.025, "Each dot is one strain: with pesticide, relative to LB alone",
+             ha="center", color=MUTED)
+
+    # c: the fit's ceiling against the highest OD the culture actually reached
+    fit = pd.read_csv(ROOT / "results/tables/all_groups_results.csv")
+    fit = fit[fit.is_good & fit.gompertz_a.notna() & (fit.max_od > 0)]
+    short = fit[fit.gompertz_a / fit.max_od < A_SHORT_OF_MAX]
+    c = ax[2]
+    c.plot([0, 2.1], [0, 2.1], color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=1)
+    c.scatter(fit.max_od, fit.gompertz_a, s=34, color=COLORS["LB"],
+              edgecolor="white", lw=0.8, zorder=3)
+    c.set(xlim=(0, 2.2), ylim=(0, 2.2), xticks=[0, 1, 2], yticks=[0, 1, 2],
+          xlabel="Highest OD reached", ylabel="Fitted A (OD)", aspect="equal")
+    c.set_title("The fit's ceiling", loc="left", pad=8)
+    c.text(1.5, 1.98, "equal", color=MUTED, size=7, rotation=39, ha="center")
+    c.text(2.15, 0.1, f"{len(short)} of {len(fit)} accepted fits end\nbelow "
+                      f"{A_SHORT_OF_MAX:.0%} of the OD reached", ha="right", size=7, color=INK)
     save(fig, out, "figure3_speed_vs_yield")
+    print(f"Panel c: {len(short)} of {len(fit)} accepted fits have A below "
+          f"{A_SHORT_OF_MAX:.0%} of the observed max; lowest "
+          f"{(short.gompertz_a / short.max_od).min():.2f}")
     print("Figure 3 leaves out (no growth in LB):", skipped)
     print(ratios.round(2).to_string())
 
