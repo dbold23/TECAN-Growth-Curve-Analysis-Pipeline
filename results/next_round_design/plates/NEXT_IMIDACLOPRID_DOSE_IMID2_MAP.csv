@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,IMIDACLOPRID_0p125X,IMID2,test,0.125,imidacloprid,True,pesticide as sole carbon source
+A2,H2O,BLANK,blank,,,True,
+A3,LB,IMID2,test,,,True,rich-medium reference
+A4,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,True,
+A5,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,True,
+A6,IMIDACLOPRID_8X,IMID2,test,8.0,imidacloprid,True,pesticide as sole carbon source
+A7,IMIDACLOPRID_0p3536X,IMID2,test,0.3536,imidacloprid,True,pesticide as sole carbon source
+A8,IMIDACLOPRID_2p8284X,IMID2,test,2.8284,imidacloprid,True,pesticide as sole carbon source
+A9,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,True,
+A10,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,True,
+A11,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,True,
+A12,IMIDACLOPRID_1X_LB,BLANK,blank,1.0,imidacloprid,True,
+B1,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,True,
+B2,IMIDACLOPRID_8X_LB,BLANK,blank,8.0,imidacloprid,False,
+B3,IMIDACLOPRID_0p125X_LB,IMID2,test,0.125,imidacloprid,False,inhibition arm: dose on top of LB
+B4,IMIDACLOPRID_1X,IMID2,test,1.0,imidacloprid,False,pesticide as sole carbon source
+B5,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,False,
+B6,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,False,"carrier solvent at the top dose's concentration, no pesticide"
+B7,LB,IMID2,test,,,False,rich-medium reference
+B8,IMIDACLOPRID_1X_LB,IMID2,test,1.0,imidacloprid,False,inhibition arm: dose on top of LB
+B9,GLUCOSE,IMID2,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+B10,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,False,
+B11,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,False,
+B12,GLUCOSE,BLANK,blank,,,True,
+C1,LB,BLANK,blank,,,True,
+C2,IMIDACLOPRID_8X,IMID2,test,8.0,imidacloprid,False,pesticide as sole carbon source
+C3,GLUCOSE,BLANK,blank,,,False,
+C4,IMIDACLOPRID_0p125X_LB,BLANK,blank,0.125,imidacloprid,False,
+C5,IMIDACLOPRID_0p3536X,IMID2,test,0.3536,imidacloprid,False,pesticide as sole carbon source
+C6,IMIDACLOPRID_2p8284X,IMID2,test,2.8284,imidacloprid,False,pesticide as sole carbon source
+C7,IMIDACLOPRID_8X_LB,IMID2,test,8.0,imidacloprid,False,inhibition arm: dose on top of LB
+C8,LB,IMID2,test,,,False,rich-medium reference
+C9,IMIDACLOPRID_0p125X_LB,IMID2,test,0.125,imidacloprid,False,inhibition arm: dose on top of LB
+C10,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,False,
+C11,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,False,
+C12,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,True,
+D1,GLUCOSE,BLANK,blank,,,True,
+D2,IMIDACLOPRID_1X_LB,IMID2,test,1.0,imidacloprid,False,inhibition arm: dose on top of LB
+D3,IMIDACLOPRID_8X_LB,BLANK,blank,8.0,imidacloprid,False,
+D4,IMIDACLOPRID_0p3536X,IMID2,test,0.3536,imidacloprid,False,pesticide as sole carbon source
+D5,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,False,"carrier solvent at the top dose's concentration, no pesticide"
+D6,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,False,
+D7,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,False,
+D8,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,False,
+D9,H2O,IMID2,water_control,,,False,carry-over from the starter culture
+D10,H2O,BLANK,blank,,,False,
+D11,IMIDACLOPRID_0p125X_LB,IMID2,test,0.125,imidacloprid,False,inhibition arm: dose on top of LB
+D12,IMIDACLOPRID_1X_LB,BLANK,blank,1.0,imidacloprid,True,
+E1,GLUCOSE,BLANK,blank,,,True,
+E2,LB,BLANK,blank,,,False,
+E3,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,False,
+E4,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,False,"carrier solvent at the top dose's concentration, no pesticide"
+E5,IMIDACLOPRID_0p125X,IMID2,test,0.125,imidacloprid,False,pesticide as sole carbon source
+E6,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,False,
+E7,GLUCOSE,IMID2,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+E8,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,False,
+E9,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,False,
+E10,IMIDACLOPRID_8X,BLANK,blank,8.0,imidacloprid,False,
+E11,IMIDACLOPRID_2p8284X,IMID2,test,2.8284,imidacloprid,False,pesticide as sole carbon source
+E12,H2O,BLANK,blank,,,True,
+F1,IMIDACLOPRID_1X,BLANK,blank,1.0,imidacloprid,True,
+F2,IMIDACLOPRID_1X_LB,BLANK,blank,1.0,imidacloprid,False,
+F3,IMIDACLOPRID_0p125X_LB,BLANK,blank,0.125,imidacloprid,False,
+F4,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,False,
+F5,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,False,
+F6,H2O,IMID2,water_control,,,False,carry-over from the starter culture
+F7,LB,BLANK,blank,,,False,
+F8,IMIDACLOPRID_0p125X,IMID2,test,0.125,imidacloprid,False,pesticide as sole carbon source
+F9,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,False,
+F10,H2O,BLANK,blank,,,False,
+F11,IMIDACLOPRID_8X_LB,IMID2,test,8.0,imidacloprid,False,inhibition arm: dose on top of LB
+F12,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,True,"carrier solvent at the top dose's concentration, no pesticide"
+G1,GLUCOSE,BLANK,blank,,,True,
+G2,H2O,BLANK,blank,,,False,
+G3,GLUCOSE,BLANK,blank,,,False,
+G4,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,False,
+G5,IMIDACLOPRID_2p8284X,BLANK,blank,2.8284,imidacloprid,False,
+G6,IMIDACLOPRID_8X_LB,IMID2,test,8.0,imidacloprid,False,inhibition arm: dose on top of LB
+G7,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,False,
+G8,IMIDACLOPRID_8X_LB,BLANK,blank,8.0,imidacloprid,False,
+G9,IMIDACLOPRID_1X_LB,IMID2,test,1.0,imidacloprid,False,inhibition arm: dose on top of LB
+G10,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,False,"carrier solvent at the top dose's concentration, no pesticide"
+G11,IMIDACLOPRID_1X,IMID2,test,1.0,imidacloprid,False,pesticide as sole carbon source
+G12,H2O,IMID2,water_control,,,True,carry-over from the starter culture
+H1,H2O,BLANK,blank,,,True,
+H2,IMIDACLOPRID_SOLVENT,BLANK,blank,0.0,imidacloprid,True,"carrier solvent at the top dose's concentration, no pesticide"
+H3,IMIDACLOPRID_8X,IMID2,test,8.0,imidacloprid,True,pesticide as sole carbon source
+H4,GLUCOSE,IMID2,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+H5,IMIDACLOPRID_0p125X,BLANK,blank,0.125,imidacloprid,True,
+H6,IMIDACLOPRID_SOLVENT,IMID2,solvent_control,0.0,imidacloprid,True,does the strain grow on the carrier alone?
+H7,IMIDACLOPRID_SOLVENT,IMID2,solvent_control,0.0,imidacloprid,True,does the strain grow on the carrier alone?
+H8,IMIDACLOPRID_0p125X_LB,BLANK,blank,0.125,imidacloprid,True,
+H9,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,True,
+H10,IMIDACLOPRID_0p3536X,BLANK,blank,0.3536,imidacloprid,True,
+H11,IMIDACLOPRID_SOLVENT,IMID2,solvent_control,0.0,imidacloprid,True,does the strain grow on the carrier alone?
+H12,IMIDACLOPRID_1X,IMID2,test,1.0,imidacloprid,True,pesticide as sole carbon source

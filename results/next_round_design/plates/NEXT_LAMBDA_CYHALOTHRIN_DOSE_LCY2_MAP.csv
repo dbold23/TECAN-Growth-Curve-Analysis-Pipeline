@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,True,
+A2,LAMBDA_CYHALOTHRIN_0p125X,LCY2,test,0.125,lambda_cyhalothrin,True,pesticide as sole carbon source
+A3,LB,LCY2,test,,,True,rich-medium reference
+A4,GLUCOSE,LCY2,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+A5,H2O,BLANK,blank,,,True,
+A6,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,True,"carrier solvent at the top dose's concentration, no pesticide"
+A7,LAMBDA_CYHALOTHRIN_0p125X_LB,LCY2,test,0.125,lambda_cyhalothrin,True,inhibition arm: dose on top of LB
+A8,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,True,
+A9,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,True,
+A10,LAMBDA_CYHALOTHRIN_4X_LB,BLANK,blank,4.0,lambda_cyhalothrin,True,
+A11,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,True,
+A12,LAMBDA_CYHALOTHRIN_1p6818X,LCY2,test,1.6818,lambda_cyhalothrin,True,pesticide as sole carbon source
+B1,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,True,
+B2,LAMBDA_CYHALOTHRIN_4X,LCY2,test,4.0,lambda_cyhalothrin,False,pesticide as sole carbon source
+B3,LAMBDA_CYHALOTHRIN_0p125X_LB,LCY2,test,0.125,lambda_cyhalothrin,False,inhibition arm: dose on top of LB
+B4,H2O,BLANK,blank,,,False,
+B5,GLUCOSE,BLANK,blank,,,False,
+B6,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,False,
+B7,LAMBDA_CYHALOTHRIN_0p7071X,LCY2,test,0.7071,lambda_cyhalothrin,False,pesticide as sole carbon source
+B8,LAMBDA_CYHALOTHRIN_0p7071X_LB,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+B9,LAMBDA_CYHALOTHRIN_SOLVENT,LCY2,solvent_control,0.0,lambda_cyhalothrin,False,does the strain grow on the carrier alone?
+B10,H2O,LCY2,water_control,,,False,carry-over from the starter culture
+B11,LAMBDA_CYHALOTHRIN_0p7071X,LCY2,test,0.7071,lambda_cyhalothrin,False,pesticide as sole carbon source
+B12,LAMBDA_CYHALOTHRIN_4X_LB,LCY2,test,4.0,lambda_cyhalothrin,True,inhibition arm: dose on top of LB
+C1,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,True,
+C2,LAMBDA_CYHALOTHRIN_0p7071X_LB,LCY2,test,0.7071,lambda_cyhalothrin,False,inhibition arm: dose on top of LB
+C3,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+C4,LAMBDA_CYHALOTHRIN_0p125X_LB,LCY2,test,0.125,lambda_cyhalothrin,False,inhibition arm: dose on top of LB
+C5,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,False,
+C6,LAMBDA_CYHALOTHRIN_0p2973X,LCY2,test,0.2973,lambda_cyhalothrin,False,pesticide as sole carbon source
+C7,LAMBDA_CYHALOTHRIN_4X_LB,BLANK,blank,4.0,lambda_cyhalothrin,False,
+C8,LAMBDA_CYHALOTHRIN_0p125X_LB,BLANK,blank,0.125,lambda_cyhalothrin,False,
+C9,GLUCOSE,LCY2,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+C10,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,False,
+C11,LAMBDA_CYHALOTHRIN_0p2973X,LCY2,test,0.2973,lambda_cyhalothrin,False,pesticide as sole carbon source
+C12,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,True,
+D1,LAMBDA_CYHALOTHRIN_4X_LB,LCY2,test,4.0,lambda_cyhalothrin,True,inhibition arm: dose on top of LB
+D2,GLUCOSE,BLANK,blank,,,False,
+D3,LAMBDA_CYHALOTHRIN_0p125X_LB,BLANK,blank,0.125,lambda_cyhalothrin,False,
+D4,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,False,
+D5,LAMBDA_CYHALOTHRIN_0p125X,LCY2,test,0.125,lambda_cyhalothrin,False,pesticide as sole carbon source
+D6,LAMBDA_CYHALOTHRIN_SOLVENT,LCY2,solvent_control,0.0,lambda_cyhalothrin,False,does the strain grow on the carrier alone?
+D7,LB,LCY2,test,,,False,rich-medium reference
+D8,LAMBDA_CYHALOTHRIN_0p7071X_LB,LCY2,test,0.7071,lambda_cyhalothrin,False,inhibition arm: dose on top of LB
+D9,H2O,LCY2,water_control,,,False,carry-over from the starter culture
+D10,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,False,
+D11,GLUCOSE,BLANK,blank,,,False,
+D12,LB,BLANK,blank,,,True,
+E1,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,True,
+E2,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+E3,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,False,
+E4,H2O,LCY2,water_control,,,False,carry-over from the starter culture
+E5,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+E6,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+E7,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+E8,H2O,BLANK,blank,,,False,
+E9,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,False,
+E10,GLUCOSE,BLANK,blank,,,False,
+E11,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,False,
+E12,LAMBDA_CYHALOTHRIN_1p6818X,LCY2,test,1.6818,lambda_cyhalothrin,True,pesticide as sole carbon source
+F1,LAMBDA_CYHALOTHRIN_0p7071X_LB,BLANK,blank,0.7071,lambda_cyhalothrin,True,
+F2,LAMBDA_CYHALOTHRIN_0p7071X,LCY2,test,0.7071,lambda_cyhalothrin,False,pesticide as sole carbon source
+F3,LAMBDA_CYHALOTHRIN_4X_LB,BLANK,blank,4.0,lambda_cyhalothrin,False,
+F4,GLUCOSE,BLANK,blank,,,False,
+F5,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,False,
+F6,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,False,
+F7,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+F8,LAMBDA_CYHALOTHRIN_4X,LCY2,test,4.0,lambda_cyhalothrin,False,pesticide as sole carbon source
+F9,LB,BLANK,blank,,,False,
+F10,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+F11,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,False,
+F12,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,True,
+G1,LAMBDA_CYHALOTHRIN_SOLVENT,LCY2,solvent_control,0.0,lambda_cyhalothrin,True,does the strain grow on the carrier alone?
+G2,LAMBDA_CYHALOTHRIN_0p7071X_LB,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+G3,LAMBDA_CYHALOTHRIN_SOLVENT,BLANK,blank,0.0,lambda_cyhalothrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+G4,LAMBDA_CYHALOTHRIN_0p125X,BLANK,blank,0.125,lambda_cyhalothrin,False,
+G5,LB,LCY2,test,,,False,rich-medium reference
+G6,H2O,BLANK,blank,,,False,
+G7,LAMBDA_CYHALOTHRIN_0p2973X,LCY2,test,0.2973,lambda_cyhalothrin,False,pesticide as sole carbon source
+G8,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,False,
+G9,H2O,BLANK,blank,,,False,
+G10,LAMBDA_CYHALOTHRIN_0p2973X,BLANK,blank,0.2973,lambda_cyhalothrin,False,
+G11,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,False,
+G12,GLUCOSE,LCY2,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+H1,LAMBDA_CYHALOTHRIN_0p7071X_LB,LCY2,test,0.7071,lambda_cyhalothrin,True,inhibition arm: dose on top of LB
+H2,LAMBDA_CYHALOTHRIN_0p7071X,BLANK,blank,0.7071,lambda_cyhalothrin,True,
+H3,LAMBDA_CYHALOTHRIN_0p125X,LCY2,test,0.125,lambda_cyhalothrin,True,pesticide as sole carbon source
+H4,LAMBDA_CYHALOTHRIN_0p125X_LB,BLANK,blank,0.125,lambda_cyhalothrin,True,
+H5,LAMBDA_CYHALOTHRIN_1p6818X,BLANK,blank,1.6818,lambda_cyhalothrin,True,
+H6,LAMBDA_CYHALOTHRIN_4X,BLANK,blank,4.0,lambda_cyhalothrin,True,
+H7,LAMBDA_CYHALOTHRIN_1p6818X,LCY2,test,1.6818,lambda_cyhalothrin,True,pesticide as sole carbon source
+H8,H2O,BLANK,blank,,,True,
+H9,GLUCOSE,BLANK,blank,,,True,
+H10,LAMBDA_CYHALOTHRIN_4X,LCY2,test,4.0,lambda_cyhalothrin,True,pesticide as sole carbon source
+H11,LAMBDA_CYHALOTHRIN_4X_LB,LCY2,test,4.0,lambda_cyhalothrin,True,inhibition arm: dose on top of LB
+H12,LB,BLANK,blank,,,True,

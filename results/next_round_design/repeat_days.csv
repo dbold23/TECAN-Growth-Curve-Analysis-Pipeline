@@ -1,0 +1,4 @@
+true_ratio,days_per_arm_needed,reached_within_10
+1.5,,False
+2.0,5.0,True
+3.0,3.0,True

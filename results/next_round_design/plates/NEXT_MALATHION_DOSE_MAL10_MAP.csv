@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,MALATHION_0p125X,MAL10,test,0.125,malathion,True,pesticide as sole carbon source
+A2,H2O,BLANK,blank,,,True,
+A3,LB,MAL10,test,,,True,rich-medium reference
+A4,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,True,
+A5,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,True,
+A6,MALATHION_8X,MAL10,test,8.0,malathion,True,pesticide as sole carbon source
+A7,MALATHION_0p3536X,MAL10,test,0.3536,malathion,True,pesticide as sole carbon source
+A8,MALATHION_2p8284X,MAL10,test,2.8284,malathion,True,pesticide as sole carbon source
+A9,MALATHION_0p125X,BLANK,blank,0.125,malathion,True,
+A10,MALATHION_8X,BLANK,blank,8.0,malathion,True,
+A11,MALATHION_8X,BLANK,blank,8.0,malathion,True,
+A12,MALATHION_1X_LB,BLANK,blank,1.0,malathion,True,
+B1,MALATHION_0p125X,BLANK,blank,0.125,malathion,True,
+B2,MALATHION_8X_LB,BLANK,blank,8.0,malathion,False,
+B3,MALATHION_0p125X_LB,MAL10,test,0.125,malathion,False,inhibition arm: dose on top of LB
+B4,MALATHION_1X,MAL10,test,1.0,malathion,False,pesticide as sole carbon source
+B5,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,False,
+B6,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,False,"carrier solvent at the top dose's concentration, no pesticide"
+B7,LB,MAL10,test,,,False,rich-medium reference
+B8,MALATHION_1X_LB,MAL10,test,1.0,malathion,False,inhibition arm: dose on top of LB
+B9,GLUCOSE,MAL10,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+B10,MALATHION_1X,BLANK,blank,1.0,malathion,False,
+B11,MALATHION_1X,BLANK,blank,1.0,malathion,False,
+B12,GLUCOSE,BLANK,blank,,,True,
+C1,LB,BLANK,blank,,,True,
+C2,MALATHION_8X,MAL10,test,8.0,malathion,False,pesticide as sole carbon source
+C3,GLUCOSE,BLANK,blank,,,False,
+C4,MALATHION_0p125X_LB,BLANK,blank,0.125,malathion,False,
+C5,MALATHION_0p3536X,MAL10,test,0.3536,malathion,False,pesticide as sole carbon source
+C6,MALATHION_2p8284X,MAL10,test,2.8284,malathion,False,pesticide as sole carbon source
+C7,MALATHION_8X_LB,MAL10,test,8.0,malathion,False,inhibition arm: dose on top of LB
+C8,LB,MAL10,test,,,False,rich-medium reference
+C9,MALATHION_0p125X_LB,MAL10,test,0.125,malathion,False,inhibition arm: dose on top of LB
+C10,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,False,
+C11,MALATHION_8X,BLANK,blank,8.0,malathion,False,
+C12,MALATHION_1X,BLANK,blank,1.0,malathion,True,
+D1,GLUCOSE,BLANK,blank,,,True,
+D2,MALATHION_1X_LB,MAL10,test,1.0,malathion,False,inhibition arm: dose on top of LB
+D3,MALATHION_8X_LB,BLANK,blank,8.0,malathion,False,
+D4,MALATHION_0p3536X,MAL10,test,0.3536,malathion,False,pesticide as sole carbon source
+D5,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,False,"carrier solvent at the top dose's concentration, no pesticide"
+D6,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,False,
+D7,MALATHION_1X,BLANK,blank,1.0,malathion,False,
+D8,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,False,
+D9,H2O,MAL10,water_control,,,False,carry-over from the starter culture
+D10,H2O,BLANK,blank,,,False,
+D11,MALATHION_0p125X_LB,MAL10,test,0.125,malathion,False,inhibition arm: dose on top of LB
+D12,MALATHION_1X_LB,BLANK,blank,1.0,malathion,True,
+E1,GLUCOSE,BLANK,blank,,,True,
+E2,LB,BLANK,blank,,,False,
+E3,MALATHION_8X,BLANK,blank,8.0,malathion,False,
+E4,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,False,"carrier solvent at the top dose's concentration, no pesticide"
+E5,MALATHION_0p125X,MAL10,test,0.125,malathion,False,pesticide as sole carbon source
+E6,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,False,
+E7,GLUCOSE,MAL10,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+E8,MALATHION_1X,BLANK,blank,1.0,malathion,False,
+E9,MALATHION_8X,BLANK,blank,8.0,malathion,False,
+E10,MALATHION_8X,BLANK,blank,8.0,malathion,False,
+E11,MALATHION_2p8284X,MAL10,test,2.8284,malathion,False,pesticide as sole carbon source
+E12,H2O,BLANK,blank,,,True,
+F1,MALATHION_1X,BLANK,blank,1.0,malathion,True,
+F2,MALATHION_1X_LB,BLANK,blank,1.0,malathion,False,
+F3,MALATHION_0p125X_LB,BLANK,blank,0.125,malathion,False,
+F4,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,False,
+F5,MALATHION_0p125X,BLANK,blank,0.125,malathion,False,
+F6,H2O,MAL10,water_control,,,False,carry-over from the starter culture
+F7,LB,BLANK,blank,,,False,
+F8,MALATHION_0p125X,MAL10,test,0.125,malathion,False,pesticide as sole carbon source
+F9,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,False,
+F10,H2O,BLANK,blank,,,False,
+F11,MALATHION_8X_LB,MAL10,test,8.0,malathion,False,inhibition arm: dose on top of LB
+F12,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,True,"carrier solvent at the top dose's concentration, no pesticide"
+G1,GLUCOSE,BLANK,blank,,,True,
+G2,H2O,BLANK,blank,,,False,
+G3,GLUCOSE,BLANK,blank,,,False,
+G4,MALATHION_0p125X,BLANK,blank,0.125,malathion,False,
+G5,MALATHION_2p8284X,BLANK,blank,2.8284,malathion,False,
+G6,MALATHION_8X_LB,MAL10,test,8.0,malathion,False,inhibition arm: dose on top of LB
+G7,MALATHION_0p125X,BLANK,blank,0.125,malathion,False,
+G8,MALATHION_8X_LB,BLANK,blank,8.0,malathion,False,
+G9,MALATHION_1X_LB,MAL10,test,1.0,malathion,False,inhibition arm: dose on top of LB
+G10,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,False,"carrier solvent at the top dose's concentration, no pesticide"
+G11,MALATHION_1X,MAL10,test,1.0,malathion,False,pesticide as sole carbon source
+G12,H2O,MAL10,water_control,,,True,carry-over from the starter culture
+H1,H2O,BLANK,blank,,,True,
+H2,MALATHION_SOLVENT,BLANK,blank,0.0,malathion,True,"carrier solvent at the top dose's concentration, no pesticide"
+H3,MALATHION_8X,MAL10,test,8.0,malathion,True,pesticide as sole carbon source
+H4,GLUCOSE,MAL10,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+H5,MALATHION_0p125X,BLANK,blank,0.125,malathion,True,
+H6,MALATHION_SOLVENT,MAL10,solvent_control,0.0,malathion,True,does the strain grow on the carrier alone?
+H7,MALATHION_SOLVENT,MAL10,solvent_control,0.0,malathion,True,does the strain grow on the carrier alone?
+H8,MALATHION_0p125X_LB,BLANK,blank,0.125,malathion,True,
+H9,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,True,
+H10,MALATHION_0p3536X,BLANK,blank,0.3536,malathion,True,
+H11,MALATHION_SOLVENT,MAL10,solvent_control,0.0,malathion,True,does the strain grow on the carrier alone?
+H12,MALATHION_1X,MAL10,test,1.0,malathion,True,pesticide as sole carbon source
