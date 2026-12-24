@@ -204,24 +204,29 @@ def figure3(wells, out):
     fig.text(0.40, 0.025, "Each dot is one strain: with pesticide, relative to LB alone",
              ha="center", color=MUTED)
 
-    # c: the fit's ceiling against the highest OD the culture actually reached
-    fit = pd.read_csv(ROOT / "results/tables/all_groups_results.csv")
-    fit = fit[fit.is_good & fit.gompertz_a.notna() & (fit.max_od > 0)]
+    # c: yield against the highest OD reached, from A alone and with the second phase
+    fit = pd.read_csv(ROOT / "results/tables/second_phase_yield.csv")
+    fit = fit[fit.is_good & fit.total_yield.notna() & (fit.max_od > 0)]
     short = fit[fit.gompertz_a / fit.max_od < A_SHORT_OF_MAX]
+    still_short = fit[fit.total_yield / fit.max_od < A_SHORT_OF_MAX]
     c = ax[2]
     c.plot([0, 2.1], [0, 2.1], color=MUTED, lw=1.2, ls=(0, (5, 3)), zorder=1)
-    c.scatter(fit.max_od, fit.gompertz_a, s=34, color=COLORS["LB"],
-              edgecolor="white", lw=0.8, zorder=3)
+    c.vlines(fit.max_od, fit.gompertz_a, fit.total_yield, color="#c2c2c2", lw=0.8, zorder=2)
+    c.scatter(fit.max_od, fit.gompertz_a, s=20, facecolor="white", edgecolor=COLORS["Water"],
+              lw=1, zorder=3, label="A alone")
+    c.scatter(fit.max_od, fit.total_yield, s=30, color=COLORS["LB"], edgecolor="white",
+              lw=0.8, zorder=4, label="With second phase")
     c.set(xlim=(0, 2.2), ylim=(0, 2.2), xticks=[0, 1, 2], yticks=[0, 1, 2],
-          xlabel="Highest OD reached", ylabel="Fitted A (OD)", aspect="equal")
-    c.set_title("The fit's ceiling", loc="left", pad=8)
-    c.text(1.5, 1.98, "equal", color=MUTED, size=7, rotation=39, ha="center")
-    c.text(2.15, 0.1, f"{len(short)} of {len(fit)} accepted fits end\nbelow "
-                      f"{A_SHORT_OF_MAX:.0%} of the OD reached", ha="right", size=7, color=INK)
+          xlabel="Highest OD reached", ylabel="Yield from the fit (OD)", aspect="equal")
+    c.set_title("Yield, with the second phase", loc="left", pad=8)
+    c.legend(loc="upper left", frameon=False, fontsize=6.5, handletextpad=0.2,
+             borderaxespad=0.1, labelspacing=0.3)
+    c.text(2.15, 0.1, f"Below {A_SHORT_OF_MAX:.0%} of the OD reached:\n"
+                      f"{len(short)} of {len(fit)} before, {len(still_short)} after",
+           ha="right", size=7, color=INK)
     save(fig, out, "figure3_speed_vs_yield")
-    print(f"Panel c: {len(short)} of {len(fit)} accepted fits have A below "
-          f"{A_SHORT_OF_MAX:.0%} of the observed max; lowest "
-          f"{(short.gompertz_a / short.max_od).min():.2f}")
+    print(f"Panel c: A below {A_SHORT_OF_MAX:.0%} of the observed max in {len(short)} of "
+          f"{len(fit)} accepted fits; with the second phase, {len(still_short)}")
     print("Figure 3 leaves out (no growth in LB):", skipped)
     print(ratios.round(2).to_string())
 

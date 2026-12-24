@@ -617,6 +617,38 @@ R² = 1 - SS_residual / SS_total
 - R² = 0.95 → model explains 95% of variance (pipeline threshold for "GOOD")
 - R² < 0.0 → model is worse than a horizontal line at the mean
 
+### 6.7 Total yield: the second growth phase
+
+The fitted A is the asymptote of the growth window, not the OD the culture
+reached. A sits at the OD the culture had when the window closed (5.3, 5.4),
+and many cultures then climb slowly for tens of hours more. On the real plates
+A is below 90% of the highest OD in 19 of 45 accepted fits under the adaptive
+window, and in 23 of 47 under the first-peak window.
+
+Widening the window to the plateau is not the fix: A then matches, but mu
+falls, to 0.44 of its value in the worst case. Fitting two Gompertz phases
+freely is not either: mu becomes unstable.
+
+`tecan_growth/second_phase.py` keeps the fit exactly as it is and fits a
+second Gompertz to what it leaves over, up to the highest smoothed OD:
+
+    total_yield = gompertz_a + second_phase_a
+
+`scripts/10_second_phase_yield.py` writes `results/tables/second_phase_yield.csv`.
+It adds columns and changes none: A, mu and lambda are copied through and
+checked against the input before the file is written. `yield_status` says how
+each total was reached:
+
+| yield_status | total_yield is |
+|---|---|
+| one phase | A (no growth beyond the window) |
+| two phases | A + second_phase_a |
+| second phase still rising | the highest OD reached; the second phase had not levelled off when the run ended, so nothing is extrapolated |
+| plateau not reached | the highest OD reached; A itself lies more than 10% above anything measured |
+
+With the adaptive window, total yield is below 90% of the highest OD in 0 of
+45 accepted fits and within 5% of it in 43.
+
 ---
 
 ## 7. Stage 4 — Classification (Good vs Bad)
