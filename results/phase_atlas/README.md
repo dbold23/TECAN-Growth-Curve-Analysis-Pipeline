@@ -123,3 +123,26 @@ On the 2022 plates, strain and medium pairs repeated across dates got the same c
 | `benchmark/`, `benchmark_seed2027/` | Synthetic benchmark per curve, by scenario, and the summary. |
 
 **Trait names are model-free:** `phase2_onset_h`, `phase2_rate` (peak dOD/dt of the second phase, OD/h), `phase2_rate_ratio`, `later_gain_share`, `decline_onset_h`, `decline_rate` (OD/h), `decline_frac` (largest post-peak loss over total gain). They are not Gompertz parameters, and they are not meant to replace the fitted second-phase columns from the figures work.
+
+## Cross-check with the fitted second phase
+
+The figures work fits a second Gompertz to what is left after the first-phase window: `second_phase_yield.csv` on branch `claude/project-thread-wv2cfj`, commit e38a532. That fit is the one parametric second-phase estimate. The atlas reports model-free events only.
+
+`scripts/17_crosscheck_second_phase.py` compares the two over the 73 conditions on the 2025 plates and writes `crosscheck_second_phase.csv`:
+
+| Fit says | Atlas late phase in at least 2/3 of wells | Atlas says none |
+|---|---|---|
+| two phases | 8 | 15 |
+| one phase | 6 | 31 |
+| second phase still rising | 3 | 2 |
+| plateau not reached | 1 | 7 |
+
+The two agree on 39 of the 60 conditions where the fit gives a clear one- or two-phase answer. The disagreements have three causes:
+
+- **Definition (most of the 15).** The fit counts a slow tail of the first phase as a second phase whenever a second Gompertz improves the fit. The atlas needs a new rise in growth rate after a pause, or a rise after a plateau. Examples are IMID3 in imidacloprid + LB, and PERM4 and PERM7 in permethrin + LB.
+- **Declines.** MAL4 and MAL8 in LB, PERM4 in LB and LCY3 in lambda-cyhalothrin + LB decline after the peak in all wells. The fit stops at the peak, so it sees a small second phase before the fall. The atlas sees the fall.
+- **The contaminated blank.** The atlas finds a late creep in 3/3 wells for MAL1, MAL4, MAL5, MAL8 and MAL10 in malathion + LB. The fit reads them as one phase, from averaged curves that still subtract Group 2 B1, which grows. Removing B1 should bring them into line.
+
+Two conditions in G3 LB, LCY2 and IMID5, are clear second accelerations in the atlas (3/3 and 2/3 wells) but one phase in the fit. They are worth a look on the fit side.
+
+The atlas's phase-1 end, where the rate falls below 10 % of its peak, lands a median 7 h after the fit's truncation time and barely correlates with it (r = 0.15). The two mark different things, so neither should replace the other.
