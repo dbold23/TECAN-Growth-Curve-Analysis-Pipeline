@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draft paper figures 1-3, drawn from the raw plate exports.
+"""Draft paper figures 1-5, drawn from the raw plate exports.
 
 Usage: python scripts/make_paper_figures.py [output_dir]
 
@@ -202,6 +202,87 @@ def figure3(wells, out):
     print(ratios.round(2).to_string())
 
 
+def figure4(wells, traces, out):
+    """Growth on permethrin alone, against the water control of the same strain."""
+    g4 = wells[wells.plate == 4]
+    strains = ["PERM4", "PERM7", "CISPERM1", "CYPERM2"]
+    blanks = g4[g4.blank & (g4.cond == "Pesticide only") & (g4.pest == "Permethrin")]
+    fig, axes = plt.subplots(1, 5, figsize=(7.1, 2.35),
+                             gridspec_kw={"width_ratios": [1, 1, 1, 1, 1.3]})
+    fig.subplots_adjust(left=0.062, right=0.985, top=0.75, bottom=0.2, wspace=0.3)
+    for a, strain in zip(axes, strains):
+        d = g4[g4.strain == strain]
+        for cond in ("Water", "Pesticide only"):
+            for w in d[d.cond == cond].well:
+                a.plot(*traces[4, w], color=COLORS[cond], lw=1.2)
+        for w in blanks.well:
+            a.plot(*traces[4, w], color="#c2c2c2", lw=1, ls=(0, (4, 2)))
+        a.set(xlim=(0, 95), ylim=(0, 0.62), xticks=[0, 95], yticks=[0, 0.3, 0.6])
+        a.set_title(strain, loc="left", size=8, weight="medium", pad=6)
+        a.tick_params(labelsize=6.5)
+    axes[0].set_ylabel("OD600")
+    axes[1].text(90, 0.5, "Blank", ha="right", size=6.5, color=MUTED)
+    a = axes[4]
+    for y, strain in enumerate(strains):
+        d = g4[g4.strain == strain]
+        for cond, dx in (("Water", -0.17), ("Pesticide only", 0.17)):
+            v = d[d.cond == cond].rise.to_numpy()
+            a.scatter(v, np.full(len(v), y + dx), s=34, color=COLORS[cond],
+                      edgecolor="white", lw=0.8, zorder=3)
+    a.set(xlim=(-0.012, 0.207), ylim=(3.6, -0.6), xticks=[0, 0.1, 0.2], yticks=range(4),
+          yticklabels=[])
+    for y, strain in enumerate(strains):
+        a.text(0.206, y, strain, size=7, color=INK, va="center", ha="right")
+    a.grid(axis="y", color=GRID, lw=0.8)
+    a.set_axisbelow(True)
+    a.spines["left"].set_visible(False)
+    a.tick_params(labelsize=6.5)
+    a.set_title("Rise per well (OD)", loc="left", size=8, pad=6)
+    fig.text(0.42, 0.025, "Hours", ha="center", color=MUTED)
+    legend(fig, ["Pesticide only", "Water"], 0.995)
+    save(fig, out, "figure4_pesticide_alone")
+    print(g4[~g4.blank & g4.cond.isin(["Water", "Pesticide only"])]
+          .groupby(["strain", "cond"]).rise.agg(["min", "max"]).round(3).to_string())
+
+
+def figure5(out):
+    """What the pipeline scores on synthetic curves, and where it fails."""
+    import json
+    bench = ROOT / "synthetic_data/benchmark/v2"
+    report = json.loads((bench / "HEADLINE.json").read_text())
+    flat, core = report["flat_all_curves"], report["classification_core32"]
+    head = report["classification_headline"]
+    bars = [("Every curve in the suite, one flat rule", flat["accuracy"], flat["n"]),
+            ("The curves the present gates can decide fairly", head["accuracy"], head["n"]),
+            ("The 32 scenarios the older suite held", core["accuracy"], core["n"])]
+    scen = pd.read_csv(bench / "per_scenario.csv").sort_values("accuracy")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.4), gridspec_kw={"width_ratios": [1, 0.92]})
+    fig.subplots_adjust(left=0.035, right=0.985, top=0.82, bottom=0.08, wspace=0.42)
+    for y, (label, acc, n) in enumerate(bars):
+        a.barh(y, acc * 100, height=0.42, color=COLORS["LB"], zorder=3)
+        a.text(acc * 100 - 1.5, y, f"{acc * 100:.1f}%", ha="right", va="center",
+               color="white", size=8.5, weight="medium")
+        a.text(0, y - 0.42, label, va="bottom", size=8)
+        a.text(acc * 100 + 1.5, y, f"{n} curves", va="center", size=7.5, color=MUTED)
+    a.set(xlim=(0, 122), ylim=(3.0, -0.9), yticks=[], xticks=[])
+    a.spines[:].set_visible(False)
+    a.set_title("Three numbers, three different sets of curves\n ", loc="left", pad=8)
+    worst = scen[scen.accuracy < 1]
+    b.scatter(worst.accuracy * 100, np.arange(len(worst)), s=30,
+              color=COLORS["Pesticide + LB"], zorder=3)
+    b.set(xlim=(-3, 103), ylim=(len(worst) - 0.4, -1.2), xticks=[0, 50, 100],
+          xticklabels=["0%", "50%", "100%"], yticks=np.arange(len(worst)),
+          yticklabels=[f"{s.replace('_', ' ')}  ({n})" for s, n in zip(worst.scenario, worst.n)])
+    b.tick_params(axis="y", labelsize=7, labelcolor=INK, pad=1)
+    b.spines["left"].set_visible(False)
+    b.grid(axis="y", color=GRID, lw=0.8)
+    b.set_axisbelow(True)
+    b.set_title(f"The {len(worst)} scenarios with a wrong call\n"
+                f"(the other {len(scen) - len(worst)} are fully right)", loc="left", pad=8)
+    save(fig, out, "figure5_pipeline_score")
+    print(worst[["scenario", "n", "expected_class", "accuracy"]].to_string(index=False))
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "figures" / "paper"
     out.mkdir(parents=True, exist_ok=True)
@@ -209,6 +290,8 @@ def main():
     figure1(wells, traces, out)
     figure2(wells, traces, out)
     figure3(wells, out)
+    figure4(wells, traces, out)
+    figure5(out)
 
 
 if __name__ == "__main__":
