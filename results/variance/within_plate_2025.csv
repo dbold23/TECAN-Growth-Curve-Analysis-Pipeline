@@ -1,0 +1,25 @@
+plate_id,media,measure,pooled_well_sd,df
+G1,LB,log gain,0.1260055352790419,12
+G1,LB,log max_slope,0.09747479696375536,12
+G1,other,log gain,0.07215477512835715,8
+G1,other,log max_slope,0.10106524033412484,8
+G1,pesticide+LB,log gain,0.041195886429740716,12
+G1,pesticide+LB,log max_slope,0.05324417928339798,12
+G2,LB,log gain,0.029267095666995712,12
+G2,LB,log max_slope,0.05504944023355777,12
+G2,other,log gain,0.09803331427697579,8
+G2,other,log max_slope,0.13209362481020395,8
+G2,pesticide+LB,log gain,0.014669140961166144,12
+G2,pesticide+LB,log max_slope,0.05971337763714361,12
+G3,LB,log gain,0.0529194534870218,12
+G3,LB,log max_slope,0.12207735372465173,12
+G3,other,log gain,0.0498279727152369,8
+G3,other,log max_slope,0.11834765624279277,8
+G3,pesticide+LB,log gain,0.1062885801873937,12
+G3,pesticide+LB,log max_slope,0.14871859552020628,12
+G4,LB,log gain,0.03857749811093141,8
+G4,LB,log max_slope,0.08492351692941748,8
+G4,other,log gain,0.10390558738014309,12
+G4,other,log max_slope,0.14714210310356562,12
+G4,pesticide+LB,log gain,0.06354133415037869,7
+G4,pesticide+LB,log max_slope,0.05644505064382278,7

@@ -267,6 +267,18 @@ Saves annotations to `truncation_validation_audit.csv` (resumable).
 
 ---
 
+### 8. `10_variance_model.py` - Well-Level Variance Model
+
+Fits every well of the 2022 and 2018 plates on its own (max slope, lag, AUC,
+observed gain, Gompertz), then a crossed random-effects model (strain, run
+date, strain x date, plate row, well) per medium, checked on simulated data
+first. Writes `results/variance/`; see `docs/VARIANCE_MODEL.md`.
+
+```bash
+python scripts/10_variance_model.py          # ~15 min on 4 cores
+python scripts/10_variance_model.py --quick  # smoke run
+```
+
 ## Makefile Commands
 
 ```bash
