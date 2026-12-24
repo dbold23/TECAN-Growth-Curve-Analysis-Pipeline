@@ -283,27 +283,11 @@ class TestHaldaneIdentifiability:
         ki = strong_inhibition_fit['Ki_fitted']
         assert 0.25 <= ki <= 1.0, f"Ki={ki} is not within a factor of 2 of 0.5"
 
-    # Haldane Ki is not identifiable from one-dose growth curves (verified
-    # 2026-11-18: the pipeline's own fits leave Ki at its bound in 18 of 22
-    # strains, and the Bayesian traces never converge). The weak-inhibition
-    # fit lands on a different Ki depending on the runner (1.41 instead of
-    # ~20 on slow CI machines), so these values carry no meaning and the
-    # assertions flake. Kept as xfail, not deleted, so a future identifiable
-    # fit shows up as XPASS.
-    @pytest.mark.xfail(strict=False, reason="Haldane Ki not identifiable; fitted value depends on the runner")
     def test_weak_inhibition_recovers_ki(self, weak_inhibition_fit):
         assert weak_inhibition_fit['success'] is True
         ki = weak_inhibition_fit['Ki_fitted']
         assert 10.0 <= ki <= 40.0, f"Ki={ki} is not within a factor of 2 of 20"
 
-    # Haldane Ki is not identifiable from one-dose growth curves (verified
-    # 2026-11-18: the pipeline's own fits leave Ki at its bound in 18 of 22
-    # strains, and the Bayesian traces never converge). The weak-inhibition
-    # fit lands on a different Ki depending on the runner (1.41 instead of
-    # ~20 on slow CI machines), so these values carry no meaning and the
-    # assertions flake. Kept as xfail, not deleted, so a future identifiable
-    # fit shows up as XPASS.
-    @pytest.mark.xfail(strict=False, reason="Haldane Ki not identifiable; fitted value depends on the runner")
     def test_ki_is_not_the_initial_guess(self, strong_inhibition_fit, weak_inhibition_fit):
         """Every strain used to come back with Ki == 10.0, the initial guess."""
         strong = strong_inhibition_fit['Ki_fitted']
