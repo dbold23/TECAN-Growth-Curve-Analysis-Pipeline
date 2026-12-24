@@ -36,8 +36,9 @@ def main(path):
     w = pd.read_csv(ATLAS / "wells.csv")
     ph = pd.read_csv(ATLAS / "phases.csv")
     gp = ph[ph.kind != "decline"].sort_values("t_start")
-    later = gp.groupby(["plate", "well"]).apply(lambda d: d.delta_od.iloc[1:].sum(), include_groups=False)
-    w = w.merge(later.rename("later_gain").reset_index(), on=["plate", "well"], how="left")
+    later = pd.DataFrame([{"plate": k[0], "well": k[1], "later_gain": d.delta_od.iloc[1:].sum()}
+                          for k, d in gp.groupby(["plate", "well"])])
+    w = w.merge(later, on=["plate", "well"], how="left")
     w["later_gain"] = w.later_gain.fillna(0.0)
     w["has_late"] = w.shape_class.isin(LATE)
     w["st"] = w.strain.str.upper()
