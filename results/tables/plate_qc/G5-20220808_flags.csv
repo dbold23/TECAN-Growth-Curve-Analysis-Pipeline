@@ -1,0 +1,5 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,A10,edge_drift,info,0.07189999999999999,0.05,Edge well A10 (MALATHIONANDG/MAL3) drifted +0.072 OD more than interior wells that did not grow: evaporation or condensation,,G5-20220808
+well,A11,edge_drift,info,0.0529,0.05,Edge well A11 (MALATHIONANDG/MAL3) drifted +0.053 OD more than interior wells that did not grow: evaporation or condensation,,G5-20220808
+well,D1,edge_drift,info,0.058200000000000016,0.05,Edge well D1 (DIAZINONANDG/DIAZ28) drifted +0.058 OD more than interior wells that did not grow: evaporation or condensation,,G5-20220808
+well,H10,edge_drift,info,0.14450000000000002,0.05,Edge well H10 (IMIDACLOPRIDANDG/IMID6) drifted +0.145 OD more than interior wells that did not grow: evaporation or condensation,,G5-20220808

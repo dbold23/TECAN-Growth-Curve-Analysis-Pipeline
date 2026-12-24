@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "window_rule": "first_peak",
+  "target_layouts": {
+    "contaminated_blank": "single",
+    "contamination_offset": "offset_restored",
+    "replicate_dropout": "as_generated",
+    "replicate_outlier_high": "as_generated",
+    "diauxic_second_larger": "as_generated"
+  },
+  "target_curves": 122,
+  "target_correct_before": 2,
+  "target_qc_outcome_ok": 112,
+  "control_curves": 229,
+  "control_correct_before": 211,
+  "control_correct_after": 212,
+  "control_flagged_warn_or_fail": 18
+}

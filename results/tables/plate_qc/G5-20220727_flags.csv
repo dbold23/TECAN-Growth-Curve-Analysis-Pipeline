@@ -1,0 +1,5 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+condition,IMIDACLOPRIDANDLB-IMID1Y,replicates_discordant,fail,0.5654,0.15,"IMIDACLOPRIDANDLB-IMID1Y: its wells disagree with no majority (0.02, 0.59, 0.23 OD rise)",,G5-20220727
+condition,IMIDACLOPRIDANDLB-IMID1Y,replicate_timing,warn,11.999673055555556,11.87467125,IMIDACLOPRIDANDLB-IMID1Y: replicates reach half their rise 12.0 h apart,,G5-20220727
+well,A3,replicate_outlier_low,warn,0.2489,0.4984,IMIDACLOPRIDANDLB-IMID2: well A3 grew less (0.25 OD) than its replicates (0.50); kept,,G5-20220727
+plate,row A,position_gradient,info,-0.20236253009753483,0.15,Wells in row A rise -20 % against their replicates elsewhere (6 wells),,G5-20220727
