@@ -21,8 +21,8 @@ The figures below are conditional on inputs nobody has measured yet. Each is rep
 
 - **strain_by_day_mu_cv = 0.15 fraction**  
   How much one strain's growth rate moves from day to day RELATIVE to its neighbours on the same plate.  A shared day effect cancels when strains share a plate; this part does not.  
-  _Replaced by:_ proposal 2 (PR #9): a strain-by-day variance component, which it does not yet report  
-  _Why this stand-in:_ Not measured.  Set to PR #9's total day-to-day SD on 2022 LB (0.15), on the reasoning that the strain-specific part of a day effect cannot exceed the whole of it.  That makes it a ceiling rather than a centre, so near-clone power quoted from it is on the cautious side.
+  _Replaced by:_ more than the 3 LB run dates PR #9 has: with three dates the interaction cannot be separated from zero  
+  _Why this stand-in:_ PR #9's point estimate on 2022 Group 5 LB, not a ceiling: 0.15 with a 95 % interval of 0-0.32, or 0.20 [0-0.34] without the 8 replicate-flagged wells; the plate-wide run-date effect is 0 [0-0.23].  The data cannot tell it from zero, so it is held as a stated assumption and the report sweeps it up to 0.33.  The glucose plates do identify the component, but in OD units on near-zero growth (0.004 OD/h on a mean max slope of 0.010, about 0.4 relative), which does not carry over to rich medium.
 
 - **between_day_a_cv = 0.15 fraction**  
   Day-to-day spread in final yield.  
@@ -234,7 +234,7 @@ True IC50 of 0.1x and 3.0x the current dose show what happens when the centring 
 
 ## Near-clone comparison: Mal1 to Mal8 on one plate, repeated on several dates
 
-`NEXT_MALATHION_NEARCLONES` in `plates/`. Mal2 is a different lineage; the other seven are near-identical. Power rests on the placeholder `strain_by_day_mu_cv`.
+`NEXT_MALATHION_NEARCLONES` in `plates/`. Mal2 is a different lineage; the other seven are near-identical. Power rests on the stated assumption `strain_by_day_mu_cv`.
 
 | noise | tests | true_ratio | dates | power | false_positive_rate |
 |---|---|---|---|---|---|
@@ -286,3 +286,40 @@ True IC50 of 0.1x and 3.0x the current dose show what happens when the centring 
 | 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 4 | 0.38 | 0.06 |
 | 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 5 | 0.52 | 0.07 |
 | 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 6 | 0.77 | 0.05 |
+
+Sensitivity to the strain-by-day spread (1.5x difference, 2025-like plate). PR #9's point estimate is 0.15 with an interval of 0-0.32, and with three dates the data cannot separate it from zero:
+
+| strain_by_day_cv | tests | dates | power | false_positive_rate |
+|---|---|---|---|---|
+| 0.00 | outlier_lineage | 3 | 1.00 | 0.01 |
+| 0.00 | outlier_lineage | 4 | 1.00 | 0.01 |
+| 0.00 | outlier_lineage | 5 | 1.00 | 0.03 |
+| 0.00 | outlier_lineage | 6 | 1.00 | 0.05 |
+| 0.00 | one_clone | 3 | 0.66 | 0.03 |
+| 0.00 | one_clone | 4 | 0.99 | 0.09 |
+| 0.00 | one_clone | 5 | 1.00 | 0.03 |
+| 0.00 | one_clone | 6 | 1.00 | 0.04 |
+| 0.15 | outlier_lineage | 3 | 0.62 | 0.03 |
+| 0.15 | outlier_lineage | 4 | 0.85 | 0.02 |
+| 0.15 | outlier_lineage | 5 | 0.98 | 0.03 |
+| 0.15 | outlier_lineage | 6 | 0.99 | 0.03 |
+| 0.15 | one_clone | 3 | 0.14 | 0.05 |
+| 0.15 | one_clone | 4 | 0.37 | 0.06 |
+| 0.15 | one_clone | 5 | 0.70 | 0.07 |
+| 0.15 | one_clone | 6 | 0.86 | 0.04 |
+| 0.25 | outlier_lineage | 3 | 0.36 | 0.03 |
+| 0.25 | outlier_lineage | 4 | 0.52 | 0.02 |
+| 0.25 | outlier_lineage | 5 | 0.70 | 0.03 |
+| 0.25 | outlier_lineage | 6 | 0.83 | 0.02 |
+| 0.25 | one_clone | 3 | 0.06 | 0.05 |
+| 0.25 | one_clone | 4 | 0.14 | 0.06 |
+| 0.25 | one_clone | 5 | 0.32 | 0.07 |
+| 0.25 | one_clone | 6 | 0.45 | 0.02 |
+| 0.33 | outlier_lineage | 3 | 0.24 | 0.03 |
+| 0.33 | outlier_lineage | 4 | 0.36 | 0.02 |
+| 0.33 | outlier_lineage | 5 | 0.48 | 0.04 |
+| 0.33 | outlier_lineage | 6 | 0.62 | 0.02 |
+| 0.33 | one_clone | 3 | 0.06 | 0.06 |
+| 0.33 | one_clone | 4 | 0.08 | 0.06 |
+| 0.33 | one_clone | 5 | 0.20 | 0.06 |
+| 0.33 | one_clone | 6 | 0.29 | 0.03 |

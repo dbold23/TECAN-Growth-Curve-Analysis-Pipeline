@@ -15,7 +15,7 @@ Two of the three power questions rest on a number nobody has measured yet.
 |---|---|---|
 | `detection_limit_od` | 0.08 OD, blank-paired statistic only | a spike-in run through that statistic. Proposal 1 (PR #4) has now measured the *split-fit* limit, 0.041 OD, recorded as `detection_limit_split_fit_od`; it does not transfer, see below |
 | `between_day_mu_cv`, `between_day_a_cv` | 0.35, 0.15 | proposal 2 (PR #9). Measured 0.15 [0, 0.33] on 3 LB dates; 0.35 kept as the conservative top of that interval |
-| `strain_by_day_mu_cv` | 0.15 | proposal 2 (PR #9): a strain-by-day component, not yet reported; 0.15 is a ceiling |
+| `strain_by_day_mu_cv` | 0.15 | proposal 2 (PR #9) point estimate, interval 0-0.32; three dates cannot separate it from zero, so it is a stated assumption and the report sweeps it to 0.33 |
 | `inhibition_ic50_dose_fraction`, `inhibition_hill_slope` | 0.5x, 1.0 | the lab's own dose series, once run |
 | `pyrethroid_max_soluble_multiple` | 4x current dose | the lab's stock concentration and carrier solvent |
 
@@ -79,7 +79,15 @@ nine of the twelve columns.
   6 dates. On a 2022-like plate (well CV 0.38, row 0.23) the lineage test reaches 27 %
   / 40 % / 60 % / 76 % and the blind search 9-36 %, so keep strains off the edge rows,
   where rows A and H read low, or analyse with an edge term. The null arm fires at most
-  7 % of the time. Power rests on the placeholder `strain_by_day_mu_cv`.
+  7 % of the time. Power rests on `strain_by_day_mu_cv`, a stated assumption:
+  PR #9's point estimate is 0.15 with a 95 % interval of 0-0.32, and with three dates the
+  data cannot separate it from zero. The report sweeps it. For a 1.5x difference, the
+  different lineage is found with 3 / 4 / 5 / 6 dates 62 / 85 / 98 / 99 % of the time at
+  0.15, 36 / 52 / 70 / 83 % at 0.25 and 24 / 36 / 48 / 62 % at 0.33. The blind search is
+  70 % at five dates and 86 % at six when the spread is 0.15, but 20-29 % at 0.33. If the
+  true spread is near the top of its interval, this design needs more than six dates or
+  more wells per strain, so measure it first by running the plate on three dates and
+  refitting.
 
 ## Asks for the lab
 

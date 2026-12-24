@@ -372,12 +372,18 @@ _PLACEHOLDERS: List[Assumption] = [
             "neighbours on the same plate.  A shared day effect cancels when strains share a "
             "plate; this part does not."
         ),
-        blocked_on="proposal 2 (PR #9): a strain-by-day variance component, which it does not yet report",
+        blocked_on=(
+            "more than the 3 LB run dates PR #9 has: with three dates the interaction cannot "
+            "be separated from zero"
+        ),
         rationale=(
-            "Not measured.  Set to PR #9's total day-to-day SD on 2022 LB (0.15), on the "
-            "reasoning that the strain-specific part of a day effect cannot exceed the "
-            "whole of it.  That makes it a ceiling rather than a centre, so near-clone "
-            "power quoted from it is on the cautious side."
+            "PR #9's point estimate on 2022 Group 5 LB, not a ceiling: 0.15 with a 95 % "
+            "interval of 0-0.32, or 0.20 [0-0.34] without the 8 replicate-flagged wells; the "
+            "plate-wide run-date effect is 0 [0-0.23].  The data cannot tell it from zero, so "
+            "it is held as a stated assumption and the report sweeps it up to 0.33.  The "
+            "glucose plates do identify the component, but in OD units on near-zero growth "
+            "(0.004 OD/h on a mean max slope of 0.010, about 0.4 relative), which does not "
+            "carry over to rich medium."
         ),
     ),
     Assumption(

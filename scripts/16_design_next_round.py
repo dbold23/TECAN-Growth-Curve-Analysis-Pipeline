@@ -135,6 +135,21 @@ def sweep_near_clones(n_sims: int) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def sweep_near_clone_sensitivity(n_sims: int) -> pd.DataFrame:
+    """Near-clone power as the strain-by-day spread runs from the point estimate to the interval top."""
+    rows = []
+    for sbd in (0.0, 0.15, 0.25, 0.33):
+        aset = DESIGN_ASSUMPTIONS.replace("strain_by_day_mu_cv", sbd,
+                                          source="sensitivity sweep, not a measurement")
+        for target in ("outlier_lineage", "one_clone"):
+            for n_days in (3, 4, 5, 6):
+                r = power_strain_difference(n_days=n_days, true_ratio=1.5, target=target,
+                                            n_sims=n_sims, assumptions=aset, seed=51 + n_days)
+                rows.append({"strain_by_day_cv": sbd, "tests": target, "dates": n_days,
+                             "power": r.power, "false_positive_rate": r.false_positive_rate})
+    return pd.DataFrame(rows)
+
+
 def md(df: pd.DataFrame) -> str:
     out = df.copy()
     for c in out.columns:
@@ -172,6 +187,7 @@ def main() -> int:
     growth = sweep_growth_detection(n_sims)
     days = sweep_days(n_sims)
     clones = sweep_near_clones(n_sims)
+    clone_sens = sweep_near_clone_sensitivity(n_sims)
     nc_plate = near_clone_plate([f"MAL{i}" for i in range(1, 9)])
     nc_plate.write(out / "plates")
     print(f"{nc_plate.name}: {nc_plate.n_wells_used} wells")
@@ -189,7 +205,7 @@ def main() -> int:
     plan = pd.DataFrame(plan_rows)
 
     for name, df in (("existing_layout_audit", audit), ("dose_response_sweep", dose),
-                     ("growth_detection_sweep", growth), ("repeat_days", days), ("near_clone_power", clones),
+                     ("growth_detection_sweep", growth), ("repeat_days", days), ("near_clone_power", clones), ("near_clone_sensitivity", clone_sens),
                      ("plate_plan", plan)):
         df.to_csv(out / f"{name}.csv", index=False)
 
@@ -236,9 +252,15 @@ def main() -> int:
         "## Near-clone comparison: Mal1 to Mal8 on one plate, repeated on several dates",
         "",
         "`NEXT_MALATHION_NEARCLONES` in `plates/`. Mal2 is a different lineage; the other seven "
-        "are near-identical. Power rests on the placeholder `strain_by_day_mu_cv`.",
+        "are near-identical. Power rests on the stated assumption `strain_by_day_mu_cv`.",
         "",
         md(clones),
+        "",
+        "Sensitivity to the strain-by-day spread (1.5x difference, 2025-like plate). PR #9's point "
+        "estimate is 0.15 with an interval of 0-0.32, and with three dates the data cannot "
+        "separate it from zero:",
+        "",
+        md(clone_sens),
         "",
     ]
     (out / "REPORT.md").write_text("\n".join(lines))
