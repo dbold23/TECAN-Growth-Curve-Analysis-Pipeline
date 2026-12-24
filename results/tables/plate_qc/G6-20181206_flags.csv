@@ -1,0 +1,6 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,A5,blank_growth,fail,0.9585999990000001,0.1,"Blank A5 (IMIDACLOPRIDANDLB) rose 0.96 OD above its start from 14.5 h: contaminated, not used as a blank",drop_blank,G6-20181206
+well,G4,blank_growth,fail,1.3666999709999998,0.1,"Blank G4 (IMIDACLOPRIDANDLB) rose 1.37 OD above its start from 7.5 h: contaminated, not used as a blank",drop_blank,G6-20181206
+media,IMIDACLOPRIDANDLB,blank_replaced,warn,2.0,,"IMIDACLOPRIDANDLB: contaminated blank(s) A5, G4 left out; blanked with H4",drop_blank,G6-20181206
+well,A1,edge_drift,info,0.071399994,0.05,Edge well A1 (IMIDACLOPRID/IMID6) drifted +0.071 OD more than interior wells that did not grow: evaporation or condensation,,G6-20181206
+well,A4,edge_drift,info,0.082200005,0.05,Edge well A4 (IMIDACLOPRID/IMID2) drifted +0.082 OD more than interior wells that did not grow: evaporation or condensation,,G6-20181206

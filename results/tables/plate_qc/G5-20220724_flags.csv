@@ -1,0 +1,4 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,A2,replicate_dropout,warn,0.042599999999999985,0.2636,"IMIDACLOPRIDANDLB-IMID1Y: well A2 rose 0.04 OD while its replicates rose 0.26; left out of the average (no cells, or a failed well)",exclude_well,G5-20220724
+condition,IMIDACLOPRIDANDLB-IMID3,replicate_timing,warn,17.499523333333332,11.874657777777777,IMIDACLOPRIDANDLB-IMID3: replicates reach half their rise 17.5 h apart,,G5-20220724
+plate,row G,position_gradient,info,0.39661835748792273,0.15,Wells in row G rise +40 % against their replicates elsewhere (7 wells),,G5-20220724

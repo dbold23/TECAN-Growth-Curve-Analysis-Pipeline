@@ -1,0 +1,18 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,C1,blank_settling,info,-0.24215,-0.05,Blank C1 (PERMETHRIN) fell 0.24 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,C2,blank_settling,info,-0.21139999999999998,-0.05,Blank C2 (PERMETHRIN) fell 0.21 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,C3,blank_settling,info,-0.24080000000000001,-0.05,Blank C3 (PERMETHRIN) fell 0.24 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,D1,blank_settling,info,-0.17174999999999999,-0.05,Blank D1 (PERMETHRINANDLB) fell 0.17 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,D2,blank_settling,info,-0.06234999999999996,-0.05,Blank D2 (PERMETHRINANDLB) fell 0.06 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,D3,blank_drift_up,warn,0.05134999999999995,0.05,Blank D3 (PERMETHRINANDLB) rose 0.051 OD: watch for contamination or evaporation,,G4
+well,D3,blank_settling,info,-0.09345000000000003,-0.05,Blank D3 (PERMETHRINANDLB) fell 0.09 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,E1,blank_settling,info,-0.0975,-0.05,Blank E1 (LAMBDACYHALOTHRIN) fell 0.10 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,E2,blank_settling,info,-0.07765,-0.05,Blank E2 (LAMBDACYHALOTHRIN) fell 0.08 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,E3,blank_settling,info,-0.091,-0.05,Blank E3 (LAMBDACYHALOTHRIN) fell 0.09 OD over the run (emulsion settling); samples in this media inherit the same fall,,G4
+well,D1,blank_disagrees,warn,0.0590738219895288,0.05,Blank D1 differs from the other PERMETHRINANDLB blank(s) by 0.059 OD on average,,G4
+media,PERMETHRIN,blank_settling_mismatch,warn,0.0804,0.05,PERMETHRIN: blanks fall 0.241 OD over the run but its non-growing sample wells fall only 0.160; blank subtraction adds about 0.080 OD of false growth to every sample (rises this small are not evidence of growth),,G4
+media,PERMETHRINANDLB,blank_settling_spread,info,2.754611066559745,1.5,"PERMETHRINANDLB: its blanks settle unevenly (D1 -0.172, D2 -0.062, D3 -0.093 OD); the blank correction is uncertain by about the difference",,G4
+media,LAMBDACYHALOTHRIN,blank_settling_mismatch,warn,0.065,0.05,LAMBDACYHALOTHRIN: blanks fall 0.091 OD over the run but its non-growing sample wells fall only 0.026; blank subtraction adds about 0.065 OD of false growth to every sample (rises this small are not evidence of growth),,G4
+condition,PERMETHRINANDLB-CISPERM1,replicate_lone_grower,fail,0.94255,0.0069999999999999785,"PERMETHRINANDLB-CISPERM1: only well D11 grew (0.94 OD); 2 replicate(s) stayed flat (0.01, 0.00): contamination of one well, or growth that did not reproduce",,G4
+condition,PERMETHRINANDLB-CYPERM2,replicate_late_growth,fail,0.0,0.9823500000000001,"PERMETHRINANDLB-CYPERM2: well H4 stayed flat while H5, H6 grew only late (half their rise after 48 h): late contamination cannot be ruled out",,G4
+plate,layout,blanks_segregated,info,3.0,,"All blanks sit in column(s) 1, 2, 3 and no sample shares them: a position effect (settling, evaporation, temperature) cannot be told apart from the blank correction",,G4

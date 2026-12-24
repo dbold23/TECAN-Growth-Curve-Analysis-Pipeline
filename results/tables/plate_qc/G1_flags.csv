@@ -1,0 +1,15 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,B1,blank_growth,fail,0.1858,0.1,"Blank B1 (H2O) rose 0.19 OD above its start from 2.2 h: contaminated, not used as a blank",drop_blank,G1
+well,C1,blank_settling,info,-0.2239,-0.05,Blank C1 (Bifenthrin) fell 0.22 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+well,C2,blank_settling,info,-0.16360000000000002,-0.05,Blank C2 (Bifenthrin) fell 0.16 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+well,C3,blank_settling,info,-0.14450000000000002,-0.05,Blank C3 (Bifenthrin) fell 0.14 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+well,E1,blank_settling,info,-0.20605,-0.05,Blank E1 (LambdaCyhalothrin) fell 0.21 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+well,E2,blank_settling,info,-0.11395,-0.05,Blank E2 (LambdaCyhalothrin) fell 0.11 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+well,E3,blank_settling,info,-0.13060000000000002,-0.05,Blank E3 (LambdaCyhalothrin) fell 0.13 OD over the run (emulsion settling); samples in this media inherit the same fall,,G1
+media,Bifenthrin,blank_settling_spread,info,1.5494809688581312,1.5,"Bifenthrin: its blanks settle unevenly (C1 -0.224, C2 -0.164, C3 -0.145 OD); the blank correction is uncertain by about the difference",,G1
+media,LambdaCyhalothrin,blank_settling_spread,info,1.8082492321193508,1.5,"LambdaCyhalothrin: its blanks settle unevenly (E1 -0.206, E2 -0.114, E3 -0.131 OD); the blank correction is uncertain by about the difference",,G1
+media,H2O,blank_replaced,warn,1.0,,"H2O: contaminated blank(s) B1 left out; blanked with B2, B3",drop_blank,G1
+well,C10,high_start,warn,0.16160000000000002,0.12,"C10 (LambdaCyhalothrin-LCY4) starts 0.162 OD above its blank, 100 % of its final level, and never grows: cloudier medium, precipitate or a wrong blank",,G1
+well,C11,high_start,warn,0.17235,0.12,"C11 (LambdaCyhalothrin-LCY4) starts 0.172 OD above its blank, 100 % of its final level, and never grows: cloudier medium, precipitate or a wrong blank",,G1
+well,C12,high_start,warn,0.1738,0.12,"C12 (LambdaCyhalothrin-LCY4) starts 0.174 OD above its blank, 97 % of its final level, and never grows: cloudier medium, precipitate or a wrong blank",,G1
+plate,layout,blanks_segregated,info,3.0,,"All blanks sit in column(s) 1, 2, 3 and no sample shares them: a position effect (settling, evaporation, temperature) cannot be told apart from the blank correction",,G1

@@ -1,0 +1,2 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,G12,edge_drift,info,0.0914,0.05,Edge well G12 (DIAZINONANDG/DIAZ28) drifted +0.091 OD more than interior wells that did not grow: evaporation or condensation,,G5-20220805
