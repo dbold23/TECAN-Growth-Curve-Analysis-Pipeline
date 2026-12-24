@@ -1,0 +1,9 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,A1,blank_growth,fail,0.19000000000000003,0.1,"Blank A1 (LB) rose 0.19 OD above its start from 85.5 h: contaminated, not used as a blank",drop_blank,G2
+well,B1,blank_growth,fail,1.8168499999999999,0.1,"Blank B1 (MALATHIONANDLB) rose 1.82 OD above its start from 11.0 h: contaminated, not used as a blank",drop_blank,G2
+well,C1,blank_settling,info,-0.10125000000000003,-0.05,Blank C1 (H2O) fell 0.10 OD over the run (emulsion settling); samples in this media inherit the same fall,,G2
+well,E1,blank_settling,info,-0.053450000000000025,-0.05,Blank E1 (LAMBDACYHALOTHRIN) fell 0.05 OD over the run (emulsion settling); samples in this media inherit the same fall,,G2
+media,LB,blank_replaced,warn,1.0,,"LB: contaminated blank(s) A1 left out; blanked with A2, A3",drop_blank,G2
+media,MALATHIONANDLB,blank_replaced,warn,1.0,,"MALATHIONANDLB: contaminated blank(s) B1 left out; blanked with B2, B3",drop_blank,G2
+condition,LAMBDACYHALOTHRIN-LCY1,replicate_lone_grower,fail,0.25435,0.0007749999999999979,"LAMBDACYHALOTHRIN-LCY1: only well H12 grew (0.25 OD); 2 replicate(s) stayed flat (0.00, 0.00): contamination of one well, or growth that did not reproduce",,G2
+plate,layout,blanks_segregated,info,3.0,,"All blanks sit in column(s) 1, 2, 3 and no sample shares them: a position effect (settling, evaporation, temperature) cannot be told apart from the blank correction",,G2

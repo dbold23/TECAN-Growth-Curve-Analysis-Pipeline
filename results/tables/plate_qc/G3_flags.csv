@@ -1,0 +1,5 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,E1,blank_drift_up,warn,0.05025000000000002,0.05,Blank E1 (LAMBDACYHALOTHRIN) rose 0.050 OD: watch for contamination or evaporation,,G3
+well,E2,blank_drift_up,warn,0.05105000000000001,0.05,Blank E2 (LAMBDACYHALOTHRIN) rose 0.051 OD: watch for contamination or evaporation,,G3
+well,E3,blank_drift_up,warn,0.05645,0.05,Blank E3 (LAMBDACYHALOTHRIN) rose 0.056 OD: watch for contamination or evaporation,,G3
+plate,layout,blanks_segregated,info,3.0,,"All blanks sit in column(s) 1, 2, 3 and no sample shares them: a position effect (settling, evaporation, temperature) cannot be told apart from the blank correction",,G3

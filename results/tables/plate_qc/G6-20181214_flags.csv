@@ -1,0 +1,2 @@
+level,target,check,severity,value,threshold,message,action,plate_id
+well,C1,replicate_outlier_high,warn,1.395599983,0.442550015,IMIDACLOPRIDANDLB-IMID6: well C1 rose 1.40 OD against 0.44 in its replicates; left out of the average,exclude_well,G6-20181214

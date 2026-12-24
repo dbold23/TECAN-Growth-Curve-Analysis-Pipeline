@@ -1,0 +1,9 @@
+plate_id,curve_id,is_good_before_qc,is_good,qc_status,qc_reason
+G2,MALATHIONANDLB-MAL10,False,True,corrected,blank dropped B1
+G4,PERMETHRINANDLB-CISPERM1,True,False,fail,"only well D11 grew (0.94 OD); 2 replicate(s) stayed flat (0.01, 0.00)"
+G4,PERMETHRINANDLB-CYPERM2,True,False,fail,"well H4 stayed flat while H5, H6 grew only late (half their rise after 48 h): late contamination cannot be ruled out"
+G6-20181206,IMIDACLOPRIDANDLB-IMID9,False,True,corrected,"blank dropped A5, G4"
+G6-20181206,IMIDACLOPRIDANDLB-IMID6,False,True,corrected,"blank dropped A5, G4"
+G6-20181206,IMIDACLOPRIDANDLB-IMID2,False,True,corrected,"blank dropped A5, G4"
+G6-20181206,IMIDACLOPRIDANDLB-IMID8,False,True,corrected,"blank dropped A5, G4"
+G6-20181206,IMIDACLOPRIDANDLB-IMID5,False,True,corrected,"blank dropped A5, G4"
