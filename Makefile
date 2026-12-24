@@ -57,6 +57,7 @@ SEED = 42
         run-advanced-ensemble run-compare-methods run-compare-bad \
         train-classifier validate validate-synthetic validate-truncation \
         synthetic-data synthetic-verify validation-summary \
+        inference-data inference-train inference-heldout inference-eval \
         clean
 
 # ─── Help ────────────────────────────────────────────────────────────────────
@@ -159,6 +160,27 @@ train-classifier: ## Train ML classifier on synthetic curves (audited real curve
 
 install: ## Install Python dependencies (core + interface + tests)
 	$(PYTHON) -m pip install -r requirements.txt
+
+# ─── Simulation-trained inference (curve_inference/, needs requirements-inference.txt) ──
+
+HELDOUT_SCENARIOS = sudden_crash dip_and_recover diauxic_second_larger \
+                    contamination_offset evaporation_drift
+
+inference-data: ## Simulate the train/val/test sets for curve_inference (~6 min)
+	$(PYTHON) -m curve_inference.simulate --split val --per-scenario 300
+	$(PYTHON) -m curve_inference.simulate --split test --per-scenario 600
+	$(PYTHON) -m curve_inference.simulate --split train --per-scenario 2500
+
+inference-train: ## Train the curve_inference model (~25 min on 4 CPU cores)
+	$(PYTHON) -m curve_inference.train --epochs 25
+
+inference-heldout: ## Train the stress-test model with 5 scenarios left out
+	$(PYTHON) -m curve_inference.train --epochs 25 \
+		--out models/curve_inference/curvenet_heldout.pt --exclude $(HELDOUT_SCENARIOS)
+
+inference-eval: ## Calibration, benchmark, real-well and held-out report
+	$(PYTHON) -m curve_inference.evaluate \
+		--heldout models/curve_inference/curvenet_heldout.pt
 
 test: ## Run test suite
 	$(PYTHON) -m pytest tests/ -v --tb=short
