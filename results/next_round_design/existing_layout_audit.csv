@@ -1,0 +1,5 @@
+plate,wells_keyed,media,solvent_control,glucose_alone,water_control,blanks_per_medium_min,max_rows_spanned_by_a_medium
+Group1,96,8,False,False,True,3,2
+Group2,90,6,False,False,True,3,2
+Group3,90,6,False,False,True,3,3
+Group4,78,6,False,False,True,3,2

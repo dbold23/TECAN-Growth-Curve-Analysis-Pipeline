@@ -1,0 +1,6 @@
+pesticide,plates,wells,doses_x_current,ladder_capped
+permethrin,3,288,0.125 0.2973 0.7071 1.6818 4,True
+bifenthrin,2,192,0.125 0.2973 0.7071 1.6818 4,True
+lambda_cyhalothrin,2,192,0.125 0.2973 0.7071 1.6818 4,True
+imidacloprid,2,192,0.125 0.3536 1 2.8284 8,False
+malathion,2,192,0.125 0.3536 1 2.8284 8,False

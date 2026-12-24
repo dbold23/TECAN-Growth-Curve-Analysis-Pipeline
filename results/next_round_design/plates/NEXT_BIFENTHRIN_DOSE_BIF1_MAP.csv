@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,True,
+A2,BIFENTHRIN_0p125X,BIF1,test,0.125,bifenthrin,True,pesticide as sole carbon source
+A3,LB,BIF1,test,,,True,rich-medium reference
+A4,GLUCOSE,BIF1,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+A5,H2O,BLANK,blank,,,True,
+A6,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,True,"carrier solvent at the top dose's concentration, no pesticide"
+A7,BIFENTHRIN_0p125X_LB,BIF1,test,0.125,bifenthrin,True,inhibition arm: dose on top of LB
+A8,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,True,
+A9,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,True,
+A10,BIFENTHRIN_4X_LB,BLANK,blank,4.0,bifenthrin,True,
+A11,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,True,
+A12,BIFENTHRIN_1p6818X,BIF1,test,1.6818,bifenthrin,True,pesticide as sole carbon source
+B1,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,True,
+B2,BIFENTHRIN_4X,BIF1,test,4.0,bifenthrin,False,pesticide as sole carbon source
+B3,BIFENTHRIN_0p125X_LB,BIF1,test,0.125,bifenthrin,False,inhibition arm: dose on top of LB
+B4,H2O,BLANK,blank,,,False,
+B5,GLUCOSE,BLANK,blank,,,False,
+B6,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,False,
+B7,BIFENTHRIN_0p7071X,BIF1,test,0.7071,bifenthrin,False,pesticide as sole carbon source
+B8,BIFENTHRIN_0p7071X_LB,BLANK,blank,0.7071,bifenthrin,False,
+B9,BIFENTHRIN_SOLVENT,BIF1,solvent_control,0.0,bifenthrin,False,does the strain grow on the carrier alone?
+B10,H2O,BIF1,water_control,,,False,carry-over from the starter culture
+B11,BIFENTHRIN_0p7071X,BIF1,test,0.7071,bifenthrin,False,pesticide as sole carbon source
+B12,BIFENTHRIN_4X_LB,BIF1,test,4.0,bifenthrin,True,inhibition arm: dose on top of LB
+C1,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,True,
+C2,BIFENTHRIN_0p7071X_LB,BIF1,test,0.7071,bifenthrin,False,inhibition arm: dose on top of LB
+C3,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+C4,BIFENTHRIN_0p125X_LB,BIF1,test,0.125,bifenthrin,False,inhibition arm: dose on top of LB
+C5,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,False,
+C6,BIFENTHRIN_0p2973X,BIF1,test,0.2973,bifenthrin,False,pesticide as sole carbon source
+C7,BIFENTHRIN_4X_LB,BLANK,blank,4.0,bifenthrin,False,
+C8,BIFENTHRIN_0p125X_LB,BLANK,blank,0.125,bifenthrin,False,
+C9,GLUCOSE,BIF1,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+C10,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,False,
+C11,BIFENTHRIN_0p2973X,BIF1,test,0.2973,bifenthrin,False,pesticide as sole carbon source
+C12,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,True,
+D1,BIFENTHRIN_4X_LB,BIF1,test,4.0,bifenthrin,True,inhibition arm: dose on top of LB
+D2,GLUCOSE,BLANK,blank,,,False,
+D3,BIFENTHRIN_0p125X_LB,BLANK,blank,0.125,bifenthrin,False,
+D4,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,False,
+D5,BIFENTHRIN_0p125X,BIF1,test,0.125,bifenthrin,False,pesticide as sole carbon source
+D6,BIFENTHRIN_SOLVENT,BIF1,solvent_control,0.0,bifenthrin,False,does the strain grow on the carrier alone?
+D7,LB,BIF1,test,,,False,rich-medium reference
+D8,BIFENTHRIN_0p7071X_LB,BIF1,test,0.7071,bifenthrin,False,inhibition arm: dose on top of LB
+D9,H2O,BIF1,water_control,,,False,carry-over from the starter culture
+D10,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,False,
+D11,GLUCOSE,BLANK,blank,,,False,
+D12,LB,BLANK,blank,,,True,
+E1,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,True,
+E2,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,False,
+E3,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,False,
+E4,H2O,BIF1,water_control,,,False,carry-over from the starter culture
+E5,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,False,
+E6,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+E7,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+E8,H2O,BLANK,blank,,,False,
+E9,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,False,
+E10,GLUCOSE,BLANK,blank,,,False,
+E11,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,False,
+E12,BIFENTHRIN_1p6818X,BIF1,test,1.6818,bifenthrin,True,pesticide as sole carbon source
+F1,BIFENTHRIN_0p7071X_LB,BLANK,blank,0.7071,bifenthrin,True,
+F2,BIFENTHRIN_0p7071X,BIF1,test,0.7071,bifenthrin,False,pesticide as sole carbon source
+F3,BIFENTHRIN_4X_LB,BLANK,blank,4.0,bifenthrin,False,
+F4,GLUCOSE,BLANK,blank,,,False,
+F5,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,False,
+F6,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,False,
+F7,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,False,
+F8,BIFENTHRIN_4X,BIF1,test,4.0,bifenthrin,False,pesticide as sole carbon source
+F9,LB,BLANK,blank,,,False,
+F10,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+F11,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,False,
+F12,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,True,
+G1,BIFENTHRIN_SOLVENT,BIF1,solvent_control,0.0,bifenthrin,True,does the strain grow on the carrier alone?
+G2,BIFENTHRIN_0p7071X_LB,BLANK,blank,0.7071,bifenthrin,False,
+G3,BIFENTHRIN_SOLVENT,BLANK,blank,0.0,bifenthrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+G4,BIFENTHRIN_0p125X,BLANK,blank,0.125,bifenthrin,False,
+G5,LB,BIF1,test,,,False,rich-medium reference
+G6,H2O,BLANK,blank,,,False,
+G7,BIFENTHRIN_0p2973X,BIF1,test,0.2973,bifenthrin,False,pesticide as sole carbon source
+G8,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,False,
+G9,H2O,BLANK,blank,,,False,
+G10,BIFENTHRIN_0p2973X,BLANK,blank,0.2973,bifenthrin,False,
+G11,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,False,
+G12,GLUCOSE,BIF1,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+H1,BIFENTHRIN_0p7071X_LB,BIF1,test,0.7071,bifenthrin,True,inhibition arm: dose on top of LB
+H2,BIFENTHRIN_0p7071X,BLANK,blank,0.7071,bifenthrin,True,
+H3,BIFENTHRIN_0p125X,BIF1,test,0.125,bifenthrin,True,pesticide as sole carbon source
+H4,BIFENTHRIN_0p125X_LB,BLANK,blank,0.125,bifenthrin,True,
+H5,BIFENTHRIN_1p6818X,BLANK,blank,1.6818,bifenthrin,True,
+H6,BIFENTHRIN_4X,BLANK,blank,4.0,bifenthrin,True,
+H7,BIFENTHRIN_1p6818X,BIF1,test,1.6818,bifenthrin,True,pesticide as sole carbon source
+H8,H2O,BLANK,blank,,,True,
+H9,GLUCOSE,BLANK,blank,,,True,
+H10,BIFENTHRIN_4X,BIF1,test,4.0,bifenthrin,True,pesticide as sole carbon source
+H11,BIFENTHRIN_4X_LB,BIF1,test,4.0,bifenthrin,True,inhibition arm: dose on top of LB
+H12,LB,BLANK,blank,,,True,

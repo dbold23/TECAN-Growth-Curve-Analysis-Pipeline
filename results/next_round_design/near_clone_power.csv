@@ -1,0 +1,49 @@
+noise,tests,true_ratio,dates,power,false_positive_rate
+2025-like plate (well CV 0.10),outlier_lineage,1.25,3,0.276,0.028
+2025-like plate (well CV 0.10),outlier_lineage,1.25,4,0.428,0.044
+2025-like plate (well CV 0.10),outlier_lineage,1.25,5,0.584,0.024
+2025-like plate (well CV 0.10),outlier_lineage,1.25,6,0.736,0.024
+2025-like plate (well CV 0.10),outlier_lineage,1.5,3,0.612,0.028
+2025-like plate (well CV 0.10),outlier_lineage,1.5,4,0.884,0.044
+2025-like plate (well CV 0.10),outlier_lineage,1.5,5,0.984,0.024
+2025-like plate (well CV 0.10),outlier_lineage,1.5,6,0.984,0.024
+2025-like plate (well CV 0.10),outlier_lineage,2.0,3,0.944,0.028
+2025-like plate (well CV 0.10),outlier_lineage,2.0,4,1.0,0.044
+2025-like plate (well CV 0.10),outlier_lineage,2.0,5,1.0,0.024
+2025-like plate (well CV 0.10),outlier_lineage,2.0,6,1.0,0.024
+2025-like plate (well CV 0.10),one_clone,1.25,3,0.096,0.044
+2025-like plate (well CV 0.10),one_clone,1.25,4,0.148,0.064
+2025-like plate (well CV 0.10),one_clone,1.25,5,0.16,0.072
+2025-like plate (well CV 0.10),one_clone,1.25,6,0.34,0.036
+2025-like plate (well CV 0.10),one_clone,1.5,3,0.176,0.044
+2025-like plate (well CV 0.10),one_clone,1.5,4,0.38,0.064
+2025-like plate (well CV 0.10),one_clone,1.5,5,0.62,0.072
+2025-like plate (well CV 0.10),one_clone,1.5,6,0.84,0.036
+2025-like plate (well CV 0.10),one_clone,2.0,3,0.344,0.044
+2025-like plate (well CV 0.10),one_clone,2.0,4,0.788,0.064
+2025-like plate (well CV 0.10),one_clone,2.0,5,0.976,0.072
+2025-like plate (well CV 0.10),one_clone,2.0,6,1.0,0.036
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.25,3,0.136,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.25,4,0.152,0.004
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.25,5,0.208,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.25,6,0.288,0.044
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.5,3,0.272,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.5,4,0.4,0.004
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.5,5,0.596,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,1.5,6,0.756,0.044
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,2.0,3,0.556,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,2.0,4,0.804,0.004
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,2.0,5,0.964,0.016
+"2022-like plate (well CV 0.38, row 0.23)",outlier_lineage,2.0,6,0.996,0.044
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.25,3,0.06,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.25,4,0.08,0.06
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.25,5,0.072,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.25,6,0.12,0.052
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.5,3,0.092,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.5,4,0.152,0.06
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.5,5,0.188,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,1.5,6,0.356,0.052
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,2.0,3,0.128,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,2.0,4,0.376,0.06
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,2.0,5,0.52,0.068
+"2022-like plate (well CV 0.38, row 0.23)",one_clone,2.0,6,0.768,0.052

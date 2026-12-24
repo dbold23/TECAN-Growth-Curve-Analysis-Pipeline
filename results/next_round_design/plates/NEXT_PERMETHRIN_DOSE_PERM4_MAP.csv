@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,PERMETHRIN_0p125X,PERM4,test,0.125,permethrin,True,pesticide as sole carbon source
+A2,H2O,BLANK,blank,,,True,
+A3,LB,PERM4,test,,,True,rich-medium reference
+A4,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,True,
+A5,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,True,
+A6,PERMETHRIN_4X,PERM4,test,4.0,permethrin,True,pesticide as sole carbon source
+A7,PERMETHRIN_0p2973X,PERM4,test,0.2973,permethrin,True,pesticide as sole carbon source
+A8,PERMETHRIN_1p6818X,PERM4,test,1.6818,permethrin,True,pesticide as sole carbon source
+A9,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,True,
+A10,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,True,
+A11,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,True,
+A12,PERMETHRIN_0p7071X_LB,BLANK,blank,0.7071,permethrin,True,
+B1,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,True,
+B2,PERMETHRIN_4X_LB,BLANK,blank,4.0,permethrin,False,
+B3,PERMETHRIN_0p125X_LB,PERM4,test,0.125,permethrin,False,inhibition arm: dose on top of LB
+B4,PERMETHRIN_0p7071X,PERM4,test,0.7071,permethrin,False,pesticide as sole carbon source
+B5,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,False,
+B6,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+B7,LB,PERM4,test,,,False,rich-medium reference
+B8,PERMETHRIN_0p7071X_LB,PERM4,test,0.7071,permethrin,False,inhibition arm: dose on top of LB
+B9,GLUCOSE,PERM4,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+B10,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,False,
+B11,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,False,
+B12,GLUCOSE,BLANK,blank,,,True,
+C1,LB,BLANK,blank,,,True,
+C2,PERMETHRIN_4X,PERM4,test,4.0,permethrin,False,pesticide as sole carbon source
+C3,GLUCOSE,BLANK,blank,,,False,
+C4,PERMETHRIN_0p125X_LB,BLANK,blank,0.125,permethrin,False,
+C5,PERMETHRIN_0p2973X,PERM4,test,0.2973,permethrin,False,pesticide as sole carbon source
+C6,PERMETHRIN_1p6818X,PERM4,test,1.6818,permethrin,False,pesticide as sole carbon source
+C7,PERMETHRIN_4X_LB,PERM4,test,4.0,permethrin,False,inhibition arm: dose on top of LB
+C8,LB,PERM4,test,,,False,rich-medium reference
+C9,PERMETHRIN_0p125X_LB,PERM4,test,0.125,permethrin,False,inhibition arm: dose on top of LB
+C10,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,False,
+C11,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,False,
+C12,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,True,
+D1,GLUCOSE,BLANK,blank,,,True,
+D2,PERMETHRIN_0p7071X_LB,PERM4,test,0.7071,permethrin,False,inhibition arm: dose on top of LB
+D3,PERMETHRIN_4X_LB,BLANK,blank,4.0,permethrin,False,
+D4,PERMETHRIN_0p2973X,PERM4,test,0.2973,permethrin,False,pesticide as sole carbon source
+D5,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+D6,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,False,
+D7,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,False,
+D8,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,False,
+D9,H2O,PERM4,water_control,,,False,carry-over from the starter culture
+D10,H2O,BLANK,blank,,,False,
+D11,PERMETHRIN_0p125X_LB,PERM4,test,0.125,permethrin,False,inhibition arm: dose on top of LB
+D12,PERMETHRIN_0p7071X_LB,BLANK,blank,0.7071,permethrin,True,
+E1,GLUCOSE,BLANK,blank,,,True,
+E2,LB,BLANK,blank,,,False,
+E3,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,False,
+E4,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+E5,PERMETHRIN_0p125X,PERM4,test,0.125,permethrin,False,pesticide as sole carbon source
+E6,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,False,
+E7,GLUCOSE,PERM4,carbon_control,,,False,glucose alone: the baseline the 2022 glucose arm never had
+E8,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,False,
+E9,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,False,
+E10,PERMETHRIN_4X,BLANK,blank,4.0,permethrin,False,
+E11,PERMETHRIN_1p6818X,PERM4,test,1.6818,permethrin,False,pesticide as sole carbon source
+E12,H2O,BLANK,blank,,,True,
+F1,PERMETHRIN_0p7071X,BLANK,blank,0.7071,permethrin,True,
+F2,PERMETHRIN_0p7071X_LB,BLANK,blank,0.7071,permethrin,False,
+F3,PERMETHRIN_0p125X_LB,BLANK,blank,0.125,permethrin,False,
+F4,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,False,
+F5,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,False,
+F6,H2O,PERM4,water_control,,,False,carry-over from the starter culture
+F7,LB,BLANK,blank,,,False,
+F8,PERMETHRIN_0p125X,PERM4,test,0.125,permethrin,False,pesticide as sole carbon source
+F9,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,False,
+F10,H2O,BLANK,blank,,,False,
+F11,PERMETHRIN_4X_LB,PERM4,test,4.0,permethrin,False,inhibition arm: dose on top of LB
+F12,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,True,"carrier solvent at the top dose's concentration, no pesticide"
+G1,GLUCOSE,BLANK,blank,,,True,
+G2,H2O,BLANK,blank,,,False,
+G3,GLUCOSE,BLANK,blank,,,False,
+G4,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,False,
+G5,PERMETHRIN_1p6818X,BLANK,blank,1.6818,permethrin,False,
+G6,PERMETHRIN_4X_LB,PERM4,test,4.0,permethrin,False,inhibition arm: dose on top of LB
+G7,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,False,
+G8,PERMETHRIN_4X_LB,BLANK,blank,4.0,permethrin,False,
+G9,PERMETHRIN_0p7071X_LB,PERM4,test,0.7071,permethrin,False,inhibition arm: dose on top of LB
+G10,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,False,"carrier solvent at the top dose's concentration, no pesticide"
+G11,PERMETHRIN_0p7071X,PERM4,test,0.7071,permethrin,False,pesticide as sole carbon source
+G12,H2O,PERM4,water_control,,,True,carry-over from the starter culture
+H1,H2O,BLANK,blank,,,True,
+H2,PERMETHRIN_SOLVENT,BLANK,blank,0.0,permethrin,True,"carrier solvent at the top dose's concentration, no pesticide"
+H3,PERMETHRIN_4X,PERM4,test,4.0,permethrin,True,pesticide as sole carbon source
+H4,GLUCOSE,PERM4,carbon_control,,,True,glucose alone: the baseline the 2022 glucose arm never had
+H5,PERMETHRIN_0p125X,BLANK,blank,0.125,permethrin,True,
+H6,PERMETHRIN_SOLVENT,PERM4,solvent_control,0.0,permethrin,True,does the strain grow on the carrier alone?
+H7,PERMETHRIN_SOLVENT,PERM4,solvent_control,0.0,permethrin,True,does the strain grow on the carrier alone?
+H8,PERMETHRIN_0p125X_LB,BLANK,blank,0.125,permethrin,True,
+H9,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,True,
+H10,PERMETHRIN_0p2973X,BLANK,blank,0.2973,permethrin,True,
+H11,PERMETHRIN_SOLVENT,PERM4,solvent_control,0.0,permethrin,True,does the strain grow on the carrier alone?
+H12,PERMETHRIN_0p7071X,PERM4,test,0.7071,permethrin,True,pesticide as sole carbon source

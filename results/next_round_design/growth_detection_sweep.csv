@@ -1,0 +1,13 @@
+media,pre_settle_h,wells,blanks,true_rise_od,power,false_positive_rate
+emulsion,0,3,6,0.15,0.48,0.064
+emulsion,0,6,6,0.15,0.524,0.052
+emulsion,24,3,6,0.15,0.564,0.012
+emulsion,24,6,6,0.15,0.704,0.024
+emulsion,48,3,6,0.15,0.72,0.0
+emulsion,48,6,6,0.15,0.736,0.004
+aqueous,0,3,6,0.15,0.788,0.0
+aqueous,0,6,6,0.15,0.82,0.0
+aqueous,24,3,6,0.15,0.792,0.0
+aqueous,24,6,6,0.15,0.872,0.0
+aqueous,48,3,6,0.15,0.756,0.0
+aqueous,48,6,6,0.15,0.9,0.0

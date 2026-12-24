@@ -1,0 +1,10 @@
+between_day_cv,true_ratio,days_per_arm_needed,reached_within_10
+0.15,1.5,4.0,True
+0.15,2.0,3.0,True
+0.15,3.0,2.0,True
+0.25,1.5,8.0,True
+0.25,2.0,4.0,True
+0.25,3.0,3.0,True
+0.35,1.5,,False
+0.35,2.0,5.0,True
+0.35,3.0,3.0,True
