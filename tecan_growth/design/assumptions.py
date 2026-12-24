@@ -23,7 +23,7 @@ So every input lives here as an :class:`Assumption` carrying a ``status``:
     to be wrong.  Any report that uses one prints it in a PLACEHOLDERS block.
 
 Nothing in here is hand-tuned to make a power curve look good.  The measured
-entries are reproduced by ``scripts/15_design_next_round.py --remeasure``; the
+entries are reproduced by ``scripts/16_design_next_round.py --remeasure``; the
 placeholders are deliberately on the pessimistic side of what little is known,
 so that a design judged adequate here is not judged adequate by optimism.
 """
@@ -147,7 +147,7 @@ class AssumptionSet:
 # =============================================================================
 #
 # MEASURED entries are re-derived by
-# ``python scripts/15_design_next_round.py --remeasure``, which reads the four
+# ``python scripts/16_design_next_round.py --remeasure``, which reads the four
 # 2025 plates under data/raw/ with ``tecan_growth.load_plate`` and recomputes
 # the blank nuisance bands.  The values below are that script's output at the
 # commit that added this module; the script asserts they still hold.
@@ -276,6 +276,38 @@ _MEASURED: List[Assumption] = [
     ),
 ]
 
+_MEASURED += [
+    Assumption(
+        key="detection_limit_split_fit_od",
+        value=0.041,
+        units="OD600",
+        status="measured",
+        summary=(
+            "Largest apparent growth returned by any clean blank well when each well is "
+            "split into a falling baseline plus a rising growth curve, with no blank "
+            "subtraction.  The detection limit of the per-well low-biomass test."
+        ),
+        source=(
+            "PR #4 (per-well low-biomass growth test), results/low_biomass/blank_screen.csv: "
+            "106 clean blanks over the 11 plates, maximum 0.041 OD"
+        ),
+        derived_by="scripts/15_low_biomass_growth_test.py on PR #4",
+    ),
+    Assumption(
+        key="spike_in_detectability_emulsion",
+        value=(0.56, 0.72),
+        units="fraction detected",
+        status="measured",
+        summary=(
+            "Chance that early growth of 0.10-0.15 OD added to a real settling pyrethroid "
+            "blank is detected by that same test.  The cross-check for this module's "
+            "blank-paired simulation (48-74 % at 0.15 OD depending on hold time and wells)."
+        ),
+        source="PR #4 spike-in on real blank wells, results/low_biomass/spike_in.csv",
+        derived_by="scripts/15_low_biomass_growth_test.py on PR #4",
+    ),
+]
+
 _PLACEHOLDERS: List[Assumption] = [
     Assumption(
         key="detection_limit_od",
@@ -283,14 +315,19 @@ _PLACEHOLDERS: List[Assumption] = [
         units="OD600",
         status="placeholder",
         summary=(
-            "Smallest blank-paired rise a single pesticide-alone well can be trusted to "
-            "show.  Every 'can we detect growth' figure in this module scales with it."
+            "Smallest rise a single pesticide-alone well shows under BLANK-PAIRED analysis "
+            "(well minus the mean of its medium's blanks).  Every blank-paired 'can we "
+            "detect growth' figure in this module scales with it.  The per-well split-fit "
+            "limit, 0.041 OD, is recorded separately and measured."
         ),
         blocked_on=(
-            "proposal 1, the low-biomass growth test: the detection limit is supposed to be "
-            "MEASURED by spiking known small growth into real blank wells, not assumed"
+            "a spike-in on real blanks run through the blank-paired statistic itself; PR #4 "
+            "measured the split-fit statistic, not this one"
         ),
         rationale=(
+            "Not transferable from PR #4's 0.041 OD: put into this module's own blank-paired "
+            "test it raises the false positive rate on emulsions from 6 % to 10 %, which is "
+            "the reason to prefer the split-fit analysis for the next plates. "
             "Set to 0.08 OD = 3 x the measured 0.027 OD across-well settling SD of an "
             "emulsion blank, i.e. a rough 95 % one-sided bound for a single well. It is a "
             "stand-in for a spike-recovery experiment and is likely OPTIMISTIC, because it "

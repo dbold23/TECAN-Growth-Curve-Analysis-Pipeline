@@ -204,3 +204,20 @@ def test_one_day_per_arm_cannot_detect_anything():
 def test_results_carry_their_placeholders():
     r = power_growth_detection(0.15, n_sims=20)
     assert "detection_limit_od" in r.placeholders_used
+
+
+# -- blanks interleaved, not confined to columns 1-3 --------------------------
+
+def test_blanks_are_interleaved_with_samples_not_kept_in_their_own_columns():
+    ps, _ = dose_series_plate("permethrin", ["PERM4", "PERM7"])
+    for plate in ps.plates:
+        rep = plate.constraint_report
+        assert rep["blank_columns_used"] >= 9
+        # 3 of 12 columns would be 0.25 under random placement; the existing
+        # layouts put all of every blank in columns 1-3 (1.0).
+        assert rep["blank_fraction_in_cols_1_3"] < 0.45
+
+
+def test_split_fit_limit_is_measured_and_blank_paired_limit_stays_a_placeholder():
+    assert DESIGN_ASSUMPTIONS["detection_limit_split_fit_od"].status == "measured"
+    assert DESIGN_ASSUMPTIONS["detection_limit_od"].is_placeholder

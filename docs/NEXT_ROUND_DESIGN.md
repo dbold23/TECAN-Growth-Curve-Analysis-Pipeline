@@ -2,7 +2,7 @@
 
 Simulation and plate arithmetic over the repository's own noise models and the
 blank wells of the four 2025 plates. Regenerate everything with
-`python scripts/15_design_next_round.py` (add `--remeasure` to re-derive the
+`python scripts/16_design_next_round.py` (add `--remeasure` to re-derive the
 measured blank bands from `data/raw` and check they still match). Full tables,
 including the placeholder list, are in `results/next_round_design/REPORT.md`;
 ready-to-run plate keys and maps are in `results/next_round_design/plates/`.
@@ -13,7 +13,7 @@ Two of the three power questions rest on a number nobody has measured yet.
 
 | Placeholder | Value | Replaced by |
 |---|---|---|
-| `detection_limit_od` | 0.08 OD | proposal 1 (spike known growth into real blank wells) |
+| `detection_limit_od` | 0.08 OD, blank-paired statistic only | a spike-in run through that statistic. Proposal 1 (PR #4) has now measured the *split-fit* limit, 0.041 OD, recorded as `detection_limit_split_fit_od`; it does not transfer, see below |
 | `between_day_mu_cv`, `between_day_a_cv` | 0.35, 0.15 | proposal 2 (variance model on the 2022 repeat dates) |
 | `inhibition_ic50_dose_fraction`, `inhibition_hill_slope` | 0.5x, 1.0 | the lab's own dose series, once run |
 | `pyrethroid_max_soluble_multiple` | 4x current dose | the lab's stock concentration and carrier solvent |
@@ -24,6 +24,19 @@ source=...)` promotes it to measured and the report stops flagging it.
 Measured from the plates: pyrethroid-alone blanks settle by 0.03-0.41 OD (time
 constant 2.6-81 h), and three wells of one medium disagree about the net change
 by 0.027 OD (0.014 aqueous). The contaminated Group 2 B1 blank is excluded.
+
+## Reconciling with the low-biomass test (PR #4)
+
+PR #4 fits each well as a falling baseline plus a rising growth curve, with no blank
+subtraction. Its null is 0.041 OD (106 clean blanks) and it detects 0.10-0.15 OD of
+early growth on a settling pyrethroid 56-72 % of the time. This module's blank-paired
+statistic detects a 0.15 OD rise 48 % of the time with 3 wells and 6 blanks, so the two
+agree on the order of magnitude and the well-level fit is the stronger analysis. Putting
+0.041 OD into the blank-paired test is not valid: its false-positive rate on emulsions
+rises from 6 % to 10 %. Blank subtraction is itself a source of false positives, which
+is the second reason blanks are interleaved with samples here rather than kept in columns
+1-3: on the dose plates 20-30 % of blanks fall in columns 1-3 and blanks occupy at least
+nine of the twelve columns.
 
 ## What the simulations say
 

@@ -233,6 +233,11 @@ def build_plate(name: str,
         "n_wells_used": len(used),
         "n_wells_unused": len(unused),
         "n_edge_wells_used": sum(1 for w in used if _is_edge(w)),
+        "blank_wells": sum(1 for c in assignment.values() if c.role == "blank"),
+        "blank_fraction_in_cols_1_3": round(
+            sum(1 for w, c in assignment.items() if c.role == "blank" and int(w[1:]) <= 3)
+            / max(1, sum(1 for c in assignment.values() if c.role == "blank")), 3),
+        "blank_columns_used": len({int(w[1:]) for w, c in assignment.items() if c.role == "blank"}),
         "conditions_fully_spread": sum(
             1 for ws in per_condition_wells.values() if _spread_score(ws) == (0, 0)),
     }
