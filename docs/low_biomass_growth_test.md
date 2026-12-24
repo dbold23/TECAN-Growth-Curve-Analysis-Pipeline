@@ -63,7 +63,7 @@ lower bound on OD, not as biomass.
 | IMID2 | imidacloprid | 0.246 | 0.151 | grows (water also grows) |
 | PERM7 | permethrin | 0.154 | 0.063 | grows |
 | PERM4 | permethrin | 0.119 | 0.043 | grows |
-| MAL4 | malathion | 0.050 | 0.000 | grows, marginal (2 of 3 wells above null) |
+| MAL4 | malathion | 0.050 | 0.000 | grows by the rule, but marginal: 2 of 3 wells above null, noisy traces, and the fitted baseline steps down late in the run. Treat as unconfirmed |
 | IMID8 | imidacloprid | 0.091 | 0.077 | equivocal, excess 0.015 is inside blank noise |
 | MAL8 | malathion | 0.074 | 0.082 | equivocal, grows as much in water |
 | 17 others | | below 0.04 | | no growth |
@@ -85,7 +85,7 @@ calls rest on the margins above, and each is one plate, one day.
 
 ## Isolation log check (`TECAN Growth Assay.xlsx`)
 
-No strain that took more than 72 h to appear is called a grower (IMID1Y and IMID5 are not).
+The only strain logged as taking over 72 h that has wells on these plates is IMID5, and it is not called a grower (IMID1Y has no 2025 wells). No slow isolate looks like a fast grower; all five fast-growing calls are strains the log lists at 1-3 days or does not record.
 The log cannot corroborate the three clearest calls: PERM4, PERM7 and IMID2 have no
 pesticide-plate result recorded (`PS Pulled` is empty and `Length P Growth` is a
 spreadsheet error). MAL4's log entry is a 0-day pesticide-plate time (plated and pulled
