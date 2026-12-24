@@ -140,7 +140,8 @@ def strain_id(label: str) -> Optional[str]:
     m = _STRAIN_RE.match(str(label))
     if not m:
         return None
-    return f"{m.group(1).upper()}{re.sub(r'\s+', '', m.group(2)).upper()}"
+    tail = re.sub(r"\s+", "", m.group(2)).upper()
+    return f"{m.group(1).upper()}{tail}"
 
 
 def pesticide_of(label: str) -> Optional[str]:
