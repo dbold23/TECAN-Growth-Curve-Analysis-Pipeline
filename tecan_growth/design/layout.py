@@ -59,6 +59,7 @@ __all__ = [
     "pack_plates",
     "build_plate",
     "dose_series_plate",
+    "near_clone_plate",
     "audit_existing_layouts",
     "PLATE_ROWS",
     "PLATE_COLS",
@@ -471,6 +472,55 @@ def dose_series_plate(pesticide: str,
                                   interval_h=interval_h, notes=base_notes))
     return PlateSet(name=set_name, plates=tuple(plates), ladder=ladder,
                     notes=tuple(base_notes)), ladder
+
+
+def near_clone_plate(strains: Sequence[str],
+                     *,
+                     pesticide: str = "malathion",
+                     n_wells: int = 3,
+                     n_blanks: int = 6,
+                     seed: int = 2027,
+                     duration_h: float = 96.0,
+                     interval_h: float = 0.25,
+                     name: Optional[str] = None,
+                     ) -> PlateDesign:
+    """One plate carrying every strain of a near-clone comparison side by side.
+
+    Meant for the malathion isolates: Mal1 to Mal8, seven of them near-identical
+    genomes and Mal2 a different lineage.  Run this same plate on at least three
+    dates (the report says how many dates a given difference needs).  Putting all
+    strains on ONE plate is what makes the comparison possible, because a day or
+    plate effect is then shared and cancels in strain-versus-strain differences.
+
+    Media: the pesticide on top of LB (current dose), LB alone, and water.  LB is
+    the arm whose growth rate is a clean number; pesticide alone is low-biomass
+    and is better read with the per-well low-biomass test.  Water carries the
+    carry-over control.  Blanks for every medium, interleaved.
+    """
+    pest = pesticide.upper()
+    conds: List[Condition] = []
+    for strain in strains:
+        conds.append(Condition(media=f"{pest}_LB", strain=strain, n_wells=n_wells,
+                               role="test", dose_multiple=1.0, pesticide=pesticide.lower(),
+                               note="pesticide on top of LB, current dose"))
+        conds.append(Condition(media="LB", strain=strain, n_wells=n_wells, role="test",
+                               note="rich-medium reference"))
+        conds.append(Condition(media="H2O", strain=strain, n_wells=n_wells,
+                               role="water_control", note="carry-over from the starter culture"))
+    for media in (f"{pest}_LB", "LB", "H2O"):
+        conds.append(Condition(media=media, strain="BLANK", n_wells=n_blanks, role="blank"))
+    total = sum(c.n_wells for c in conds)
+    if total > 96:
+        raise ValueError(
+            f"near-clone plate needs {total} wells for {len(strains)} strains; a plate holds 96. "
+            f"Reduce n_blanks (now {n_blanks}) or n_wells (now {n_wells})."
+        )
+    return build_plate(name or f"NEXT_{pest}_NEARCLONES", conds, seed=seed,
+                       duration_h=duration_h, interval_h=interval_h,
+                       notes=("All strains on one plate; repeat on at least 3 dates.",
+                              "Same plate map every date, positions fixed so the plate "
+                              "effect is the same across dates; re-randomize only between "
+                              "replicate sets of dates.",))
 
 
 # =============================================================================

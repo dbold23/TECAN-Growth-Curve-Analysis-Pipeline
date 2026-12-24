@@ -46,6 +46,8 @@ __all__ = [
     "power_growth_detection",
     "power_dose_response",
     "power_day_comparison",
+    "power_strain_difference",
+    "days_needed_for_strain_difference",
     "wells_needed_for_growth_detection",
     "days_needed_for_day_comparison",
 ]
@@ -461,3 +463,111 @@ def days_needed_for_day_comparison(true_arm_ratio: float = 1.5,
         if res.power >= target_power and res.false_positive_rate <= 0.08:
             return {"n_days_per_arm": n, "reached": True, "trace": trace}
     return {"n_days_per_arm": None, "reached": False, "trace": trace}
+
+
+# =============================================================================
+# 4. Do near-identical strains grow differently?  One plate, several dates.
+# =============================================================================
+
+def power_strain_difference(*,
+                            n_days: int = 3,
+                            n_clones: int = 7,
+                            n_wells: int = 3,
+                            true_ratio: float = 1.5,
+                            target: str = "outlier_lineage",
+                            well_cv: Optional[float] = None,
+                            row_cv: float = 0.0,
+                            n_sims: int = 600,
+                            alpha: float = 0.05,
+                            assumptions: Optional[AssumptionSet] = None,
+                            seed: int = 21,
+                            ) -> PowerResult:
+    """Chance of detecting a real growth-rate difference between strains on one plate.
+
+    All ``n_clones`` near-clones plus one more strain sit on the SAME plate, run on
+    ``n_days`` dates.  Putting them on one plate is the point: a day effect is shared
+    by every strain on it and cancels in a strain-versus-strain difference, so only the
+    strain-by-day and well variance remain.  The existing 2022 plates cannot do this --
+    only two of the malathion strains were repeated and every difference sits inside
+    day noise.
+
+    ``target`` is what is being tested:
+
+    ``'outlier_lineage'``
+        the extra strain (a different lineage) grows ``true_ratio`` times as fast as
+        the clones, which are all identical.  The test is a one-sample t-test, over
+        days, of its log rate minus the clones' mean log rate.
+    ``'one_clone'``
+        one clone differs from the other ``n_clones - 1`` by ``true_ratio``, tested the
+        same way with a Bonferroni correction over all ``n_clones`` clones, because
+        nobody knows in advance which clone to single out.
+
+    The null arm sets ``true_ratio`` to 1 and reports how often the test fires anyway.
+    """
+    from scipy import stats
+
+    aset = assumptions or DESIGN_ASSUMPTIONS
+    rng = np.random.default_rng(seed)
+    wcv = float(well_cv if well_cv is not None else aset.value("replicate_mu_cv"))
+    sd_well = float(np.sqrt(np.log1p(wcv ** 2)))
+    sd_sd = float(np.sqrt(np.log1p(float(aset.value("strain_by_day_mu_cv")) ** 2)))
+    sd_row = float(np.sqrt(np.log1p(row_cv ** 2))) if row_cv > 0 else 0.0
+    n_strains = n_clones + 1
+    n_tests = 1 if target == "outlier_lineage" else n_clones
+    a_level = alpha / n_tests
+
+    def trial(ratio: float) -> bool:
+        # log mean rate per (day, strain): strain-by-day plus the mean of its wells
+        base = np.zeros(n_strains)
+        base[-1 if target == "outlier_lineage" else 0] = np.log(ratio)
+        by_day = rng.normal(0.0, sd_sd, size=(n_days, n_strains))
+        wells = rng.normal(0.0, sd_well, size=(n_days, n_strains, n_wells))
+        if sd_row > 0:
+            wells = wells + rng.normal(0.0, sd_row, size=(n_days, n_strains, n_wells))
+        day_strain = base[None, :] + by_day + wells.mean(axis=2)   # shared day effect cancels
+        if target == "outlier_lineage":
+            diffs = day_strain[:, -1] - day_strain[:, :n_clones].mean(axis=1)
+            if n_days < 2:
+                return False
+            _, p = stats.ttest_1samp(diffs, 0.0)
+            return bool(np.isfinite(p) and p < a_level and diffs.mean() > 0)
+        hits = False
+        for c in range(n_clones):
+            others = [i for i in range(n_clones) if i != c]
+            diffs = day_strain[:, c] - day_strain[:, others].mean(axis=1)
+            if n_days < 2:
+                return False
+            _, p = stats.ttest_1samp(diffs, 0.0)
+            hits = hits or bool(np.isfinite(p) and p < a_level)
+        return hits
+
+    power = sum(trial(true_ratio) for _ in range(n_sims)) / n_sims
+    fpr = sum(trial(1.0) for _ in range(n_sims)) / n_sims
+    return PowerResult(
+        question=(f"detect a {true_ratio:g}x growth-rate difference ({target.replace('_', ' ')}) "
+                  f"on one plate of {n_strains} strains, {n_days} dates, {n_wells} wells each"),
+        power=power,
+        false_positive_rate=fpr,
+        n_sims=n_sims,
+        design={"n_days": n_days, "n_clones": n_clones, "n_wells": n_wells,
+                "target": target, "well_cv": wcv, "row_cv": row_cv,
+                "bonferroni_tests": n_tests},
+        placeholders_used=("strain_by_day_mu_cv",),
+    )
+
+
+def days_needed_for_strain_difference(true_ratio: float,
+                                      *,
+                                      max_days: int = 10,
+                                      target_power: float = 0.80,
+                                      n_sims: int = 400,
+                                      seed: int = 21,
+                                      **kwargs: Any,
+                                      ) -> Dict[str, Any]:
+    """Smallest number of dates that reaches ``target_power`` for a strain difference."""
+    for n in range(2, max_days + 1):
+        r = power_strain_difference(n_days=n, true_ratio=true_ratio, n_sims=n_sims,
+                                    seed=seed + n, **kwargs)
+        if r.power >= target_power and r.false_positive_rate <= 0.08:
+            return {"n_days": n, "reached": True}
+    return {"n_days": None, "reached": False}

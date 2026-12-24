@@ -345,16 +345,39 @@ _PLACEHOLDERS: List[Assumption] = [
             "above the well-to-well spread.  Decides how many repeat days an operator or "
             "reproducibility comparison needs."
         ),
-        blocked_on="proposal 2, the well-level variance model, fitted to the 2022 repeat dates",
+        blocked_on=(
+            "proposal 2 (PR #9) merged, and refitted on more than the 3 LB run dates it "
+            "currently has"
+        ),
         rationale=(
-            "No number exists.  Shared-strain growth rate differs 3-4x across the 2018, "
-            "2022 and 2025 runs, but operator, year, strain set and read interval all change "
-            "together there, so that spread is an upper bound on a single-operator day "
-            "effect, not an estimate of one.  0.35 is set to 3.5 x the measured within-plate "
-            "well CV of 0.10, a middling guess between 'days behave like wells' (0.10) and "
-            "'days explain the whole 3-4x' (~1.0).  The 2022 plates repeat 41 strain-medium "
-            "pairs on two or more dates and 23 on three or more, which is enough to replace "
-            "this with a fitted value."
+            "Kept at the conservative end of what PR #9 measured on 2022 Group 5 LB (log "
+            "scale of max slope, so SDs read as CVs): day-to-day 0.15 with a 95 % interval "
+            "of 0-0.33, plate row 0.23 [0-0.45], well 0.38 [0.30-0.45]; a triplicate mean "
+            "from one new run sits about 0.30 from the strain's long-run value, 0.28 after "
+            "dropping the 8 flagged wells.  With only 3 dates the day SD is an upper bound "
+            "of about the well SD, so 0.35 is the top of its interval, not its centre.  The "
+            "report also sweeps 0.15 and 0.25.  Operator, year and strain set still change "
+            "together in that data, so it says nothing about an operator effect.  2022 wells "
+            "are much noisier than 2025 ones (well SD 0.05-0.15 within a 2025 plate), partly "
+            "an edge-row effect with rows A and H reading low."
+        ),
+    ),
+    Assumption(
+        key="strain_by_day_mu_cv",
+        value=0.15,
+        units="fraction",
+        status="placeholder",
+        summary=(
+            "How much one strain's growth rate moves from day to day RELATIVE to its "
+            "neighbours on the same plate.  A shared day effect cancels when strains share a "
+            "plate; this part does not."
+        ),
+        blocked_on="proposal 2 (PR #9): a strain-by-day variance component, which it does not yet report",
+        rationale=(
+            "Not measured.  Set to PR #9's total day-to-day SD on 2022 LB (0.15), on the "
+            "reasoning that the strain-specific part of a day effect cannot exceed the "
+            "whole of it.  That makes it a ceiling rather than a centre, so near-clone "
+            "power quoted from it is on the cautious side."
         ),
     ),
     Assumption(

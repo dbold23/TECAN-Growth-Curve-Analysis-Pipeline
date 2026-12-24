@@ -47,6 +47,8 @@ from .nuisance import (
 from .power import (
     PowerResult,
     days_needed_for_day_comparison,
+    days_needed_for_strain_difference,
+    power_strain_difference,
     power_day_comparison,
     power_dose_response,
     power_growth_detection,
@@ -62,6 +64,8 @@ __all__ = [
     "PowerResult",
     "SettlingBlankModel",
     "days_needed_for_day_comparison",
+    "days_needed_for_strain_difference",
+    "power_strain_difference",
     "dose_ladder",
     "format_assumption_table",
     "hill_response",

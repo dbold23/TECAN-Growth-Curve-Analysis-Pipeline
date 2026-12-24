@@ -14,7 +14,8 @@ Two of the three power questions rest on a number nobody has measured yet.
 | Placeholder | Value | Replaced by |
 |---|---|---|
 | `detection_limit_od` | 0.08 OD, blank-paired statistic only | a spike-in run through that statistic. Proposal 1 (PR #4) has now measured the *split-fit* limit, 0.041 OD, recorded as `detection_limit_split_fit_od`; it does not transfer, see below |
-| `between_day_mu_cv`, `between_day_a_cv` | 0.35, 0.15 | proposal 2 (variance model on the 2022 repeat dates) |
+| `between_day_mu_cv`, `between_day_a_cv` | 0.35, 0.15 | proposal 2 (PR #9). Measured 0.15 [0, 0.33] on 3 LB dates; 0.35 kept as the conservative top of that interval |
+| `strain_by_day_mu_cv` | 0.15 | proposal 2 (PR #9): a strain-by-day component, not yet reported; 0.15 is a ceiling |
 | `inhibition_ic50_dose_fraction`, `inhibition_hill_slope` | 0.5x, 1.0 | the lab's own dose series, once run |
 | `pyrethroid_max_soluble_multiple` | 4x current dose | the lab's stock concentration and carrier solvent |
 
@@ -62,10 +63,23 @@ nine of the twelve columns.
   helps because the dominant error is each well's own settling. Aqueous
   pesticides reach 79-90 %. The hold-time gain assumes settling is exponential
   and is the least certain number here, so test it on one blank-only plate first.
-- **Repeat days.** With day as the unit of analysis, telling two arms apart takes
-  3 days per arm for a 3x growth-rate difference, 5 for 2x, and more than 10 for
-  1.5x (placeholder day-to-day spread). One run per arm can never reach
-  significance.
+- **Repeat days.** With day as the unit of analysis, the dates needed per arm depend
+  on the day-to-day spread. PR #9 measured 0.15 on 2022 LB (95 % interval 0-0.33,
+  from only 3 dates, so an upper bound of about the well spread); this module keeps
+  0.35 as the conservative case. Telling two arms apart takes 2 / 3 / 4 days per arm
+  for a 3x / 2x / 1.5x growth-rate difference at 0.15, 3 / 4 / 8 at 0.25, and 3 / 5 /
+  more than 10 at 0.35. One run per arm can never reach significance.
+- **Near-clone comparison.** `NEXT_MALATHION_NEARCLONES` puts Mal1 to Mal8 (seven
+  near-clones plus Mal2, a different lineage) on one 90-well plate, to be run on
+  several dates. One plate means the day effect is shared and cancels in
+  strain-versus-strain differences. For a 1.5x growth-rate difference, on a 2025-like
+  plate (well CV 0.10) the different lineage is detected 61 % / 88 % / 98 % of the time
+  with 3 / 4 / 5 dates. Finding which near-clone differs, with no prior guess and a
+  correction for 7 comparisons, is much harder: 18 % / 38 % / 62 % / 84 % at 3 / 4 / 5 /
+  6 dates. On a 2022-like plate (well CV 0.38, row 0.23) the lineage test reaches 27 %
+  / 40 % / 60 % / 76 % and the blind search 9-36 %, so keep strains off the edge rows,
+  where rows A and H read low, or analyse with an edge term. The null arm fires at most
+  7 % of the time. Power rests on the placeholder `strain_by_day_mu_cv`.
 
 ## Asks for the lab
 
@@ -73,8 +87,9 @@ nine of the twelve columns.
    Without them no dose is known in mg/L and the pyrethroid cap is a guess.
 2. The 30 genome assemblies, or the raw reads behind them (proposal 8).
 3. The 631-curve audit set and the scripts that built it, if a copy survives.
-4. A decision on strains: the defaults in the script (PERM4, PERM7 and the
+4. Three dates of the near-clone plate, with the same plate map each date.
+5. A decision on strains: the defaults in the script (PERM4, PERM7 and the
    non-grower CISPERM1 on permethrin, and so on) come from the review and can be
    edited.
-5. Willingness to run a blank-only plate with a 48 h pre-hold, to check the
+6. Willingness to run a blank-only plate with a 48 h pre-hold, to check the
    settling assumption before the full dose plates.

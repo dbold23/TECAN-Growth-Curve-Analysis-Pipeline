@@ -1,0 +1,97 @@
+Cell,Media,Strain,role,dose_multiple,pesticide,edge,note
+A1,MALATHION_LB,MAL5,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+A2,H2O,BLANK,blank,,,True,
+A3,H2O,MAL7,water_control,,,True,carry-over from the starter culture
+A4,MALATHION_LB,BLANK,blank,,,True,
+A5,,,unused,,,True,
+A6,MALATHION_LB,MAL8,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+A7,H2O,BLANK,blank,,,True,
+A8,LB,BLANK,blank,,,True,
+A9,LB,MAL4,test,,,True,rich-medium reference
+A10,MALATHION_LB,BLANK,blank,,,True,
+A11,H2O,MAL3,water_control,,,True,carry-over from the starter culture
+A12,LB,MAL7,test,,,True,rich-medium reference
+B1,H2O,MAL1,water_control,,,True,carry-over from the starter culture
+B2,LB,MAL6,test,,,False,rich-medium reference
+B3,H2O,MAL7,water_control,,,False,carry-over from the starter culture
+B4,MALATHION_LB,MAL6,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+B5,MALATHION_LB,MAL3,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+B6,LB,MAL7,test,,,False,rich-medium reference
+B7,,,unused,,,False,
+B8,,,unused,,,False,
+B9,MALATHION_LB,MAL1,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+B10,LB,MAL1,test,,,False,rich-medium reference
+B11,MALATHION_LB,MAL5,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+B12,H2O,MAL4,water_control,,,True,carry-over from the starter culture
+C1,MALATHION_LB,MAL4,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+C2,H2O,MAL2,water_control,,,False,carry-over from the starter culture
+C3,LB,MAL6,test,,,False,rich-medium reference
+C4,LB,BLANK,blank,,,False,
+C5,LB,MAL7,test,,,False,rich-medium reference
+C6,LB,MAL4,test,,,False,rich-medium reference
+C7,MALATHION_LB,MAL7,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+C8,MALATHION_LB,MAL6,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+C9,H2O,MAL1,water_control,,,False,carry-over from the starter culture
+C10,LB,MAL8,test,,,False,rich-medium reference
+C11,MALATHION_LB,MAL1,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+C12,MALATHION_LB,MAL2,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+D1,LB,MAL3,test,,,True,rich-medium reference
+D2,LB,BLANK,blank,,,False,
+D3,MALATHION_LB,MAL1,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+D4,H2O,MAL7,water_control,,,False,carry-over from the starter culture
+D5,H2O,MAL6,water_control,,,False,carry-over from the starter culture
+D6,H2O,MAL2,water_control,,,False,carry-over from the starter culture
+D7,H2O,MAL8,water_control,,,False,carry-over from the starter culture
+D8,H2O,BLANK,blank,,,False,
+D9,MALATHION_LB,MAL8,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+D10,MALATHION_LB,MAL7,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+D11,MALATHION_LB,MAL2,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+D12,LB,MAL5,test,,,True,rich-medium reference
+E1,H2O,MAL5,water_control,,,True,carry-over from the starter culture
+E2,LB,BLANK,blank,,,False,
+E3,MALATHION_LB,MAL8,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+E4,H2O,MAL5,water_control,,,False,carry-over from the starter culture
+E5,H2O,BLANK,blank,,,False,
+E6,,,unused,,,False,
+E7,MALATHION_LB,BLANK,blank,,,False,
+E8,LB,MAL6,test,,,False,rich-medium reference
+E9,MALATHION_LB,MAL5,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+E10,H2O,BLANK,blank,,,False,
+E11,H2O,MAL3,water_control,,,False,carry-over from the starter culture
+E12,H2O,MAL6,water_control,,,True,carry-over from the starter culture
+F1,LB,BLANK,blank,,,True,
+F2,,,unused,,,False,
+F3,MALATHION_LB,MAL2,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+F4,MALATHION_LB,BLANK,blank,,,False,
+F5,LB,MAL5,test,,,False,rich-medium reference
+F6,LB,MAL2,test,,,False,rich-medium reference
+F7,LB,MAL8,test,,,False,rich-medium reference
+F8,MALATHION_LB,MAL3,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+F9,MALATHION_LB,MAL7,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+F10,MALATHION_LB,BLANK,blank,,,False,
+F11,H2O,MAL4,water_control,,,False,carry-over from the starter culture
+F12,LB,MAL1,test,,,True,rich-medium reference
+G1,,,unused,,,True,
+G2,MALATHION_LB,BLANK,blank,,,False,
+G3,H2O,MAL8,water_control,,,False,carry-over from the starter culture
+G4,H2O,MAL6,water_control,,,False,carry-over from the starter culture
+G5,MALATHION_LB,MAL4,test,1.0,malathion,False,"pesticide on top of LB, current dose"
+G6,LB,MAL4,test,,,False,rich-medium reference
+G7,LB,MAL2,test,,,False,rich-medium reference
+G8,H2O,MAL3,water_control,,,False,carry-over from the starter culture
+G9,H2O,MAL2,water_control,,,False,carry-over from the starter culture
+G10,LB,MAL3,test,,,False,rich-medium reference
+G11,LB,BLANK,blank,,,False,
+G12,MALATHION_LB,MAL6,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+H1,LB,MAL8,test,,,True,rich-medium reference
+H2,LB,MAL2,test,,,True,rich-medium reference
+H3,H2O,BLANK,blank,,,True,
+H4,H2O,MAL8,water_control,,,True,carry-over from the starter culture
+H5,H2O,MAL4,water_control,,,True,carry-over from the starter culture
+H6,H2O,MAL5,water_control,,,True,carry-over from the starter culture
+H7,LB,MAL1,test,,,True,rich-medium reference
+H8,H2O,MAL1,water_control,,,True,carry-over from the starter culture
+H9,MALATHION_LB,MAL4,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+H10,MALATHION_LB,MAL3,test,1.0,malathion,True,"pesticide on top of LB, current dose"
+H11,LB,MAL5,test,,,True,rich-medium reference
+H12,LB,MAL3,test,,,True,rich-medium reference

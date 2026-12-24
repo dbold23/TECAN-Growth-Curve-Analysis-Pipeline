@@ -221,3 +221,37 @@ def test_blanks_are_interleaved_with_samples_not_kept_in_their_own_columns():
 def test_split_fit_limit_is_measured_and_blank_paired_limit_stays_a_placeholder():
     assert DESIGN_ASSUMPTIONS["detection_limit_split_fit_od"].status == "measured"
     assert DESIGN_ASSUMPTIONS["detection_limit_od"].is_placeholder
+
+
+# -- near-clone design --------------------------------------------------------
+
+def test_near_clone_plate_carries_all_eight_strains_on_one_plate():
+    from tecan_growth.design.layout import near_clone_plate
+    plate = near_clone_plate([f"MAL{i}" for i in range(1, 9)])
+    strains = {c.strain for c in plate.conditions if c.role != "blank"}
+    assert strains == {f"MAL{i}" for i in range(1, 9)}
+    assert plate.n_wells_used <= 96
+    assert plate.constraint_report["blank_columns_used"] >= 9
+
+
+def test_near_clone_overfull_plate_raises():
+    from tecan_growth.design.layout import near_clone_plate
+    with pytest.raises(ValueError):
+        near_clone_plate([f"S{i}" for i in range(12)])
+
+
+def test_more_dates_raise_near_clone_power_and_null_stays_controlled():
+    from tecan_growth.design import power_strain_difference
+    few = power_strain_difference(n_days=3, true_ratio=1.5, n_sims=300, seed=1)
+    many = power_strain_difference(n_days=5, true_ratio=1.5, n_sims=300, seed=1)
+    assert many.power > few.power
+    assert many.false_positive_rate <= 0.10
+
+
+def test_one_clone_search_is_harder_than_a_named_outlier():
+    from tecan_growth.design import power_strain_difference
+    named = power_strain_difference(n_days=4, true_ratio=1.5, target="outlier_lineage",
+                                    n_sims=300, seed=2)
+    blind = power_strain_difference(n_days=4, true_ratio=1.5, target="one_clone",
+                                    n_sims=300, seed=2)
+    assert blind.power < named.power

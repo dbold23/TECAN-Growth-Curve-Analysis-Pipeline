@@ -32,8 +32,9 @@ from tecan_growth.design import (  # noqa: E402
     measure_blank_nuisance,
     power_dose_response,
     power_growth_detection,
+    power_strain_difference,
 )
-from tecan_growth.design.layout import audit_existing_layouts, dose_series_plate  # noqa: E402
+from tecan_growth.design.layout import audit_existing_layouts, dose_series_plate, near_clone_plate  # noqa: E402
 
 #: Strains worth putting on each pesticide's plate, named from the existing keys
 #: and the review findings.  Edit freely; the lab knows its isolates best.
@@ -99,11 +100,38 @@ def sweep_growth_detection(n_sims: int) -> pd.DataFrame:
 
 
 def sweep_days(n_sims: int) -> pd.DataFrame:
+    """Repeat days needed, at the measured day-to-day spread and at the conservative one.
+
+    0.15 is the PR #9 point estimate on 2022 LB, 0.35 the top of its interval
+    and this module's default; 0.25 sits between.
+    """
     rows = []
-    for ratio in (1.5, 2.0, 3.0):
-        res = days_needed_for_day_comparison(ratio, n_sims=n_sims)
-        rows.append({"true_ratio": ratio, "days_per_arm_needed": res["n_days_per_arm"],
-                     "reached_within_10": res["reached"]})
+    for day_cv in (0.15, 0.25, 0.35):
+        aset = DESIGN_ASSUMPTIONS.replace("between_day_mu_cv", day_cv,
+                                          source="sensitivity sweep, not a measurement")
+        for ratio in (1.5, 2.0, 3.0):
+            res = days_needed_for_day_comparison(ratio, n_sims=n_sims, assumptions=aset)
+            rows.append({"between_day_cv": day_cv, "true_ratio": ratio,
+                         "days_per_arm_needed": res["n_days_per_arm"],
+                         "reached_within_10": res["reached"]})
+    return pd.DataFrame(rows)
+
+
+def sweep_near_clones(n_sims: int) -> pd.DataFrame:
+    """Power of the one-plate near-clone design, by dates, at 2025-like and 2022-like noise."""
+    rows = []
+    noise = (("2025-like plate (well CV 0.10)", None, 0.0),
+             ("2022-like plate (well CV 0.38, row 0.23)", 0.38, 0.23))
+    for label, wcv, rcv in noise:
+        for target in ("outlier_lineage", "one_clone"):
+            for ratio in (1.25, 1.5, 2.0):
+                for n_days in (3, 4, 5, 6):
+                    r = power_strain_difference(n_days=n_days, true_ratio=ratio, target=target,
+                                                well_cv=wcv, row_cv=rcv, n_sims=n_sims,
+                                                seed=31 + n_days)
+                    rows.append({"noise": label, "tests": target, "true_ratio": ratio,
+                                 "dates": n_days, "power": r.power,
+                                 "false_positive_rate": r.false_positive_rate})
     return pd.DataFrame(rows)
 
 
@@ -143,6 +171,10 @@ def main() -> int:
     dose = sweep_dose_response(n_sims)
     growth = sweep_growth_detection(n_sims)
     days = sweep_days(n_sims)
+    clones = sweep_near_clones(n_sims)
+    nc_plate = near_clone_plate([f"MAL{i}" for i in range(1, 9)])
+    nc_plate.write(out / "plates")
+    print(f"{nc_plate.name}: {nc_plate.n_wells_used} wells")
 
     plan_rows = []
     for pest, strains in DEFAULT_STRAINS.items():
@@ -157,7 +189,7 @@ def main() -> int:
     plan = pd.DataFrame(plan_rows)
 
     for name, df in (("existing_layout_audit", audit), ("dose_response_sweep", dose),
-                     ("growth_detection_sweep", growth), ("repeat_days", days),
+                     ("growth_detection_sweep", growth), ("repeat_days", days), ("near_clone_power", clones),
                      ("plate_plan", plan)):
         df.to_csv(out / f"{name}.csv", index=False)
 
@@ -200,6 +232,13 @@ def main() -> int:
         "## Repeat days for a reproducibility comparison",
         "",
         md(days),
+        "",
+        "## Near-clone comparison: Mal1 to Mal8 on one plate, repeated on several dates",
+        "",
+        "`NEXT_MALATHION_NEARCLONES` in `plates/`. Mal2 is a different lineage; the other seven "
+        "are near-identical. Power rests on the placeholder `strain_by_day_mu_cv`.",
+        "",
+        md(clones),
         "",
     ]
     (out / "REPORT.md").write_text("\n".join(lines))

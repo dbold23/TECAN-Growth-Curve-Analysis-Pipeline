@@ -16,8 +16,13 @@ The figures below are conditional on inputs nobody has measured yet. Each is rep
 
 - **between_day_mu_cv = 0.35 fraction**  
   Day-to-day spread in growth rate for the same strain and medium, over and above the well-to-well spread.  Decides how many repeat days an operator or reproducibility comparison needs.  
-  _Replaced by:_ proposal 2, the well-level variance model, fitted to the 2022 repeat dates  
-  _Why this stand-in:_ No number exists.  Shared-strain growth rate differs 3-4x across the 2018, 2022 and 2025 runs, but operator, year, strain set and read interval all change together there, so that spread is an upper bound on a single-operator day effect, not an estimate of one.  0.35 is set to 3.5 x the measured within-plate well CV of 0.10, a middling guess between 'days behave like wells' (0.10) and 'days explain the whole 3-4x' (~1.0).  The 2022 plates repeat 41 strain-medium pairs on two or more dates and 23 on three or more, which is enough to replace this with a fitted value.
+  _Replaced by:_ proposal 2 (PR #9) merged, and refitted on more than the 3 LB run dates it currently has  
+  _Why this stand-in:_ Kept at the conservative end of what PR #9 measured on 2022 Group 5 LB (log scale of max slope, so SDs read as CVs): day-to-day 0.15 with a 95 % interval of 0-0.33, plate row 0.23 [0-0.45], well 0.38 [0.30-0.45]; a triplicate mean from one new run sits about 0.30 from the strain's long-run value, 0.28 after dropping the 8 flagged wells.  With only 3 dates the day SD is an upper bound of about the well SD, so 0.35 is the top of its interval, not its centre.  The report also sweeps 0.15 and 0.25.  Operator, year and strain set still change together in that data, so it says nothing about an operator effect.  2022 wells are much noisier than 2025 ones (well SD 0.05-0.15 within a 2025 plate), partly an edge-row effect with rows A and H reading low.
+
+- **strain_by_day_mu_cv = 0.15 fraction**  
+  How much one strain's growth rate moves from day to day RELATIVE to its neighbours on the same plate.  A shared day effect cancels when strains share a plate; this part does not.  
+  _Replaced by:_ proposal 2 (PR #9): a strain-by-day variance component, which it does not yet report  
+  _Why this stand-in:_ Not measured.  Set to PR #9's total day-to-day SD on 2022 LB (0.15), on the reasoning that the strain-specific part of a day effect cannot exceed the whole of it.  That makes it a ceiling rather than a centre, so near-clone power quoted from it is on the cautious side.
 
 - **between_day_a_cv = 0.15 fraction**  
   Day-to-day spread in final yield.  
@@ -215,8 +220,69 @@ True IC50 of 0.1x and 3.0x the current dose show what happens when the centring 
 
 ## Repeat days for a reproducibility comparison
 
-| true_ratio | days_per_arm_needed | reached_within_10 |
-|---|---|---|
-| 1.50 | nan | False |
-| 2.00 | 5.00 | True |
-| 3.00 | 3.00 | True |
+| between_day_cv | true_ratio | days_per_arm_needed | reached_within_10 |
+|---|---|---|---|
+| 0.15 | 1.50 | 4.00 | True |
+| 0.15 | 2.00 | 3.00 | True |
+| 0.15 | 3.00 | 2.00 | True |
+| 0.25 | 1.50 | 8.00 | True |
+| 0.25 | 2.00 | 4.00 | True |
+| 0.25 | 3.00 | 3.00 | True |
+| 0.35 | 1.50 | nan | False |
+| 0.35 | 2.00 | 5.00 | True |
+| 0.35 | 3.00 | 3.00 | True |
+
+## Near-clone comparison: Mal1 to Mal8 on one plate, repeated on several dates
+
+`NEXT_MALATHION_NEARCLONES` in `plates/`. Mal2 is a different lineage; the other seven are near-identical. Power rests on the placeholder `strain_by_day_mu_cv`.
+
+| noise | tests | true_ratio | dates | power | false_positive_rate |
+|---|---|---|---|---|---|
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.25 | 3 | 0.28 | 0.03 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.25 | 4 | 0.43 | 0.04 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.25 | 5 | 0.58 | 0.02 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.25 | 6 | 0.74 | 0.02 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.50 | 3 | 0.61 | 0.03 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.50 | 4 | 0.88 | 0.04 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.50 | 5 | 0.98 | 0.02 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 1.50 | 6 | 0.98 | 0.02 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 2.00 | 3 | 0.94 | 0.03 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 2.00 | 4 | 1.00 | 0.04 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 2.00 | 5 | 1.00 | 0.02 |
+| 2025-like plate (well CV 0.10) | outlier_lineage | 2.00 | 6 | 1.00 | 0.02 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.25 | 3 | 0.10 | 0.04 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.25 | 4 | 0.15 | 0.06 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.25 | 5 | 0.16 | 0.07 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.25 | 6 | 0.34 | 0.04 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.50 | 3 | 0.18 | 0.04 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.50 | 4 | 0.38 | 0.06 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.50 | 5 | 0.62 | 0.07 |
+| 2025-like plate (well CV 0.10) | one_clone | 1.50 | 6 | 0.84 | 0.04 |
+| 2025-like plate (well CV 0.10) | one_clone | 2.00 | 3 | 0.34 | 0.04 |
+| 2025-like plate (well CV 0.10) | one_clone | 2.00 | 4 | 0.79 | 0.06 |
+| 2025-like plate (well CV 0.10) | one_clone | 2.00 | 5 | 0.98 | 0.07 |
+| 2025-like plate (well CV 0.10) | one_clone | 2.00 | 6 | 1.00 | 0.04 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.25 | 3 | 0.14 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.25 | 4 | 0.15 | 0.00 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.25 | 5 | 0.21 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.25 | 6 | 0.29 | 0.04 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.50 | 3 | 0.27 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.50 | 4 | 0.40 | 0.00 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.50 | 5 | 0.60 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 1.50 | 6 | 0.76 | 0.04 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 2.00 | 3 | 0.56 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 2.00 | 4 | 0.80 | 0.00 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 2.00 | 5 | 0.96 | 0.02 |
+| 2022-like plate (well CV 0.38, row 0.23) | outlier_lineage | 2.00 | 6 | 1.00 | 0.04 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.25 | 3 | 0.06 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.25 | 4 | 0.08 | 0.06 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.25 | 5 | 0.07 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.25 | 6 | 0.12 | 0.05 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.50 | 3 | 0.09 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.50 | 4 | 0.15 | 0.06 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.50 | 5 | 0.19 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 1.50 | 6 | 0.36 | 0.05 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 3 | 0.13 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 4 | 0.38 | 0.06 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 5 | 0.52 | 0.07 |
+| 2022-like plate (well CV 0.38, row 0.23) | one_clone | 2.00 | 6 | 0.77 | 0.05 |
