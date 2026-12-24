@@ -1,0 +1,5 @@
+# Optional: simulation-trained curve inference (curve_inference/).
+# CPU wheels are enough; install with
+#   pip install -r requirements-inference.txt --extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch>=2.2

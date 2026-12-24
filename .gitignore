@@ -50,3 +50,4 @@ app/.cache/
 # App run folders and saved keys (export page); keep them out of the repository
 runs/
 keys/
+curve_inference/data/
