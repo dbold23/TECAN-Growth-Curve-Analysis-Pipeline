@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 from .io import PlateRun
-from .plate import PlateKey
+from .plate import PlateKey, normalize_well
 
 LEGACY_TIME_COL = "TIME[H]"
 
@@ -99,6 +99,9 @@ def preprocess_plate(
     clip_negative: bool = True,
     blank_mode: str = "per_media",
     replicate_stat: str = "mean",
+    blank_map: Optional[Dict[str, Sequence[str]]] = None,
+    exclude_wells: Optional[Sequence[str]] = None,
+    blank_vectors: Optional[Dict[str, np.ndarray]] = None,
 ) -> ProcessedPlate:
     """
     Blank-subtract and average replicates.
@@ -116,6 +119,19 @@ def preprocess_plate(
         media and falls back to all blanks on the plate when a media has none.
     replicate_stat : {'mean', 'median'}
         How replicate wells are combined.
+    blank_map : dict, optional
+        ``{media: [blank wells]}`` overriding which wells are subtracted from a
+        media (``blank_source`` becomes ``'mapped'``). Use it when the key's
+        media column cannot say it, e.g. a shared blank serving several
+        pesticides on the 2022 plates, or a contaminated blank swapped out by
+        :mod:`tecan_growth.plateqc`. An empty list means "no blank".
+    exclude_wells : sequence of str, optional
+        Wells (samples or blanks) left out entirely, as if absent from the key.
+    blank_vectors : dict, optional
+        ``{media: blank trace}`` (one value per time point) used as that
+        media's blank, ahead of ``blank_map``; ``blank_source`` becomes
+        ``'override'``. Plate QC uses it for a blank rebuilt from the
+        segment before it was contaminated.
     """
     key = key or run.key
     if key is None:
@@ -134,17 +150,35 @@ def preprocess_plate(
     n = len(time_h)
     wells = run.wells
     used = key.table[key.table.in_use]
+    excluded = set(exclude_wells or ())
+    if excluded:
+        used = used[~used.well.isin(excluded)]
     combine = np.nanmean if replicate_stat == "mean" else np.nanmedian
 
     # ---- blanks ---------------------------------------------------------
-    all_blank_wells = [w for w in key.blank_wells() if w in wells.columns]
+    all_blank_wells = [w for w in key.blank_wells() if w in wells.columns and w not in excluded]
     global_blank = combine(wells[all_blank_wells].to_numpy(), axis=1) if all_blank_wells else None
     blank_rows = []
     blank_for_media: Dict[str, Tuple[Optional[np.ndarray], str, int]] = {}
     for media in key.media_names:
-        bw = [w for w in key.blank_wells(media) if w in wells.columns]
-        if blank_mode == "none":
+        bw = [w for w in key.blank_wells(media) if w in wells.columns and w not in excluded]
+        mapped = blank_map is not None and media in blank_map
+        if mapped:
+            bw = [normalize_well(w) for w in blank_map[media]]
+            bw = [w for w in bw if w in wells.columns and w not in excluded]
+        if blank_vectors is not None and media in blank_vectors and blank_mode != "none":
+            vec = np.asarray(blank_vectors[media], dtype=float)
+            if vec.shape != (n,):
+                raise ValueError(f"blank_vectors['{media}'] has {vec.shape} values; the run has {n} time points")
+            src, nb, bw = "override", 0, []
+        elif blank_mode == "none":
             vec, src, nb = None, "none", 0
+        elif mapped:
+            if bw:
+                vec, src, nb = combine(wells[bw].to_numpy(), axis=1), "mapped", len(bw)
+            else:
+                vec, src, nb = None, "none", 0
+                qc.append(f"Media '{media}': blank map gives no usable blank well; no blank subtraction applied")
         elif blank_mode == "per_media" and bw:
             vec, src, nb = combine(wells[bw].to_numpy(), axis=1), "per_media", len(bw)
         elif global_blank is not None:
@@ -156,7 +190,7 @@ def preprocess_plate(
             if blank_mode != "none":
                 qc.append(f"Media '{media}': no blank wells anywhere on the plate; no blank subtraction applied")
         blank_for_media[media] = (vec, src, nb)
-        sd = np.nanstd(wells[bw].to_numpy(), axis=1) if (src == "per_media" and len(bw) > 1) else (
+        sd = np.nanstd(wells[bw].to_numpy(), axis=1) if (src in ("per_media", "mapped") and len(bw) > 1) else (
             np.nanstd(wells[all_blank_wells].to_numpy(), axis=1) if (src == "global" and len(all_blank_wells) > 1) else np.full(n, np.nan))
         blank_rows.append(pd.DataFrame({
             "media": media, "time_h": time_h,
@@ -223,7 +257,9 @@ def preprocess_plate(
 
     return ProcessedPlate(
         time_h=time_h, curves=curves, replicates=replicates, blanks=blanks, conditions=conditions, qc=qc,
-        settings={"clip_negative": clip_negative, "blank_mode": blank_mode, "replicate_stat": replicate_stat},
+        settings={"clip_negative": clip_negative, "blank_mode": blank_mode, "replicate_stat": replicate_stat,
+                  **({"blank_map": {m: list(v) for m, v in blank_map.items()}} if blank_map else {}),
+                  **({"excluded_wells_plate": sorted(excluded)} if excluded else {})},
         run_summary=run.summary(),
     )
 
