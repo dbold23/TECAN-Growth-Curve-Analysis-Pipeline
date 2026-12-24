@@ -127,6 +127,23 @@ to every permethrin well; lambda-cyhalothrin on G3 shows the same at 0.065 OD.
 No real curve was flagged `second_phase_larger`; no 2022 plate left its
 temperature band.
 
+## Blank settling: rises smaller than this are not growth
+
+Pyrethroid emulsions settle, so their blanks fall over the run. Blanks sit in
+columns 1-3 and samples in 4-12, and the samples do not fall as far. Subtracting
+the blank therefore adds apparent growth to every sample of the media
+(`blank_settling_mismatch`):
+
+| Plate | Media | Blanks fall | Non-growing samples fall | False growth added |
+|---|---|---|---|---|
+| G4 | PERMETHRIN | 0.241 OD | 0.160 OD | **0.080 OD** |
+| G3 | LAMBDACYHALOTHRIN | 0.091 OD | 0.026 OD | **0.065 OD** |
+
+Any blank-subtracted rise of this size or smaller in those media is no
+evidence of growth on the pesticide. This is what scored non-growers
+CISPERM1 and CYPERM2 at about 0.07 OD. Per-well baseline models that avoid
+blank subtraction (the pesticide-alone analysis) are the way around it.
+
 ## Limits
 
 * The 2022 plates have one blank per medium and pesticide at most, so a bad

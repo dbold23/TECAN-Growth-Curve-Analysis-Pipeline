@@ -977,3 +977,22 @@ per-parameter recovery R² read from `benchmark/v2/report.json`) together with
 the truncation mode, seed and dataset digest it read them from. `tests/test_docs.py` exempts `results/tables/` from the
 contradicts-the-current-report check for this reason, and that exemption is
 only honest while this paragraph stands.
+
+## Known generator bug: `contamination_offset` is erased before scoring
+
+Found 2026-12-24 while validating plate-aware QC (`docs/PLATE_QC.md`). The
+35 `contamination_offset` curves are meant to start at an initial offset of
+10-20 % of their final level (`initial_od` 0.12-0.36 OD in
+`ground_truth.csv`). They do not. In `synthetic_data/src/data_generator.py`
+the subtracted blank is built as `blank_sub = ... + mean(blank_own) +
+initial_od + blank_offset`, so the offset is subtracted back out, and every
+written trace starts at 0.00-0.12 OD (`max_od - delta_od` in
+`ground_truth.csv`), like any normal grower. The BAD label therefore rests
+on information that is not in the data. No classifier, per-curve or
+plate-aware, can score these curves as generated; the 0 of 35 in section 3
+measures the generator, not the pipeline. Scenarios whose declared
+`initial_od` reaches the generator's baseline floor (such as
+`high_baseline_good`) withhold the blank and keep their offset, which is why
+only this scenario is affected. With the offset put back where the scenario
+describes it, plate QC catches 27 of 35. Fixing the generator changes the
+v2 dataset, so it belongs to the next benchmark version, not this one.
