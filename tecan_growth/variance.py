@@ -51,6 +51,9 @@ from scipy.optimize import curve_fit, minimize
 # Per-well measures
 # =============================================================================
 
+#: numpy 2 renamed trapz; requirements still allow numpy 1.24
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 #: Wells whose observed gain is below this are treated as not growing: lag and
 #: Gompertz are left empty for them (a tangent on a flat line means nothing).
 MIN_GAIN = 0.05
@@ -151,7 +154,7 @@ def well_metrics(t: np.ndarray, od: np.ndarray, auc_window_h: Optional[float] = 
     if gain >= min_gain and max_slope > 0:
         lag = float(np.clip(t_slope - (y_slope - od0) / max_slope, 0.0, t[-1]))
     w = t <= auc_window_h + 1e-9 if auc_window_h is not None else np.ones_like(t, bool)
-    auc = float(np.trapezoid(od[w] - od0, t[w])) if w.sum() > 1 else np.nan
+    auc = float(_trapezoid(od[w] - od0, t[w])) if w.sum() > 1 else np.nan
     out = {"od0": od0, "gain": gain, "t_peak": t_peak, "max_slope": max_slope,
            "t_max_slope": t_slope, "lag": lag, "auc": auc, "grows": gain >= min_gain}
     if fit_gompertz:
