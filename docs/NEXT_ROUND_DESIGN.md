@@ -87,7 +87,7 @@ nine of the twelve columns.
    Without them no dose is known in mg/L and the pyrethroid cap is a guess.
 2. The 30 genome assemblies, or the raw reads behind them (proposal 8).
 3. The 631-curve audit set and the scripts that built it, if a copy survives.
-4. Three dates of the near-clone plate, with the same plate map each date.
+4. Four to five dates of the near-clone plate (three gives only 61 % for a named lineage and under 20 % for a blind search), with the same plate map each date.
 5. A decision on strains: the defaults in the script (PERM4, PERM7 and the
    non-grower CISPERM1 on permethrin, and so on) come from the review and can be
    edited.
