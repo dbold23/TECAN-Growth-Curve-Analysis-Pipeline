@@ -1,0 +1,74 @@
+group,strain,yield_status,second_phase_a,truncation_time,atlas_classes,atlas_late_phase,atlas_later_gain,atlas_phase1_end_h
+Group1,BifenthrinANDLB-BIF2,one phase,0,23.75,"single,single,single",False,0,14.75
+Group1,BifenthrinANDLB-BiF7,one phase,0,20.75,"single,single,single",False,0,13.5
+Group1,BifenthrinANDLB-BIF6,one phase,0,23.75,"single,single,single",False,0,16.75
+Group1,BifenthrinANDLB-BIF9,one phase,0,23.75,"single,single,single",False,0,15
+Group1,LambdaCyhalothrin-LCY4,one phase,0,17.75,"single,single,single",False,0,16.75
+Group1,LambdaCyhalothrinANDLB-LCY4,one phase,0,22.75,"single,single,single",False,0,18.25
+Group1,Flupyradifurone-FLUPC8,one phase,0,23.75,"no_growth,no_growth,no_growth",False,0,
+Group1,LB-BIF2,one phase,0,23.75,"single,single,single",False,0,11.25
+Group1,LB-BiF7,one phase,0,23.75,"single,single,single",False,0,11
+Group1,LB-LCY4,one phase,0,23.75,"single,single,single",False,0,19.5
+Group1,LB-BIF6,one phase,0,23.75,"single,single,single",False,0,14.75
+Group1,LB-BIF9,one phase,0,23.75,"single,single,single",False,0,12
+Group1,LB-FLUPC8,one phase,0,23.75,"single,single,single",False,0,12.75
+Group1,H2O-FLUPC8,plateau not reached,0,23.75,"no_growth,no_growth,no_growth",False,0,
+Group1,Bifenthrin-BIF2,plateau not reached,0,23.75,"single,single,single",False,0,23.75
+Group1,Bifenthrin-BIF6,plateau not reached,0,23.75,"single,single,single",False,0,21.37
+Group1,FlupyradifuroneANDLB-FLUPC8,two phases,0.1977,9.75,"single,single,single",False,0,10.75
+Group2,MALATHION-MAL8,two phases,0.03643,50.5,"single,single,single",False,0,42
+Group2,MALATHION-MAL1,one phase,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group2,MALATHION-MAL4,plateau not reached,0,85.25,"no_growth,multiphase,single",False,0,50.5
+Group2,LAMBDACYHALOTHRINANDLB-LCY1,two phases,0.02833,23.75,"single,single,single_decline",False,0,18.75
+Group2,LAMBDACYHALOTHRIN-LCY1,one phase,0,99.75,"no_growth,no_growth,single",False,0,79.25
+Group2,MALATHIONANDLB-MAL8,one phase,0,12.75,"single_creep,single_creep,single_creep",True,0.217,10.25
+Group2,MALATHIONANDLB-MAL10,plateau not reached,0,99.75,"single_creep,single_creep,single_creep",True,0.2661,13.5
+Group2,MALATHIONANDLB-MAL1,one phase,0,12.5,"single_creep,single_creep,single_creep",True,0.2107,10
+Group2,MALATHIONANDLB-MAL5,one phase,0,13.5,"single_creep,single_creep,single_creep",True,0.2554,11.5
+Group2,MALATHIONANDLB-MAL4,one phase,0,15.25,"single_creep,single_creep,dip_recover",True,0.2372,14.25
+Group2,LB-MAL8,two phases,0.1101,17,"single_decline,single_decline,single_decline",False,0,8.25
+Group2,LB-MAL10,two phases,0.3221,29.25,"single_creep,single_creep,single_creep",True,0.2933,10.75
+Group2,LB-MAL1,second phase still rising,1.867,15.75,"dip_recover,single_decline,dip_recover",True,0.1496,9.25
+Group2,LB-MAL5,two phases,0.2375,28.5,"single_creep,single_creep,single_creep",True,0.2063,9.25
+Group2,LB-MAL4,two phases,0.02967,18.75,"single_decline,single_decline,single_decline",False,0,14.25
+Group2,LB-LCY1,two phases,0.2619,26.75,"single_creep,single_creep,single_decline",True,0.2881,13.5
+Group2,H2O-MAL8,two phases,0.03321,20,"single,single,single",False,0,27.75
+Group2,H2O-MAL10,one phase,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group2,H2O-MAL1,one phase,0,99.75,"single,single,single",False,0,18.5
+Group2,H2O-MAL5,plateau not reached,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group3,LAMBDACYHALOTHRINANDLB-LCY01,second phase still rising,0.06596,23,"single,single,single",False,0,18.75
+Group3,LAMBDACYHALOTHRINANDLB-LCY2,second phase still rising,0.2865,33.75,"dip_recover,single_creep,single_decline",True,0.1356,26.5
+Group3,IMIDACLOPRID-IMID2,one phase,0,54.75,"single,single,single",False,0,49.5
+Group3,IMIDACLOPRID-IMID3,one phase,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group3,IMIDACLOPRID-IMID8,one phase,0,35.25,"single,single,single",False,0,23.75
+Group3,IMIDACLOPRIDANDLB-IMID2,second phase still rising,0.06484,23.75,"single,single,single",False,0,17.25
+Group3,IMIDACLOPRIDANDLB-IMID3,two phases,0.1745,63.5,"single,single,single",False,0,46.5
+Group3,IMIDACLOPRIDANDLB-IMID5,two phases,0.2553,30.25,"single,multiphase,single",False,0,41.5
+Group3,IMIDACLOPRIDANDLB-IMID8,two phases,0.7361,22,"multiphase,multiphase,multiphase",True,0.8547,15.75
+Group3,LB-IMID2,one phase,0,18,"single,single_decline,single_decline",False,0,13.75
+Group3,LB-IMID3,two phases,0.2735,45.75,"multiphase,single,single",False,0,59.25
+Group3,LB-IMID5,one phase,0,97.5,"multiphase,single_decline,multiphase",True,0.3821,30
+Group3,LB-IMID8,two phases,0.4409,21.5,"multiphase,multiphase,multiphase",True,0.5513,15.75
+Group3,LB-LCY01,two phases,0.1615,25.5,"single_creep,single_creep,single_decline",True,0.2512,15
+Group3,LB-LCY2,one phase,0,99.75,"multiphase,multiphase,multiphase",True,0.6011,20
+Group3,H2O-IMID2,two phases,0.04269,33.75,"single,single,single",False,0,40
+Group3,H2O-IMID5,one phase,0,99.75,"single,no_growth,no_growth",False,0,41.5
+Group3,H2O-IMID8,one phase,0,14.5,"single,single,single",False,0,15.75
+Group3,H2O-LCY01,plateau not reached,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group3,H2O-LCY2,one phase,0,99.75,"no_growth,no_growth,no_growth",False,0,
+Group4,PERMETHRIN-PERM4,second phase still rising,0.06818,45.75,"multiphase,multiphase,multiphase",True,0.06933,37.5
+Group4,PERMETHRIN-PERM7,one phase,0,40.5,"single,multiphase,single",False,0,37.5
+Group4,PERMETHRINANDLB-PERM4,two phases,0.1534,27.75,"single,single,single",False,0,15.5
+Group4,PERMETHRINANDLB-CYPERM2,one phase,0,92.5,"no_growth,dip_recover,single_decline",False,0,69.5
+Group4,PERMETHRINANDLB-PERM7,two phases,0.5521,9,"single,single,single",False,0,15.25
+Group4,PERMETHRINANDLB-CISPERM1,plateau not reached,0,95.25,"no_growth,multiphase,no_growth",False,0,9.5
+Group4,LAMBDACYHALOTHRINANDLB-LCY3,two phases,0.5825,26.75,"single_decline,single_decline,single_decline",False,0,32.75
+Group4,LAMBDACYHALOTHRIN-LCY3,one phase,0,85.5,"single_incomplete,single,single_incomplete",False,0,38
+Group4,LB-PERM4,two phases,0.3743,10.25,"single_decline,single_decline,single_decline",False,0,11.75
+Group4,LB-CYPERM2,one phase,0,29.25,"single,single,single",False,0,21
+Group4,LB-PERM7,two phases,0.3688,9.75,"dip_recover,dip_recover,dip_recover",True,0.2077,12
+Group4,LB-LCY3,two phases,0.6853,19.75,"multiphase,multiphase_decline,multiphase_decline",True,0.8119,14.25
+Group4,LB-CISPERM1,one phase,0,95.25,"no_growth,no_growth,no_growth",False,0,
+Group4,H2O-PERM4,one phase,0,69.75,"no_growth,single,single",False,0,28.12
+Group4,H2O-PERM7,two phases,0.02065,22.75,"single,single,no_growth",False,0,29.25
+Group4,H2O-LCY3,one phase,0,95.25,"no_growth,no_growth,no_growth",False,0,
