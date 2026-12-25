@@ -585,14 +585,14 @@ def main() -> None:
     parser.add_argument(
         "--input",
         type=str,
-        default=str(script_dir / ".." / "OUTPUT" / "all_groups_results.csv"),
-        help="Path to all_groups_results.csv (default: ../OUTPUT/all_groups_results.csv)",
+        default=str(script_dir / ".." / "results" / "tables" / "all_groups_results.csv"),
+        help="Path to all_groups_results.csv (default: ../results/tables/all_groups_results.csv)",
     )
     parser.add_argument(
         "--output-dir",
         type=str,
-        default=str(script_dir / ".." / "OUTPUT"),
-        help="Base output directory (default: ../OUTPUT)",
+        default=str(script_dir / ".." / "results" / "tables"),
+        help="Base output directory (default: ../results/tables)",
     )
     args = parser.parse_args()
 

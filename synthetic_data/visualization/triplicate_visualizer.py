@@ -405,7 +405,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) < 2:
         print("Usage: python triplicate_visualizer.py <results_csv> [output_dir]")
-        print("Example: python triplicate_visualizer.py ../OUTPUT/all_groups_results.csv ./viz_output")
+        print("Example: python triplicate_visualizer.py ../results/tables/all_groups_results.csv ./viz_output")
         sys.exit(1)
 
     results_csv = sys.argv[1]

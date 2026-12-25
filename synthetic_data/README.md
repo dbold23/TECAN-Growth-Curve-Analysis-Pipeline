@@ -47,7 +47,7 @@ python scripts/generate_comprehensive.py --n-per-scenario 5 --output output/quic
 
 ```bash
 # Extract parameter distributions from real experimental data
-python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv
+python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv
 ```
 
 ### 3. Generate Custom Synthetic Data
@@ -418,7 +418,7 @@ balanced.
 ```python
 from src.parameter_extractor import ParameterExtractor
 
-extractor = ParameterExtractor('../OUTPUT/all_groups_results.csv')
+extractor = ParameterExtractor('../results/tables/all_groups_results.csv')
 params = extractor.extract_parameter_stats()
 extractor.save_to_yaml('config/extracted_params.yaml')
 ```

@@ -102,15 +102,17 @@ python scripts/run_full_pipeline.py                       # everything in script
 | 0 | `02_preprocess_raw_plate_data.py` | Raw export + key → one CSV per media (same code as the app) |
 | 1 | `09_train_classifier.py` | Train the optional ML second opinion on synthetic curves (the audited real curves are held out as a test set) |
 | 2 | `01_growth_curve_analysis.py` | Window, Gompertz fit, gates, diagnostic plots, per group |
-| 3 | `03_statistical_analysis.py` | Combine groups, doubling times, ANOVA, figures |
+| 3 | `run_full_pipeline.py` itself | Combine the group results into `all_groups_results.csv` |
 | 4 | `05_haldane_analysis.py` | Haldane substrate-inhibition ODE vs Gompertz by AICc |
 | 5 | `06_advanced_fitting.py` | Gaussian-process truncation, bootstrap CIs, ensemble, Bayesian models |
-| 6 | `03_mle_model_fitting.py` | Multi-model maximum likelihood (Gompertz, Baranyi, logistic, Richards) |
+| 6 | `03_statistical_analysis.py` | ANOVA, pairwise tests, figures |
 | 7 | `07_compare_truncation_methods.py` | Rank five window rules per strain; rescue BAD strains |
 | 8 | `04_export_for_collaboration.py` | Clean summary table and methodology text |
 | 9 | synthetic validation | Run the pipeline on generated curves with known answers |
 
-Steps 4 to 6 need `requirements-advanced.txt` (PyMC, ArviZ). Thresholds,
+The Bayesian models in step 5 need `requirements-advanced.txt` (PyMC, ArviZ);
+nothing else does. `03_mle_model_fitting.py` (multi-model maximum likelihood)
+is a standalone script that no step runs. Thresholds,
 group folders and file names live in `scripts/config.yaml`; the app and
 the scripts read the same file.
 

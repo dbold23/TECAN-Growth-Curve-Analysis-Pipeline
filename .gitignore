@@ -20,7 +20,7 @@ venv/
 # Trained models (regenerate with: make train-classifier)
 models/*.joblib
 
-# Bayesian MCMC traces (large; regenerate with: make advanced)
+# Bayesian MCMC traces (large; regenerate with: python scripts/06_advanced_fitting.py)
 *.nc
 
 # Regenerable per-strain diagnostic plots (regenerate with: make full-pipeline)
@@ -37,9 +37,8 @@ synthetic_data/output/comprehensive_test/training_features/
 # One directory per truncation mode under validation/, plus the opt-in
 # in-sample ML pass; each holds a per-curve plot for every synthetic curve
 # (~96 MB a run), which is why `make clean` removes them and git never sees
-# them. The tracked benchmark snapshot is not one of these run directories:
-# it is the three committed files inside validation_latest/, which git keeps
-# tracked despite this pattern and `make clean` (git clean) never deletes.
+# them. The tracked benchmark snapshots are outside these run directories, in
+# synthetic_data/benchmark/v1/ and v2/.
 synthetic_data/output/comprehensive_test/validation/
 synthetic_data/output/comprehensive_test/validation_*/
 
