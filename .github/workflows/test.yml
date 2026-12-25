@@ -42,7 +42,7 @@ jobs:
           pip install pytest
 
       - name: Unit, ingestion and parity tests
-        run: python -m pytest tests -q --tb=short -p no:cacheprovider --ignore=tests/test_app_e2e.py --durations=10
+        run: python -m pytest tests -q --tb=short -p no:cacheprovider --durations=10
 
       - name: Pipeline dry run
         run: python scripts/run_full_pipeline.py --dry-run --no-ml

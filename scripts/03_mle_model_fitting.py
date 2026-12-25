@@ -14,7 +14,7 @@ Usage:
     python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Results
 
     # Run on all groups output with model comparison
-    python 03_mle_model_fitting.py "DATA/Group 2/Group_2_DATA" -o OUTPUT/MLE_Group2
+    python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Group2
 
     # Include feedback inhibition model
     python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Results --haldane
@@ -794,14 +794,14 @@ def main():
         epilog="""
 Examples:
     python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Results
-    python 03_mle_model_fitting.py "DATA/Group 2/Group_2_DATA" -o OUTPUT/MLE_Group2 --hetero
+    python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Group2 --hetero
     python 03_mle_model_fitting.py "data/raw/Group 2/Group_2_DATA" -o results/tables/MLE_Results --haldane
         """
     )
 
     parser.add_argument('data_dir', help='Directory with *_DATA.csv files')
-    parser.add_argument('-o', '--output', default='OUTPUT/MLE_Results',
-                       help='Output directory (default: OUTPUT/MLE_Results)')
+    parser.add_argument('-o', '--output', default='results/tables/MLE_Results',
+                       help='Output directory (default: results/tables/MLE_Results)')
     parser.add_argument('--hetero', action='store_true',
                        help='Use heteroscedastic (OD-dependent) noise model')
     parser.add_argument('--haldane', action='store_true',

@@ -2,7 +2,7 @@
 
 **BIO380SP25 - Pesticide Bioremediating Bacteria Research Project**
 
-This folder is **self-contained** with all scripts and raw data needed to reproduce the analysis.
+The numbered pipeline scripts. Raw data is in `data/raw/` and outputs go to `results/tables/`. Unless a command starts with `scripts/`, run it from this folder; `make` targets run from the repository root.
 
 ---
 
@@ -15,13 +15,13 @@ pip install -r requirements.txt
 # 2. Run the complete 10-step pipeline
 python run_full_pipeline.py
 
-# Or use make
+# Or use make, from the repository root
 make full-pipeline          # All 10 steps
 make core-pipeline          # Skip advanced (GP/Ensemble)
 make dry-run                # Preview what would run
 make step-2                 # Run specific step
 
-# Results will be in OUTPUT/
+# Results are written to results/tables/
 ```
 
 ---
@@ -51,7 +51,7 @@ TECAN_growth_curves/
 │   ├── Group 3/ (Imidacloprid, LambdaCyhalothrin)
 │   └── Group 4/ (Permethrin, LambdaCyhalothrin)
 ├── results/tables/                      # Pipeline outputs
-│   ├── all_groups_results.csv           # Consolidated Gompertz results (92 strains)
+│   ├── all_groups_results.csv           # Consolidated Gompertz results (92 curves: 23 strains, each in up to 4 media)
 │   ├── validation_audit.csv             # Manual validation annotations
 │   ├── Group{1-4}_Results/              # Per-group results + diagnostic plots
 │   ├── Haldane_Analysis/                # Haldane feedback inhibition results
@@ -80,23 +80,23 @@ y(t) = A * exp(-exp((mu * e / A) * (lambda - t) + 1))
 
 Parameters:
   A      = Maximum OD600 (asymptotic value)
-  mu     = Maximum specific growth rate (OD/hour)
+  mu     = Maximum growth rate, the steepest slope (OD/hour)
   lambda = Lag phase duration (hours)
 ```
 
 #### Usage
 ```bash
 # Basic usage (fit-based classification + adaptive truncation)
-python 01_growth_curve_analysis.py DATA/<GROUP_FOLDER> -o OUTPUT/<GROUP>_Final --adaptive
+python 01_growth_curve_analysis.py <DATA_FOLDER> -o <OUTPUT_FOLDER> --adaptive
 
 # Example
-python 01_growth_curve_analysis.py "DATA/Group 2/Group_2_DATA" -o "OUTPUT/Group2_Final" --adaptive
+python 01_growth_curve_analysis.py "../data/raw/Group 2/Group_2_DATA" -o ../results/tables/Group2_Results --adaptive
 ```
 
 #### Key Options
 | Option | Description | Default |
 |--------|-------------|---------|
-| `--adaptive` | Optimize truncation point for best R² | Off |
+| `--adaptive` / `--no-adaptive` | Cross-validated truncation, or first peak | `use_adaptive` in `config.yaml` (on) |
 | `--ml-classify` | Enable ML classifier (requires trained models in models/) | Off |
 | `--od-based` | Use OD-threshold classification instead of fit-based | Fit-based |
 | `--min-r2` | Minimum R² for good classification | 0.95 |
@@ -106,7 +106,7 @@ python 01_growth_curve_analysis.py "DATA/Group 2/Group_2_DATA" -o "OUTPUT/Group2
 
 #### Output Files
 ```
-OUTPUT/Group_Final/
+<OUTPUT_FOLDER>/
 ├── processing_results.csv      # All results in tabular format
 ├── classification_summary.png  # Overview visualization
 └── plots/                      # Individual strain plots
@@ -135,9 +135,9 @@ python 02_preprocess_raw_plate_data.py <DATA_FILE> <KEY_FILE> -o <OUTPUT_DIR>
 
 # Example for Group 1
 python 02_preprocess_raw_plate_data.py \
-    "DATA/Group1/GrowthRate_ Group1_Values.csv" \
-    "DATA/Group1/GROUP1_KEY_V2.csv" \
-    -o "DATA/Group1/Group_1_DATA"
+    "../data/raw/Group1/GrowthRate_ Group1_Values.csv" \
+    "../data/raw/Group1/GROUP1_KEY_V2.csv" \
+    -o "../data/raw/Group1/Group_1_DATA"
 ```
 
 ---
@@ -149,7 +149,7 @@ The recommended way to run the complete pipeline. Orchestrates all 10 steps with
 ```bash
 python run_full_pipeline.py            # Run all 10 steps
 python run_full_pipeline.py --dry-run  # Preview what would run
-python run_full_pipeline.py --step 2   # Run a specific step
+python run_full_pipeline.py --steps 2  # Run a specific step
 ```
 
 ### 3b. `run_all_groups.sh` - Legacy Batch Processing Script
@@ -163,15 +163,17 @@ Runs the Gompertz analysis pipeline for all groups automatically.
 ```
 
 This will:
-1. Preprocess Group 1 raw data
+1. Preprocess any group whose processed data is missing
 2. Run Gompertz analysis on all groups
-3. Combine results into `OUTPUT/all_groups_results.csv`
+3. Combine results into `results/tables/all_groups_results.csv`
+
+It is a thin wrapper around `run_full_pipeline.py --steps 0,2,3`.
 
 ---
 
 ### 4. `05_haldane_analysis.py` - Feedback Inhibition Analysis
 
-Fits the Haldane/Andrews substrate inhibition model to pesticide treatment curves and compares with Gompertz via AIC.
+Fits the Haldane/Andrews substrate inhibition model to pesticide treatment curves and compares with Gompertz via AICc.
 
 #### Haldane Model (Mechanistic)
 ```
@@ -276,7 +278,7 @@ make core-pipeline         # Core steps only (skip GP/Ensemble)
 make dry-run               # Preview pipeline steps
 make step-0 through step-9 # Run individual steps
 make install               # Install Python dependencies
-make test                  # Run full test suite (118 tests)
+make test                  # Run full test suite
 make train-classifier      # Train ML classifier
 make run-advanced          # Advanced fitting (GP + Bootstrap + Ensemble)
 make run-compare-bad       # Compare methods + rescue bad strains
@@ -319,7 +321,8 @@ pip install -r requirements.txt
 ### Fit-Based Classification (Default, Recommended)
 Attempts to fit Gompertz model first, then classifies based on fit quality:
 - **R² >= 0.95** (good fit to model)
-- **Parameter error < 20%** for A and mu
+- **Parameter error <= 20%** for A and mu
+- The growth, noise and residual gates under `quality_gates` in `config.yaml`
 
 This is more scientifically rigorous because it judges whether the curve actually follows Gompertz growth, regardless of absolute OD magnitude.
 
@@ -335,14 +338,14 @@ Use `--od-based` flag to enable this mode.
 
 ## Truncation Methods
 
-### Adaptive Truncation (Recommended)
-Searches for the truncation point that maximizes R². Most scientifically rigorous.
+### Adaptive Truncation (batch default)
+Scores candidate end points by Monte Carlo cross-validation (fit on 80% of the points, score on the other 20%) and, among near-ties, takes the one closest to the estimated plateau.
 ```bash
 python 01_growth_curve_analysis.py DATA_DIR -o OUTPUT_DIR --adaptive
 ```
 
-### First Peak Truncation (Default without --adaptive)
-Truncates at first local maximum after growth phase. Good for standard sigmoid curves.
+### First Peak Truncation (`--no-adaptive`; the app's default)
+Truncates where the growth rate falls to 25% of its own maximum. Good for standard sigmoid curves.
 
 ### Global Max Truncation
 Truncates at the absolute maximum OD600.
@@ -473,7 +476,9 @@ Three-level hierarchy: Population → Pesticide group → Strain. Uses non-cente
 
 ### Bayesian Hierarchical Haldane
 
-Ki (substrate inhibition constant) is partially pooled by pesticide via a LogNormal hierarchy. Uses a custom PyTensor Op wrapping scipy's ODE solver and DEMetropolisZ (gradient-free sampler). Produces P(Ki < threshold) for each pesticide — directly answering "which pesticide is most inhibitory?"
+Ki (substrate inhibition constant) is partially pooled by pesticide via a LogNormal hierarchy. Uses a custom PyTensor Op wrapping scipy's ODE solver and DEMetropolisZ (gradient-free sampler). Produces P(Ki < threshold) for each pesticide.
+
+> **Do not use the committed Bayesian outputs as results.** The files in `bayesian_gompertz/`, `bayesian_haldane/` and `classification/` have not been regenerated since the repository was imported, so they predate the current pipeline. The Gompertz run did not converge by this project's own limits (R-hat 1.56 and bulk ESS 7 for `mu_mu`, against 1.05 and 400). The Haldane table gives P(Ki < 10) = 1.0 for bifenthrin and imidacloprid, but the current profile-likelihood test finds that no strain constrains Ki (see Haldane Analysis Results above).
 
 ### Bootstrap Uncertainty
 

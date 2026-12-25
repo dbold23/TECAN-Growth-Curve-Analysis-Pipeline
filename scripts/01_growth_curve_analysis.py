@@ -1236,8 +1236,11 @@ def find_optimal_truncation_v2(
         if quick_r2 > 0.3 or end_idx in (bio_idx, max_od_idx):
             viable_candidates.append(end_idx)
 
-    # Score viable candidates in parallel (curve_fit releases GIL for BLAS)
-    n_workers = min(os.cpu_count() or 4, 8)
+    # One worker. The model function is Python, so the fits hold the GIL and
+    # extra threads only contend for it: 4 threads took 2.2x as long as 1 on
+    # three Group 3 water curves (4 cores, Python 3.13), with identical results.
+    # To use several cores, run curves in separate processes instead.
+    n_workers = 1
     evaluated = {}  # idx -> TruncationCandidate
 
     def _make_gompertz_candidate(end_idx, cv_mean, cv_std, raw_r2, params):
@@ -1253,7 +1256,7 @@ def find_optimal_truncation_v2(
         )
 
     with ThreadPoolExecutor(max_workers=n_workers) as pool:
-        # ---- Phase 1: Coarse scan (parallel) ----
+        # ---- Phase 1: Coarse scan ----
         phase1_futures = {}
         for end_idx in viable_candidates:
             t_seg = time[start_idx:end_idx + 1]
@@ -1279,7 +1282,7 @@ def find_optimal_truncation_v2(
                 bio_estimate_idx=bio_idx
             )
 
-        # ---- Phase 2: Fine-tune around top candidates (parallel) ----
+        # ---- Phase 2: Fine-tune around top candidates ----
         sorted_candidates = sorted(evaluated.values(),
                                    key=lambda c: (-c.cv_score, c.end_idx))
         top_indices = [c.end_idx for c in sorted_candidates[:n_fine_top]]
@@ -1306,7 +1309,7 @@ def find_optimal_truncation_v2(
             evaluated[end_idx] = _make_gompertz_candidate(
                 end_idx, cv_mean, cv_std, raw_r2, params)
 
-        # ---- Phase 3: Multi-model at top candidates (parallel, optional) ----
+        # ---- Phase 3: Multi-model at top candidates (optional) ----
         if try_multi_model:
             models = _get_mccv_models()
             sorted_candidates = sorted(evaluated.values(),
@@ -1381,7 +1384,7 @@ def find_optimal_truncation_v2(
     else:
         confidence = 0.5
 
-    # ---- Optimize start point (parallel) ----
+    # ---- Optimize start point ----
     if trim_noisy_start:
         start_candidates = sorted(set([
             0,
@@ -1430,189 +1433,6 @@ def find_optimal_truncation_v2(
         confidence=confidence,
         bio_estimate_idx=bio_idx
     )
-
-
-def _UNUSED_find_optimal_truncation_v1(
-    time: np.ndarray,
-    od600: np.ndarray,
-    min_points: int = 20,
-    trim_noisy_start: bool = True
-) -> Tuple[int, int, float, Dict]:
-    """
-    Find the optimal truncation point using a multi-step approach:
-
-    1. Optionally trim noisy data from the start (baseline noise)
-    2. Use biological plateau detection to find candidate truncation region
-    3. Search around that region for best Gompertz fit R²
-    4. Validate that the fit captures the sigmoid shape properly
-
-    This balances biological relevance (truncate at stationary phase)
-    with statistical fit quality (good R²).
-
-    Parameters
-    ----------
-    time : np.ndarray
-        Time values in hours
-    od600 : np.ndarray
-        OD600 absorbance values
-    min_points : int
-        Minimum points required for fitting (default: 20)
-    trim_noisy_start : bool
-        If True, also find and trim noisy baseline data from start (default: True)
-
-    Returns
-    -------
-    Tuple[int, int, float, Dict]
-        (start_index, end_index, best_r2, search_results)
-    """
-    n_points = len(time)
-
-    # Step 0: Find where real growth begins (trim noisy start)
-    if trim_noisy_start:
-        start_idx, start_metadata = find_growth_start(time, od600)
-    else:
-        start_idx = 0
-        start_metadata = {}
-
-    # Step 1: Find biologically-motivated truncation point (stationary phase start)
-    bio_truncation_idx, bio_metadata = find_stationary_phase_start(time, od600)
-
-    # Step 2: Define search window around the biological truncation point
-    # Search from 70% of bio_truncation to 120% of bio_truncation (or max OD + buffer)
-    max_od_idx = bio_metadata['max_od_idx']
-
-    search_start = max(start_idx + min_points, int(bio_truncation_idx * 0.70))
-    search_end = min(
-        n_points - 1,
-        max(
-            int(bio_truncation_idx * 1.20),
-            max_od_idx + int(n_points * 0.05)  # At least to max OD + 5%
-        )
-    )
-
-    # Ensure valid search range
-    if search_end <= search_start:
-        search_end = min(n_points - 1, search_start + 20)
-
-    best_r2 = float('-inf')
-    best_end_idx = bio_truncation_idx  # Default to biological estimate
-    search_results = []
-
-    # Search in steps to be efficient
-    step = max(1, (search_end - search_start) // 30)
-
-    for end_idx in range(search_start, search_end, step):
-        # Use trimmed data (from start_idx to end_idx)
-        t_trunc = time[start_idx:end_idx]
-        od_trunc = od600[start_idx:end_idx]
-
-        if len(t_trunc) < min_points:
-            continue
-
-        try:
-            # Quick fit attempt
-            a_init = np.max(od_trunc)
-            diff = np.diff(od_trunc)
-            dt = np.diff(t_trunc)
-            growth_rates = diff / dt
-            mu_init = max(np.max(growth_rates), 0.01)
-            lambda_init = t_trunc[np.argmax(growth_rates)] if len(growth_rates) > 0 else t_trunc[0]
-
-            popt, _ = curve_fit(
-                gompertz_model,
-                t_trunc, od_trunc,
-                p0=[a_init, mu_init, lambda_init],
-                bounds=([0.01, 0.001, 0], [3*a_init, 10*mu_init+1, t_trunc[-1]]),
-                maxfev=1000
-            )
-
-            predicted = gompertz_model(t_trunc, *popt)
-            ss_res = np.sum((od_trunc - predicted)**2)
-            ss_tot = np.sum((od_trunc - np.mean(od_trunc))**2)
-            r2 = 1 - ss_res/ss_tot if ss_tot > 0 else 0
-
-            search_results.append({
-                'idx': end_idx,
-                'time': time[end_idx-1] if end_idx > 0 else time[0],
-                'r2': r2,
-                'a': popt[0],
-                'mu': popt[1],
-                'lambda': popt[2]
-            })
-
-            # Update best if this is better OR similar R² but closer to bio estimate
-            # This balances fit quality with biological relevance
-            dist_to_bio = abs(end_idx - bio_truncation_idx)
-            best_dist_to_bio = abs(best_end_idx - bio_truncation_idx)
-
-            if r2 > best_r2 + 0.005:
-                # Clearly better R² - use it
-                best_r2 = r2
-                best_end_idx = end_idx
-            elif r2 >= best_r2 - 0.005:
-                # Similar R² - prefer point closer to biological estimate
-                if dist_to_bio < best_dist_to_bio:
-                    best_r2 = r2
-                    best_end_idx = end_idx
-
-        except Exception:
-            continue
-
-    # Fine-tune around the best point (search every point in a window)
-    fine_start = max(search_start, best_end_idx - 10 * step)
-    fine_end = min(search_end, best_end_idx + 10 * step)
-
-    for end_idx in range(fine_start, fine_end):
-        if any(r['idx'] == end_idx for r in search_results):
-            continue  # Already tested
-
-        t_trunc = time[start_idx:end_idx]
-        od_trunc = od600[start_idx:end_idx]
-
-        if len(t_trunc) < min_points:
-            continue
-
-        try:
-            a_init = np.max(od_trunc)
-            diff = np.diff(od_trunc)
-            dt = np.diff(t_trunc)
-            growth_rates = diff / dt
-            mu_init = max(np.max(growth_rates), 0.01)
-            lambda_init = t_trunc[np.argmax(growth_rates)] if len(growth_rates) > 0 else t_trunc[0]
-
-            popt, _ = curve_fit(
-                gompertz_model,
-                t_trunc, od_trunc,
-                p0=[a_init, mu_init, lambda_init],
-                bounds=([0.01, 0.001, 0], [3*a_init, 10*mu_init+1, t_trunc[-1]]),
-                maxfev=1000
-            )
-
-            predicted = gompertz_model(t_trunc, *popt)
-            ss_res = np.sum((od_trunc - predicted)**2)
-            ss_tot = np.sum((od_trunc - np.mean(od_trunc))**2)
-            r2 = 1 - ss_res/ss_tot if ss_tot > 0 else 0
-
-            # Same logic as above
-            dist_to_bio = abs(end_idx - bio_truncation_idx)
-            best_dist_to_bio = abs(best_end_idx - bio_truncation_idx)
-
-            if r2 > best_r2 + 0.005:
-                best_r2 = r2
-                best_end_idx = end_idx
-            elif r2 >= best_r2 - 0.005 and dist_to_bio < best_dist_to_bio:
-                best_r2 = r2
-                best_end_idx = end_idx
-
-        except Exception:
-            continue
-
-    return start_idx, best_end_idx, best_r2, {
-        'search_points': search_results,
-        'bio_truncation_idx': bio_truncation_idx,
-        'bio_metadata': bio_metadata,
-        'start_metadata': start_metadata
-    }
 
 
 def truncate_at_max(

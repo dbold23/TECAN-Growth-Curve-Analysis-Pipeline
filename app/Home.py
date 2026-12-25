@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 import _bootstrap  # noqa: F401
-from _bootstrap import EXAMPLE_PLATE, KEYS_DIR
+from _bootstrap import EXAMPLE_PLATE
 from sidebar import render_sidebar
 from state import (S, blocking_reason, key_from_table, key_validation, load_key_bytes,
                    load_run, run_analysis, set_key)

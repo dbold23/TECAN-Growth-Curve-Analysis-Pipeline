@@ -6,8 +6,8 @@ Generate visualizations of real growth curve data including
 triplicate variance bands and parameter distributions.
 
 Usage:
-    python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv
-    python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv --output-dir viz_output
+    python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv
+    python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv --output-dir viz_output
 """
 
 import argparse
@@ -27,13 +27,13 @@ def main():
         epilog="""
 Examples:
     # Basic visualization from pipeline results
-    python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv
+    python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv
 
     # Save to custom output directory
-    python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv --output-dir my_viz
+    python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv --output-dir my_viz
 
     # Only plot good curves
-    python scripts/visualize_real_data.py --results ../OUTPUT/all_groups_results.csv --good-only
+    python scripts/visualize_real_data.py --results ../results/tables/all_groups_results.csv --good-only
         """
     )
 

@@ -9,19 +9,18 @@
 1. [Project Overview](#1-project-overview)
 2. [Directory Structure & File Map](#2-directory-structure--file-map)
 3. [Pipeline Architecture (10-Step Data Flow)](#3-pipeline-architecture-10-step-data-flow)
-4. [Step 0 — Raw Data Preprocessing](#4-step-0--raw-data-preprocessing)
-5. [Step 1 — Train ML Classifier](#5-step-1--train-ml-classifier)
-6. [Step 2 — Gompertz Curve Analysis](#6-step-2--gompertz-curve-analysis)
-7. [Step 3 — Combine Group Results](#7-step-3--combine-group-results)
-8. [Step 4 — Haldane Substrate Inhibition](#8-step-4--haldane-substrate-inhibition)
-9. [Step 5 — Advanced Fitting](#9-step-5--advanced-fitting)
-10. [Step 6 — Statistical Analysis](#10-step-6--statistical-analysis)
-11. [Step 7 — Truncation Comparison](#11-step-7--truncation-comparison)
-12. [Step 8 — Export for Collaboration](#12-step-8--export-for-collaboration)
-13. [Step 9 — Synthetic Validation](#13-step-9--synthetic-validation)
-14. [Configuration Reference](#14-configuration-reference)
-15. [Execution & Reproducibility](#15-execution--reproducibility)
-16. [Results Summary](#16-results-summary)
+4. [Raw Data Preprocessing](#4-raw-data-preprocessing)
+5. [Growth Curve Truncation](#5-growth-curve-truncation)
+6. [Gompertz Model Fitting](#6-gompertz-model-fitting)
+7. [Classification (Good vs Bad)](#7-classification-good-vs-bad)
+8. [Haldane Substrate Inhibition Analysis](#8-haldane-substrate-inhibition-analysis)
+9. [Advanced Statistical Methods](#9-advanced-statistical-methods)
+10. [Truncation Method Comparison & Rescue](#10-truncation-method-comparison--rescue)
+11. [Synthetic Data Validation](#11-synthetic-data-validation)
+12. [ML Classifier](#12-ml-classifier)
+13. [Configuration Reference](#13-configuration-reference)
+14. [Execution & Reproducibility](#14-execution--reproducibility)
+15. [Results Summary](#15-results-summary)
 
 ---
 
@@ -38,13 +37,13 @@ This pipeline analyzes bacterial growth curves from **TECAN plate reader** exper
 2. Truncates, fits modified Gompertz growth model, and classifies each curve as "GOOD" or "BAD" (per group)
 3. Combines per-group results into a consolidated master results file
 4. Fits a mechanistic Haldane substrate-inhibition model to pesticide-treated strains
-5. Applies advanced Bayesian hierarchical models, Gaussian processes, and bootstrap methods
+5. Applies Gaussian processes, bootstrap methods and optional Bayesian hierarchical models
 6. Performs statistical analysis and generates publication-quality figures
 7. Compares 5 truncation methods via Gompertz fit quality, rescues misclassified bad strains
 8. Exports clean CSV files and methodology documentation for collaboration
 9. Validates the entire pipeline against 1139 synthetic ground-truth curves
 
-**Scale:** 92 bacterial strains across 4 experimental groups, each tested in multiple media conditions (LB, pesticide+LB, pesticide-only, H2O control).
+**Scale:** 92 averaged curves across 4 experimental groups: 23 bacterial strains, each in up to four media (LB, pesticide+LB, pesticide only, H2O control). Tables and scripts call each strain-in-a-medium a "strain".
 
 ---
 
@@ -83,7 +82,7 @@ TECAN_growth_curves/
 │       └── Group4_DATA/                  # Preprocessed CSVs
 │
 ├── results/tables/                       # ──── PIPELINE OUTPUTS ────
-│   ├── all_groups_results.csv            # Consolidated 92-strain master results
+│   ├── all_groups_results.csv            # Consolidated master results (92 curves)
 │   ├── results_for_R_import.csv          # R-compatible export
 │   ├── Group1_Results/ ... Group4_Results/
 │   ├── Haldane_Analysis/                 # Substrate inhibition results + plots
@@ -101,7 +100,7 @@ TECAN_growth_curves/
 │   ├── src/                              # Core synthetic generation modules
 │   │   ├── growth_models.py              # 5 growth models implemented
 │   │   ├── noise_models.py               # 4 noise types
-│   │   ├── curve_scenarios.py            # 32 test scenarios
+│   │   ├── curve_scenarios.py            # 64 test scenarios
 │   │   └── data_generator.py             # Orchestrator
 │   ├── validation/                       # Validation metrics & reporting
 │   └── output/comprehensive_test/        # 1139 synthetic curves + validation reports
@@ -120,7 +119,7 @@ TECAN_growth_curves/
 │   ├── postfit_classifier.joblib         # Post-fit classifier (gitignored)
 │   └── feature_config.json              # Feature names + training metrics (committed)
 │
-├── Makefile                              # Build automation (18 targets)
+├── Makefile                              # Build automation (`make help`)
 └── .github/workflows/test.yml            # CI/CD pipeline
 ```
 
@@ -184,7 +183,7 @@ Step 9: Synthetic validation       → accuracy / recall / F1 metrics
                                    ▼
   ┌─────────────────────────────────────────────────────────────────────┐
   │  STEP 2: GOMPERTZ CURVE ANALYSIS  (01_growth_curve_analysis.py)    │
-  │  • Truncation: rolling average smoothing + first local max         │
+  │  • Truncation: cross-validated end point (or first peak)            │
   │  • Gompertz model: y(t) = A·exp(-exp((ue/A)(l-t)+1))              │
   │  • Classification: R² >= 0.95, param error < 20%, quality gates    │
   │  • Output: processing_results.csv + diagnostic plots (per group)   │
@@ -194,7 +193,7 @@ Step 9: Synthetic validation       → accuracy / recall / F1 metrics
   ┌─────────────────────────────────────────────────────────────────────┐
   │  STEP 3: COMBINE GROUP RESULTS                                     │
   │  • Merge per-group processing_results.csv files                    │
-  │  • Output: all_groups_results.csv (92 strains)                     │
+  │  • Output: all_groups_results.csv (92 curves)                      │
   └────────┬────────────────────────────────────────────┬──────────────┘
            │                                            │
            ▼                                            ▼
@@ -245,7 +244,7 @@ Step 9: Synthetic validation       → accuracy / recall / F1 metrics
 
 ---
 
-## 4. Stage 1 — Raw Data Preprocessing
+## 4. Raw Data Preprocessing
 
 **Script:** `scripts/02_preprocess_raw_plate_data.py`
 
@@ -279,7 +278,7 @@ The script performs four operations in sequence:
 #### Step 1 — Time conversion (seconds → hours)
 
 ```python
-# From 02_preprocess_raw_plate_data.py, line 85
+# From 02_preprocess_raw_plate_data.py
 time_hours = data_df['Time [s]'] / 3600.0
 ```
 
@@ -290,7 +289,7 @@ This converts the TECAN's native seconds to hours for biological interpretabilit
 For each media type, find wells labeled "Blank" in the key file and compute their average OD at each time point. This represents the background absorbance of the media itself.
 
 ```python
-# From 02_preprocess_raw_plate_data.py, lines 114-118
+# From 02_preprocess_raw_plate_data.py
 blank_wells = get_wells_for_condition(key_df, media, 'Blank')
 if len(blank_wells) > 0:
     blank_data = data_df[blank_wells].values
@@ -302,7 +301,7 @@ if len(blank_wells) > 0:
 Each strain is measured in 3 replicate wells. These are averaged to reduce technical noise:
 
 ```python
-# From 02_preprocess_raw_plate_data.py, lines 140-143
+# From 02_preprocess_raw_plate_data.py
 strain_data = data_df[wells].values
 strain_avg = np.mean(strain_data, axis=1)
 ```
@@ -312,7 +311,7 @@ strain_avg = np.mean(strain_data, axis=1)
 Subtract the blank average from each strain's triplicate average. Negative values (noise artifacts) are clipped to zero:
 
 ```python
-# From 02_preprocess_raw_plate_data.py, lines 146-149
+# From 02_preprocess_raw_plate_data.py
 strain_blanked = strain_avg - blank_avg
 strain_blanked = np.maximum(strain_blanked, 0)  # Ensure non-negative
 ```
@@ -332,9 +331,9 @@ Each column name follows the pattern `{MEDIA}_{STRAIN}_blanked`, making it trivi
 
 ---
 
-## 5. Stage 2 — Growth Curve Truncation
+## 5. Growth Curve Truncation
 
-**Script:** `scripts/01_growth_curve_analysis.py` — Truncation section (lines 298–747)
+**Script:** `scripts/01_growth_curve_analysis.py` — Truncation section
 
 ### 5.1 Why truncation is necessary
 
@@ -352,7 +351,7 @@ The Gompertz model describes phases 1–3 as a **monotonic sigmoid**. If the dea
 Before finding the peak, the raw OD data is smoothed using a centered rolling average to prevent noise spikes from being mistaken for the true maximum:
 
 ```python
-# From 01_growth_curve_analysis.py, lines 789-793
+# From 01_growth_curve_analysis.py
 smoothed_od = pd.Series(od600).rolling(
     window=smoothing_window,    # default: 5
     center=True,
@@ -362,111 +361,42 @@ smoothed_od = pd.Series(od600).rolling(
 
 A window of 5 time points (typically 1.25 hours) provides enough smoothing to remove measurement noise without blurring real biological transitions.
 
-### 5.3 Method 1: First Local Maximum Detection (Default)
+### 5.3 First peak (`--no-adaptive`, and the lab interface's default)
 
-This is the **primary truncation method**. Rather than finding the global maximum (which could be a noise spike late in the experiment), it finds the **first biologically meaningful peak** — the end of the primary growth phase.
+`find_first_local_maximum()` finds the end of primary growth, not the global
+maximum, which can be a late noise spike:
 
-```python
-# From 01_growth_curve_analysis.py, lines 298-370
-def find_first_local_maximum(
-    od600: np.ndarray,
-    smoothed_od: np.ndarray,
-    min_growth_threshold: float = 0.1,
-    plateau_window: int = 10
-) -> int:
-    # Calculate derivative of smoothed data
-    derivative = np.diff(smoothed_od)
+1. Find where the smoothed OD first exceeds 0.1.
+2. Compute the growth rate of the smoothed curve in OD per hour.
+3. Scan forward for the first point where the mean rate over the previous 5
+   steps is above 25% of the curve's own maximum rate and the mean over the
+   next 10 steps is at or below it (`PEAK_RATE_FRACTION = 0.25`).
+4. Accept the point only if its OD is more than half of the curve's maximum.
+5. If no point qualifies, use the global maximum.
 
-    # Find where growth has meaningfully started (above threshold)
-    growth_started_idx = 0
-    for i, val in enumerate(smoothed_od):
-        if val > min_growth_threshold:
-            growth_started_idx = i
-            break
+### 5.4 Adaptive, cross-validated (the batch default)
 
-    # Find the first point where derivative goes from positive to negative
-    # after growth has started
-    first_peak_idx = None
-    for i in range(growth_started_idx, len(derivative) - plateau_window):
-        if i < 5:
-            continue
+`find_optimal_truncation_v2()` chooses the end point whose Gompertz fit best
+predicts points it was not fitted to:
 
-        recent_growth = np.mean(derivative[max(0, i-5):i])
-        upcoming_trend = np.mean(derivative[i:i+plateau_window])
+1. Trim the noisy start and estimate the onset of stationary phase.
+2. Take about 50 candidate end points between the inflection point and the end
+   of the run, and skip those where a quick fit has R² of 0.3 or less.
+3. Score each by Monte Carlo cross-validation: fit 80% of the points, compute
+   R² on the other 20%, repeat 20 times, average.
+4. Score every point within 10 of the best three candidates as well.
+5. Drop candidates whose fitted A is more than 15% above the highest OD
+   measured. Among scores within 0.002 of the best, take the end point closest
+   to the stationary-phase estimate.
 
-        # Detect peak: was growing, now flattening/declining
-        if recent_growth > 0.001 and upcoming_trend <= 0.005:
-            if smoothed_od[i] > 0.5 * np.max(smoothed_od):
-                first_peak_idx = i
-                break
-
-    # Fallback to global max if no local peak found
-    if first_peak_idx is None:
-        first_peak_idx = np.argmax(smoothed_od)
-
-    return first_peak_idx
-```
-
-**Algorithm logic:**
-1. Find where OD exceeds 0.1 (growth has started — ignore lag-phase noise)
-2. Compute the derivative (rate of change) of the smoothed curve
-3. Scan forward looking for where the derivative transitions from positive (growing) to near-zero/negative (plateau/decline)
-4. Require the peak to be at least 50% of the global maximum (prevents premature triggering on minor fluctuations)
-5. Fall back to global maximum if no local peak is detected
-
-### 5.4 Method 2: Adaptive R²-Maximizing Truncation (Optional)
-
-This method searches for the truncation point that produces the best Gompertz fit, balancing biological relevance with statistical fit quality:
-
-```python
-# From 01_growth_curve_analysis.py, lines 567-747
-def find_optimal_truncation(time, od600, min_points=20, trim_noisy_start=True):
-    # Step 0: Find where real growth begins (trim noisy start)
-    start_idx, start_metadata = find_growth_start(time, od600)
-
-    # Step 1: Find biologically-motivated truncation point
-    bio_truncation_idx, bio_metadata = find_stationary_phase_start(time, od600)
-
-    # Step 2: Define search window around the biological truncation point
-    search_start = max(start_idx + min_points, int(bio_truncation_idx * 0.70))
-    search_end = min(n_points - 1, int(bio_truncation_idx * 1.20))
-
-    # Step 3: Test Gompertz fits at each candidate truncation point
-    for end_idx in range(search_start, search_end, step):
-        t_trunc = time[start_idx:end_idx]
-        od_trunc = od600[start_idx:end_idx]
-
-        popt, _ = curve_fit(gompertz_model, t_trunc, od_trunc, ...)
-
-        predicted = gompertz_model(t_trunc, *popt)
-        ss_res = np.sum((od_trunc - predicted)**2)
-        ss_tot = np.sum((od_trunc - np.mean(od_trunc))**2)
-        r2 = 1 - ss_res/ss_tot
-
-        # Prefer higher R², but when R² is similar, prefer
-        # truncation points closer to the biological estimate
-        if r2 > best_r2 + 0.005:
-            best_r2 = r2
-            best_end_idx = end_idx
-        elif r2 >= best_r2 - 0.005:
-            if dist_to_bio < best_dist_to_bio:
-                best_r2 = r2
-                best_end_idx = end_idx
-
-    return start_idx, best_end_idx, best_r2, metadata
-```
-
-**Key design decisions:**
-- The search window is centered on the biologically-estimated truncation point (±30%), not the entire curve
-- When two candidate points yield similar R² (within 0.005), the one closer to the biological estimate is preferred — this prevents overfitting to noise
-- A coarse search (step size ~1/30 of range) followed by fine-tuning (every point around best) keeps computation tractable
+The settings are under `truncation.mccv` in `scripts/config.yaml`.
 
 ### 5.5 Truncation validation
 
 After truncation, the result is checked:
 
 ```python
-# From 01_growth_curve_analysis.py, lines 845-871
+# From 01_growth_curve_analysis.py
 def validate_truncation(result, min_points=20):
     if len(result.od_truncated) < min_points:
         return False, f"Too few points after truncation: {len(result.od_truncated)} < {min_points}"
@@ -486,9 +416,9 @@ This catches two failure modes:
 
 ---
 
-## 6. Stage 3 — Gompertz Model Fitting
+## 6. Gompertz Model Fitting
 
-**Script:** `scripts/01_growth_curve_analysis.py` — Fitting section (lines 878–1003)
+**Script:** `scripts/01_growth_curve_analysis.py` — Fitting section
 
 ### 6.1 The Modified Gompertz Model
 
@@ -505,13 +435,13 @@ y(t) = A × exp( -exp( (μ × e / A) × (λ - t) + 1 ) )
 | Symbol | Name | Biological meaning | Units |
 |--------|------|-------------------|-------|
 | A | Asymptote | Maximum OD600 (carrying capacity) | OD units |
-| μ | Maximum specific growth rate | Steepest slope of the sigmoid | OD/hour |
+| μ | Maximum growth rate | Steepest slope of the sigmoid (an OD rate, not a specific rate) | OD/hour |
 | λ | Lag time | Duration before exponential growth begins | hours |
 
 **Python implementation:**
 
 ```python
-# From 01_growth_curve_analysis.py, lines 878-900
+# From 01_growth_curve_analysis.py
 def gompertz_model(t, a, mu, lam):
     """
     Modified Gompertz growth model.
@@ -524,10 +454,10 @@ The `e` in the equation is Euler's number (≈2.718), ensuring that μ represent
 
 ### 6.2 Fitting procedure
 
-Fitting uses `scipy.optimize.curve_fit`, which implements the **Levenberg-Marquardt** algorithm — a damped least-squares optimizer well-suited for nonlinear models:
+Fitting uses `scipy.optimize.curve_fit`, which uses the **trust-region reflective** algorithm here because the parameters are bounded (SciPy's Levenberg-Marquardt does not accept bounds):
 
 ```python
-# From 01_growth_curve_analysis.py, lines 903-1003
+# From 01_growth_curve_analysis.py
 def fit_gompertz(time, od600, max_iterations=5000):
     # ---- STEP 1: Generate intelligent initial guesses ----
     a_init = np.max(od600)                                      # max OD as A estimate
@@ -548,7 +478,7 @@ def fit_gompertz(time, od600, max_iterations=5000):
         [3 * a_init,     10 * mu_init + 1,   time[-1]   ]       # upper bounds
     )
 
-    # ---- STEP 3: Fit using Levenberg-Marquardt ----
+    # ---- STEP 3: Bounded least squares (trust-region reflective) ----
     popt, pcov = curve_fit(
         gompertz_model, time, od600,
         p0=p0, bounds=bounds, maxfev=max_iterations
@@ -619,9 +549,9 @@ R² = 1 - SS_residual / SS_total
 
 ---
 
-## 7. Stage 4 — Classification (Good vs Bad)
+## 7. Classification (Good vs Bad)
 
-**Script:** `scripts/01_growth_curve_analysis.py` — Classification section (lines 176–291)
+**Script:** `scripts/01_growth_curve_analysis.py` — Classification section
 
 ### 7.1 Classification philosophy
 
@@ -634,7 +564,7 @@ Rather than using absolute OD thresholds ("did the bacteria grow past OD 0.5?"),
 ### 7.2 Primary classification criteria
 
 ```python
-# From 01_growth_curve_analysis.py, lines 36-40
+# From 01_growth_curve_analysis.py
 FIT_QUALITY_THRESHOLDS = {
     'min_r_squared': 0.95,         # Minimum R² for a good fit
     'max_param_error_pct': 20.0,   # Maximum relative error (%) for parameters
@@ -647,13 +577,14 @@ A curve is classified as **GOOD** if and only if:
 2. The relative error of A is ≤ 20%
 3. The relative error of μ is ≤ 20%
 4. There were at least 15 data points after truncation
+5. The secondary gates in 7.3 pass
 
 ### 7.3 Secondary quality gates
 
 Even if the Gompertz fit looks good on paper, additional checks catch edge cases:
 
 ```python
-# From 01_growth_curve_analysis.py, lines 250-291
+# From 01_growth_curve_analysis.py
 # (inside classify_by_fit_quality function)
 
 # --- Signal-to-Noise Ratio ---
@@ -733,7 +664,7 @@ BifenthrinANDLB-BIF2,True,GOOD: Fit quality passed,1.619,1.632,0.013,
 
 ---
 
-## 8. Stage 5 — Haldane Substrate Inhibition Analysis
+## 8. Haldane Substrate Inhibition Analysis
 
 **Script:** `scripts/05_haldane_analysis.py`
 
@@ -758,7 +689,7 @@ where:
 **Python implementation:**
 
 ```python
-# From 05_haldane_analysis.py, lines 46-67
+# From 05_haldane_analysis.py
 def haldane_ode(t, y, mu_max, Ks, Ki, X_max, q):
     """
     Coupled ODE: biomass growth + substrate depletion with Haldane kinetics.
@@ -797,7 +728,7 @@ def haldane_ode(t, y, mu_max, Ks, Ki, X_max, q):
 The coupled ODEs are solved numerically using the **Runge-Kutta 45** method (adaptive step size):
 
 ```python
-# From 05_haldane_analysis.py, lines 70-88
+# From 05_haldane_analysis.py
 def solve_haldane(time, mu_max, Ks, Ki, X_max, q, X0, S0):
     sol = solve_ivp(
         haldane_ode,
@@ -882,7 +813,7 @@ bic = n * np.log(ss_res / n) + k * np.log(n)
 For Gompertz comparison:
 
 ```python
-# From 05_haldane_analysis.py, lines 180-190
+# From 05_haldane_analysis.py
 k = 3  # Gompertz has 3 parameters
 aic = n * np.log(ss_res / n) + 2 * k
 ```
@@ -894,13 +825,13 @@ describe the current code.
 
 ---
 
-## 9. Stage 6 — Advanced Statistical Methods
+## 9. Advanced Statistical Methods
 
-**Script:** `scripts/06_advanced_fitting.py` (2107 lines)
+**Script:** `scripts/06_advanced_fitting.py`
 
 ### 9.1 Gaussian Process (GP) Truncation
 
-**Purpose:** Replace the heuristic peak-finding in Stage 2 with a data-driven, non-parametric method.
+**Purpose:** Replace the heuristic peak-finding of section 5 with a data-driven, non-parametric method.
 
 A **Gaussian Process** is a flexible, non-parametric regression model that provides both a smooth estimate of the curve and principled uncertainty bands.
 
@@ -928,11 +859,11 @@ Once the GP is fitted, its derivative dOD/dt is computed analytically. The trunc
 Instead of relying on a single truncation method, the pipeline can combine **five independent methods** and take a weighted consensus:
 
 ```yaml
-# From config.yaml, lines 133-138
+# From config.yaml
 methods:
   first_peak: true           # Heuristic rolling-average peak
   stationary_phase: true     # Growth rate drops to <5% of max
-  adaptive_r2: true          # R²-maximizing search
+  adaptive_r2: true          # Cross-validated search (section 5.4)
   gp_derivative: true        # Gaussian process derivative zero-crossing
   changepoint: true          # Ruptures PELT changepoint detection
 ```
@@ -989,7 +920,7 @@ Likelihood:
 **Sampling:** NUTS (No U-Turn Sampler) — a state-of-the-art Hamiltonian Monte Carlo variant that automatically adapts step size and trajectory length:
 
 ```yaml
-# From config.yaml, lines 88-92
+# From config.yaml
 bayesian:
   gompertz:
     draws: 2000          # Posterior samples per chain
@@ -1022,7 +953,7 @@ Strain:
 Because the Haldane model involves solving an ODE at each evaluation, gradient-based samplers (like NUTS) are impractical. Instead, the pipeline uses **DEMetropolisZ** — a gradient-free differential evolution sampler:
 
 ```yaml
-# From config.yaml, lines 93-97
+# From config.yaml
 haldane:
   draws: 5000                # More draws needed for gradient-free sampler
   tune: 3000                 # Longer warmup
@@ -1030,7 +961,9 @@ haldane:
   sampler: DEMetropolisZ     # Gradient-free (ODE model)
 ```
 
-**Key output:** P(Ki < threshold) — the posterior probability that the inhibition constant is below a given threshold, providing a principled measure of inhibition strength for each pesticide.
+**Key output:** P(Ki < threshold) — the posterior probability that the inhibition constant is below a given threshold, for each pesticide.
+
+**Status of the committed Bayesian outputs:** do not use them as results. They have not been regenerated since the repository was imported. The Gompertz run did not converge (`gompertz_convergence.csv`: R-hat 1.56 and bulk ESS 7 for `mu_mu`, against limits of 1.05 and 400), and the Haldane table's P(Ki < 10) = 1.0 for bifenthrin and imidacloprid contradicts the current finding that no strain constrains Ki (section 15.3).
 
 ### 9.5 Bootstrap Uncertainty Quantification
 
@@ -1073,7 +1006,7 @@ def bootstrap_gompertz(time, od, n_resamples=1000, ci_level=0.95):
 **Purpose:** Replace hard yes/no classification with **P(good)** — the probability that a strain shows real growth.
 
 ```yaml
-# From config.yaml, lines 116-119
+# From config.yaml
 classification:
   p_good_high: 0.90       # ≥ 0.90 → "GOOD (high confidence)"
   p_good_low: 0.50        # ≥ 0.50 → "GOOD (moderate confidence)"
@@ -1093,7 +1026,7 @@ Both are computed via the **ArviZ** library and provide uncertainty estimates on
 
 ---
 
-## 10. Stage 7 — Truncation Method Comparison & Rescue
+## 10. Truncation Method Comparison & Rescue
 
 **Scripts:** `scripts/07_compare_truncation_methods.py`, `scripts/08_validate_truncation.py`
 
@@ -1105,27 +1038,17 @@ This stage answers both questions by fitting the Gompertz model at **each method
 
 ### 10.2 Method comparison study
 
-For each of the 57 good strains, the comparison script:
+For each GOOD curve, the comparison script:
 
 1. Reads the ensemble truncation results (truncation times per method)
 2. Truncates the raw OD data at each method's point
 3. Fits the Gompertz model at each truncation
 4. Records R², RMSE, parameter values, and parameter errors
 
-This produces a `method_comparison.csv` with one row per strain × method (57 strains × 6 methods = 342 rows).
+This produces a `method_comparison.csv` with one row per curve × method.
 
-**Aggregate method rankings (57 good strains):**
-
-| Rank | Method | Mean R² | Median R² | % Good (R²≥0.95) | % Excellent (R²≥0.99) |
-|:---:|--------|:-------:|:---------:|:-----------------:|:---------------------:|
-| 1 | Consensus | 0.9804 | 0.9962 | 96.5% | 86.0% |
-| 2 | Adaptive R² | 0.9800 | 0.9924 | 98.2% | 82.5% |
-| 3 | Stationary Phase | 0.9799 | 0.9924 | 98.2% | 82.5% |
-| 4 | First Peak | 0.9790 | 0.9973 | 94.7% | 89.5% |
-| 5 | GP Derivative | 0.9787 | 0.9968 | 94.7% | 84.2% |
-| 6 | Changepoint | 0.7099 | 0.9892 | 87.5% | 73.2% |
-
-**Key finding:** The weighted-median consensus achieves the highest mean R² overall. All top-5 methods perform similarly (mean R² 0.978–0.980), but the Changepoint method has substantially higher variance and one failure, dragging its mean down.
+The current ranking, by median R² with failure counts alongside, is in
+`results/tables/Advanced_Analysis/truncation_comparison/method_summary.csv`.
 
 ### 10.3 Per-strain overlay plots
 
@@ -1145,20 +1068,9 @@ When invoked with `--include-bad`, the script attempts to rescue strains that we
 1. Load all 92 strains from `all_groups_results.csv`
 2. Filter bad strains with delta_OD > 0.015 (skip genuinely flat H₂O controls)
 3. For each candidate: run `ensemble_truncate()` → fit Gompertz at each method's truncation
-4. A strain is "rescued" if any method produces R² ≥ 0.95 with parameter errors < 20%
+4. Apply the main pipeline's quality gates to each refit
 
-**Rescue results:**
-
-| Strain | Group | Best Rescue Method | Rescue R² | Original Reason |
-|--------|-------|--------------------|:---------:|-----------------|
-| Bifenthrin-BIF6 | Group1 | Stationary Phase | 0.987 | Low R²: 0.908 |
-| Flupyradifurone-FLUPC8 | Group1 | Changepoint | 0.986 | Low R²: 0.467 |
-| H2O-IMID5 | Group3 | Adaptive R² | 0.957 | Low R²: 0.945 |
-| LB-CISPERM1 | Group4 | Stationary Phase | 0.978 | Low R²: 0.788; High errors |
-| MALATHION-MAL1 | Group2 | First Peak | 0.999 | Low R²: 0.919 |
-| MALATHION-MAL8 | Group2 | First Peak | 0.999 | Low R²: -0.323; High A error |
-
-A strain now counts as rescued only when the refit passes every quality gate of the main pipeline (R², parameter errors, growth, noise and residual gates), not merely when its R² improves. The table above predates that rule; the current rescues are listed in `results/tables/Advanced_Analysis/truncation_comparison/rescued_strains.csv`.
+A strain counts as rescued only when the refit passes every quality gate of the main pipeline (R², parameter errors, growth, noise and residual gates), not merely when its R² improves. The current rescues are listed in `results/tables/Advanced_Analysis/truncation_comparison/rescued_strains.csv`.
 
 ### 10.5 Interactive truncation validator
 
@@ -1188,7 +1100,7 @@ This enables systematic comparison of human expert judgment against the automate
 
 ---
 
-## 11. Stage 8 — Synthetic Data Validation
+## 11. Synthetic Data Validation
 
 **Directory:** `synthetic_data/`
 
@@ -1391,7 +1303,7 @@ as well:
 
 ---
 
-## 12. Stage 9 — ML Classifier
+## 12. ML Classifier
 
 ### Architecture
 
@@ -1400,8 +1312,8 @@ Two-stage classification system augmenting the rule-based pipeline:
 ```
 Raw OD data
   → Stage 1: PRE-FIT GATE (10 features: 8 raw signal + 2 metadata)
-      → P(good) <= 0.20 → REJECT (skip expensive truncation/fitting)
-      → P(good) > 0.20  → PASS to pipeline
+      → P(good) <= 0.05 → REJECT (skip expensive truncation/fitting)
+      → P(good) > 0.05  → PASS to pipeline
   → Truncation + Gompertz fit (expensive)
   → Rule-based classification (R², parameter errors, quality gates)
   → Stage 2: POST-FIT CLASSIFIER (24 features: 22 fit quality + 2 metadata)
@@ -1444,7 +1356,7 @@ The exact numbers of the committed model are in `models/feature_config.json`, an
 | `models/prefit_gate.joblib` | Trained pre-fit gate model (gitignored) |
 | `models/postfit_classifier.joblib` | Trained post-fit classifier (gitignored) |
 | `models/feature_config.json` | Feature names, training metrics, timestamp (committed) |
-| `tests/test_ml_classifier.py` | 22 unit tests |
+| `tests/test_ml_classifier.py` | Unit tests |
 
 ---
 
@@ -1471,6 +1383,8 @@ quality_gates:
   pre_fit_snr_threshold: 3.0   # Pre-fit SNR threshold (skip fitting below this)
   pre_fit_delta_od_override: 0.5  # If delta-OD > this, bypass low pre-fit SNR
   excellent_r2_threshold: 0.98 # R² above which noise-based gates are bypassed
+  min_monotone_fraction: 0.55  # Minimum fraction of increasing consecutive points
+  max_residual_autocorr: 0.7   # Maximum lag-1 residual autocorrelation
 
 # =============================================================================
 # TRUNCATION PARAMETERS
@@ -1480,7 +1394,7 @@ truncation:
   buffer_points: 3             # Points to keep after max for fit stability
   min_points_for_fit: 20       # Minimum points after truncation
   use_first_peak: true         # Truncate at first local max (vs global max)
-  use_adaptive: false          # Enable adaptive R²-optimizing truncation
+  use_adaptive: true           # Cross-validated truncation (batch default)
 
 # =============================================================================
 # HALDANE MODEL SETTINGS
@@ -1564,7 +1478,7 @@ advanced:
 
 ## 14. Execution & Reproducibility
 
-### 13.1 Dependencies
+### 14.1 Dependencies
 
 ```
 # Core pipeline
@@ -1585,7 +1499,7 @@ pytest>=6.0.0
 pytest-cov>=2.12.0
 ```
 
-### 13.2 Running the pipeline
+### 14.2 Running the pipeline
 
 **Quick start (via `run_full_pipeline.py`):**
 
@@ -1600,11 +1514,11 @@ python scripts/run_full_pipeline.py --steps 2,3  # Run specific steps only
 
 ```bash
 make install              # Install all Python dependencies
-make run-pipeline         # Run Steps 0-3: preprocess → truncate → fit → classify → combine
-make run-haldane          # Run Step 4: Haldane substrate inhibition analysis
-make run-advanced         # Run Step 5: GP + Bootstrap + Bayesian + Ensemble
-make run-all              # Run everything (Steps 0-9)
-make test                 # Run pytest test suite (830 tests)
+make full-pipeline        # Run everything (Steps 0-9)
+make core-pipeline        # Skip the advanced steps (5 and 7)
+make step-4               # Run one step, here Haldane
+make run-advanced         # Run Step 5: GP + Bootstrap + Ensemble
+make test                 # Run the pytest suite
 make validate             # Interactive curve auditor
 ```
 
@@ -1621,9 +1535,11 @@ make validate-truncation  # Launch interactive truncation method validator
 ```bash
 make run-advanced-gp          # GP truncation only
 make run-advanced-bootstrap   # Bootstrap CIs only
-make run-advanced-gompertz    # Bayesian Gompertz only
-make run-advanced-haldane     # Bayesian Haldane only
 make run-advanced-ensemble    # Ensemble truncation only
+
+# Bayesian models (need requirements-advanced.txt; no make target)
+python scripts/06_advanced_fitting.py --gompertz-only
+python scripts/06_advanced_fitting.py --haldane-only
 ```
 
 **Individual scripts:**
@@ -1631,7 +1547,7 @@ make run-advanced-ensemble    # Ensemble truncation only
 ```bash
 # Step 0: Preprocess raw plate data (Group 1 example)
 python scripts/02_preprocess_raw_plate_data.py \
-    data/raw/Group1/GrowthRate_Group1_Values.csv \
+    "data/raw/Group1/GrowthRate_ Group1_Values.csv" \
     data/raw/Group1/GROUP1_KEY_V2.csv \
     -o data/raw/Group1/Group_1_DATA
 
@@ -1639,7 +1555,7 @@ python scripts/02_preprocess_raw_plate_data.py \
 python scripts/01_growth_curve_analysis.py \
     data/raw/Group1/Group_1_DATA \
     -o results/tables/Group1_Results \
-    --adaptive   # Enable adaptive truncation (optional)
+    --adaptive   # already the default in config.yaml; --no-adaptive for first peak
 
 # Step 4: Haldane analysis
 python scripts/05_haldane_analysis.py \
@@ -1649,9 +1565,7 @@ python scripts/05_haldane_analysis.py \
 
 # Step 5: Advanced methods
 python scripts/06_advanced_fitting.py \
-    --gompertz-only    # Skip Haldane Bayesian (faster)
-    --chains 2         # Reduce chains for testing
-    --draws 500        # Reduce draws for testing
+    --gompertz-only --chains 2 --draws 500   # short test run
 
 # Batch processing (all 4 groups)
 bash scripts/run_all_groups.sh
@@ -1660,7 +1574,7 @@ bash scripts/run_all_groups.sh
 **Step 7: Truncation method comparison & rescue:**
 
 ```bash
-# Compare all 5 methods + consensus on 57 good strains
+# Compare all 5 methods + consensus on the GOOD curves
 python scripts/07_compare_truncation_methods.py
 
 # Also attempt to rescue bad strains
@@ -1707,20 +1621,20 @@ Each mode writes its own directory (`validation/first_peak/`,
 first-peak headline in place, and the mode is recorded in the run's
 `run_settings.json` sidecar and in the emitted `report.json`.
 
-### 13.3 CI/CD
+### 14.3 CI/CD
 
 The `.github/workflows/test.yml` file configures automatic testing on GitHub:
 - Tests against Python 3.10, 3.11, and 3.12
-- Runs the full pytest suite on every push/PR
+- Runs the pytest suite on every push/PR
 - Validates core functionality (Gompertz fitting, classification, Haldane ODE solving)
 
 ---
 
 ## 15. Results Summary
 
-### 15.1 Real experimental data (92 strains)
+### 15.1 Real experimental data (92 curves)
 
-| Group | Pesticides | Total Strains | Good | Bad |
+| Group | Pesticides | Total curves | Good | Bad |
 |-------|-----------|:---:|:---:|:---:|
 | 1 | Bifenthrin, Flupyradifurone, Lambda-Cyhalothrin | 24 | 12 | 12 |
 | 2 | Malathion, Lambda-Cyhalothrin | 24 | 11 | 13 |
@@ -1730,16 +1644,16 @@ The `.github/workflows/test.yml` file configures automatic testing on GitHub:
 
 These are the committed tables, produced with adaptive (cross-validated) truncation and rule-based classification. The visual audit (`validation_audit.csv`) was recorded against an earlier version of the pipeline; of its 85 confident calls the current adaptive run reproduces 73 and the interactive first-peak rule 74. Almost every difference is a well that rose by 0.05 to 0.13 OD, which that earlier version accepted and the present 0.15 OD minimum-growth gate rejects.
 
-### 15.2 Growth parameter distributions (GOOD curves; see growth_rate_summary_for_collaboration.csv for the current values)
+### 15.2 Growth parameter distributions (the 45 GOOD curves in all_groups_results.csv)
 
 | Parameter | Min | Max | Mean | Std |
 |-----------|-----|-----|------|-----|
-| A (Max OD) | 0.025 | 1.87 | 0.72 | 0.45 |
-| μ (Growth rate, h⁻¹) | 0.001 | 0.75 | 0.18 | 0.15 |
-| λ (Lag time, h) | 0.035 | 76.7 | 8.2 | 12.5 |
-| R² | 0.95 | 0.9998 | 0.985 | 0.015 |
+| A (Max OD) | 0.121 | 1.871 | 1.334 | 0.463 |
+| μ (Growth rate, OD/h) | 0.006 | 1.118 | 0.211 | 0.189 |
+| λ (Lag time, h) | 0.0 | 64.3 | 5.0 | 11.5 |
+| R² | 0.974 | 0.9999 | 0.994 | 0.007 |
 
-### 15.3 Haldane analysis (21 pesticide+LB strains)
+### 15.3 Haldane analysis (22 pesticide+LB curves)
 
 - **Haldane preferred over Gompertz by AICc:** 7/22, all in strains whose comparison window is the whole 95-100 h run, where a single Gompertz cannot describe the decline phase (Malathion + LB: Gompertz R² < 0 on the full window against 0.998 on its own growth window)
 - **Ki identified:** 0/22. With S0 fixed and the profile-likelihood test, no strain constrains Ki; the previously reported Ki values (all ~10) were the optimiser's starting value, which it could not move from.
@@ -1779,9 +1693,8 @@ The ML classifier uses a two-stage HistGradientBoosting architecture trained on 
 
 ### 15.7 Test suite
 
-830 tests across 31 test files covering Gompertz fitting, Haldane ODE, classification logic, ensemble truncation, GP truncation, bootstrap, MCCV truncation, incomplete curve detection, ML classifier feature extraction, metadata parsing, the lab interface, the documentation, and — under `tests/synthetic/` — the synthetic generator, its truth schema, its noise and shape libraries, the benchmark validator and the pipeline's run provenance. `python -m pytest tests --collect-only -q` prints the current count.
+The suite covers Gompertz fitting, Haldane ODE, classification logic, ensemble truncation, GP truncation, bootstrap, MCCV truncation, incomplete curve detection, ML classifier feature extraction, metadata parsing, the lab interface, the documentation, and — under `tests/synthetic/` — the synthetic generator, its truth schema, its noise and shape libraries, the benchmark validator and the pipeline's run provenance. `python -m pytest tests --collect-only -q` prints the current count.
 
 ---
 
 *Generated for BIO380SP25 — Pesticide Bioremediating Bacteria Research Project*
-*Pipeline version: February 2026*

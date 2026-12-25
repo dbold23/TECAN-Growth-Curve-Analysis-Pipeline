@@ -192,7 +192,7 @@ def compute_doubling_time(a: float, mu: float) -> float:
     a : float
         Gompertz A parameter (maximum OD600 asymptote).
     mu : float
-        Gompertz mu parameter (maximum specific growth rate, OD/hr).
+        Gompertz mu parameter (maximum growth rate, OD/hr).
 
     Returns
     -------
@@ -342,7 +342,7 @@ def generate_methodology(df: pd.DataFrame, clean: pd.DataFrame, output_path: Pat
 | Classification | Good or Bad based on fit quality criteria |
 | Max_OD600_A | Gompertz A parameter -- fitted maximum OD600 (asymptote) |
 | A_StdErr | Standard error of the A parameter estimate |
-| Growth_Rate_mu_OD_per_hr | Gompertz mu parameter -- maximum specific growth rate (OD600/hour) |
+| Growth_Rate_mu_OD_per_hr | Gompertz mu parameter -- maximum growth rate, the steepest slope (OD600/hour) |
 | mu_StdErr | Standard error of the mu parameter estimate |
 | Lag_Phase_lambda_hrs | Gompertz lambda parameter -- lag phase duration (hours) |
 | lambda_StdErr | Standard error of the lambda parameter estimate |
@@ -369,7 +369,7 @@ Where:
 | Parameter | Symbol | Biological Meaning |
 |-----------|--------|--------------------|
 | A | A | Maximum population density (asymptotic OD600). Represents the carrying capacity of the culture under the given conditions. |
-| mu | mu | Maximum specific growth rate (OD600 / hour). The steepest slope of the growth curve during exponential phase. |
+| mu | mu | Maximum growth rate (OD600 / hour): the steepest slope of the curve. It is an OD rate, not a specific (per-cell) rate. |
 | lambda | lambda | Lag phase duration (hours). The time before exponential growth begins, during which cells adapt to their environment. |
 
 The modified Gompertz model is widely used for microbial growth because it
@@ -418,11 +418,13 @@ whether the curve actually follows Gompertz growth kinetics.
 | Criterion | Threshold | Rationale |
 |-----------|-----------|-----------|
 | R-squared (R^2) | >= 0.95 | The Gompertz fit must explain at least 95% of variance in the truncated curve. |
-| A parameter error | < 20% relative | The standard error of the fitted maximum OD must be less than 20% of the parameter value. |
-| mu parameter error | < 20% relative | The standard error of the fitted growth rate must be less than 20% of the parameter value. |
+| A parameter error | <= 20% relative | The standard error of the fitted maximum OD must be small against its value. |
+| mu parameter error | <= 20% relative | The standard error of the fitted growth rate must be small against its value. |
 
-A curve is classified as **Good** only if ALL three criteria are satisfied.
-Otherwise it is classified as **Bad** with a specific reason recorded.
+A curve is **Good** only if it meets these three criteria and also passes the
+growth, noise and residual gates in the `quality_gates` section of
+`scripts/config.yaml`. Otherwise it is **Bad**, with the reason recorded in
+`classification_reason`.
 
 ---
 
@@ -430,29 +432,22 @@ Otherwise it is classified as **Bad** with a specific reason recorded.
 
 Before fitting, each growth curve was truncated to retain only the portion
 that conforms to the Gompertz sigmoid shape (lag through early stationary
-phase). Two complementary strategies were used:
+phase). The rule used is set by `truncation.use_adaptive` in
+`scripts/config.yaml`.
 
-### Adaptive Truncation (Primary)
+### Adaptive truncation (batch default)
 
-1. **Biological estimate** -- The stationary phase onset was estimated by
-   finding where the curve reached 90% of maximum OD and where the growth
-   rate dropped below 5% of its maximum.
+Candidate end points from the inflection point to the end of the run are each
+scored by Monte Carlo cross-validation: the Gompertz model is fitted to a
+random 80% of the points and scored on the other 20%, repeated 20 times.
+Candidates whose fitted A is more than 15% above the highest OD measured are
+dropped. Among the scores within 0.002 of the best, the end point closest to
+the estimated onset of stationary phase is used.
 
-2. **R-squared optimization** -- A search window around the biological
-   estimate was scanned. At each candidate truncation point, a quick
-   Gompertz fit was performed, and the truncation point yielding the highest
-   R^2 was selected. Ties in R^2 were broken by preferring the point closest
-   to the biological estimate.
+### First-peak truncation
 
-3. **Noisy-start trimming** -- The start of the curve was also evaluated.
-   Data points before the onset of measurable growth (baseline noise) were
-   trimmed to improve fit quality.
-
-### First-Peak Truncation (Fallback)
-
-For curves where adaptive truncation did not converge, the data was truncated
-at the **first local maximum** after exponential growth. This prevents the
-inclusion of diauxic shifts, death phase, or other non-Gompertz behavior.
+The curve is cut where its growth rate falls to 25% of its own maximum, which
+is the end of primary growth. The lab interface uses this rule by default.
 
 ---
 
@@ -475,23 +470,22 @@ pip install -r requirements.txt
 ### Quick Start
 
 ```bash
-# Run the complete pipeline (all groups, preprocessing + analysis + combine)
-cd ANALYSIS_SCRIPTS/
-./run_all_groups.sh
+# From the repository root: preprocess, analyse and combine all groups
+bash scripts/run_all_groups.sh
 
 # Run analysis on a single group
-python 01_growth_curve_analysis.py DATA/<GROUP_FOLDER> -o OUTPUT/<GROUP>_Final --adaptive
+python scripts/01_growth_curve_analysis.py "data/raw/Group 2/Group_2_DATA" -o results/tables/Group2_Results --adaptive
 
 # Preprocess raw Group 1 plate reader data
-python 02_preprocess_raw_plate_data.py \\
-    "DATA/Group1/GrowthRate_ Group1_Values.csv" \\
-    "DATA/Group1/GROUP1_KEY_V2.csv" \\
-    -o "DATA/Group1/Group_1_DATA"
+python scripts/02_preprocess_raw_plate_data.py \\
+    "data/raw/Group1/GrowthRate_ Group1_Values.csv" \\
+    "data/raw/Group1/GROUP1_KEY_V2.csv" \\
+    -o "data/raw/Group1/Group_1_DATA"
 
 # Generate collaboration exports (this script)
-python 04_export_for_collaboration.py
+python scripts/04_export_for_collaboration.py
 # or with custom paths:
-python 04_export_for_collaboration.py --input ../OUTPUT/all_groups_results.csv --output-dir ../OUTPUT
+python scripts/04_export_for_collaboration.py --input results/tables/all_groups_results.csv --output-dir results/tables
 ```
 
 ---
@@ -539,8 +533,8 @@ def main():
 
     # Resolve default paths relative to this script's location
     script_dir = Path(__file__).resolve().parent
-    default_input = script_dir / ".." / "OUTPUT" / "all_groups_results.csv"
-    default_output_dir = script_dir / ".." / "OUTPUT"
+    default_input = script_dir / ".." / "results" / "tables" / "all_groups_results.csv"
+    default_output_dir = script_dir / ".." / "results" / "tables"
 
     parser.add_argument(
         "--input",
@@ -548,7 +542,7 @@ def main():
         default=str(default_input),
         help=(
             "Path to the combined results CSV. "
-            "Default: ../OUTPUT/all_groups_results.csv (relative to script location)"
+            "Default: ../results/tables/all_groups_results.csv (relative to script location)"
         ),
     )
     parser.add_argument(
@@ -557,7 +551,7 @@ def main():
         default=str(default_output_dir),
         help=(
             "Directory for output files. "
-            "Default: ../OUTPUT (relative to script location)"
+            "Default: ../results/tables (relative to script location)"
         ),
     )
 

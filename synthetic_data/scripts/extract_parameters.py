@@ -6,9 +6,9 @@ CLI tool to extract parameter distributions from good curves
 in all_groups_results.csv or processing_results.csv.
 
 Usage:
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv -o config/extracted_params.yaml
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv --samples 20
+    python extract_parameters.py ../results/tables/all_groups_results.csv
+    python extract_parameters.py ../results/tables/all_groups_results.csv -o config/extracted_params.yaml
+    python extract_parameters.py ../results/tables/all_groups_results.csv --samples 20
 """
 
 import argparse
@@ -28,13 +28,13 @@ def main():
         epilog="""
 Examples:
     # Basic extraction with summary
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv
+    python extract_parameters.py ../results/tables/all_groups_results.csv
 
     # Save to YAML config
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv -o params.yaml
+    python extract_parameters.py ../results/tables/all_groups_results.csv -o params.yaml
 
     # Generate sample parameters
-    python extract_parameters.py ../OUTPUT/all_groups_results.csv --samples 20
+    python extract_parameters.py ../results/tables/all_groups_results.csv --samples 20
         """
     )
 

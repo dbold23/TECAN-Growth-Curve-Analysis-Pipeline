@@ -47,7 +47,7 @@ from sklearn.ensemble import (
 from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
-    confusion_matrix, classification_report, make_scorer,
+    confusion_matrix, make_scorer,
 )
 
 # Add scripts dir to path for ml_classifier imports
